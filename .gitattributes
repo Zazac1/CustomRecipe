@@ -9,3 +9,4 @@ reference/** text eol=lf
 tools/** text eol=lf
 validation/** text eol=lf
 *.md text eol=lf
+*.png -text
