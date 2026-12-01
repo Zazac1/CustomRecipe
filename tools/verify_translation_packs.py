@@ -220,7 +220,8 @@ def main():
                     'message': f'The changelog claims corrections in 57 languages, but only {len(changed)} files differ, with additions only'})
         report['releases'].append(result)
         previous, previous_version = translations, result['version']
-    # Confirm the editable sources still reproduce the latest archive exactly.
+    # Historical archives are immutable. Current development sources are checked
+    # separately when they represent a newer version than the archived releases.
     latest = report['releases'][-1]
     release_dir = ROOT / 'releases' / latest['version']
     metadata = load_json((release_dir / 'modrinth-version.json').read_bytes())
@@ -229,9 +230,18 @@ def main():
     pack_files = [ROOT / 'pack.mcmeta', ROOT / 'pack.png']
     pack_files.extend(p for p in (ROOT / 'assets').rglob('*') if p.is_file())
     editable = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in pack_files}
-    if editable != archive_files:
-        raise ValueError('Editable resource-pack sources differ from the original latest archive')
-    report['latest_sources_match_original_archive'] = True
+    manifest_path = ROOT / 'release.json'
+    manifest = load_json(manifest_path.read_bytes()) if manifest_path.exists() else None
+    if not manifest or manifest['version_number'] == latest['version']:
+        if editable != archive_files:
+            raise ValueError('Editable resource-pack sources differ from the original latest archive')
+        report['latest_sources_match_original_archive'] = True
+    else:
+        from validate_current_pack import check_pack
+        current = check_pack(mod_workspace=args.mod_workspace)
+        report['current_pack'] = {'version_number':current['version_number'], 'status':current['status'],
+                                  'language_files':current['language_files'], 'keys_per_language':current['keys_per_language']}
+        report['historical_archives_preserved'] = True
     report['editable_source_root'] = '.'
     report['in_game_test'] = False
     report['comprehensive_linguistic_review'] = False

@@ -1,6 +1,7 @@
 """Zip the resource pack from the repository root, without repository tooling."""
 
 import argparse
+import json
 from pathlib import Path
 import zipfile
 
@@ -9,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'build/CustomRecipe-Translations.zip')
+    manifest = json.loads((ROOT / 'release.json').read_text('utf-8'))
+    parser.add_argument('--output', type=Path, default=ROOT / 'build' / manifest['archive_filename'])
     args = parser.parse_args()
     files = [ROOT / 'pack.mcmeta', ROOT / 'pack.png']
     files.extend(sorted(p for p in (ROOT / 'assets').rglob('*') if p.is_file()))

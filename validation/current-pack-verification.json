@@ -1,0 +1,542 @@
+{
+  "status": "PASS",
+  "version_number": "1.4.0+Universal",
+  "language_files": 99,
+  "keys_per_language": 294,
+  "complete_language_files": 99,
+  "english_copy_locales": [],
+  "minecraft_versions": [
+    "1.16.5",
+    "1.18.2",
+    "1.19.2",
+    "1.20.1",
+    "1.21.1",
+    "1.21.10",
+    "1.21.11",
+    "1.21.8",
+    "26.1",
+    "26.1.1",
+    "26.1.2",
+    "26.2",
+    "26.3"
+  ],
+  "zip_files": 101,
+  "mod_variants_checked": {
+    "Fabric_1.20.1": 294,
+    "Fabric_1.21.1": 294,
+    "Fabric_1.21.10": 294,
+    "Fabric_1.21.11": 294,
+    "Fabric_1.21.8": 294,
+    "Fabric_26.1.x": 294,
+    "Fabric_26.2": 294,
+    "Fabric_26.3": 294,
+    "Forge_1.16.5": 294,
+    "Forge_1.18.2": 294,
+    "Forge_1.19.2": 294,
+    "Forge_1.20.1": 294,
+    "NeoForge_1.21.1": 294,
+    "NeoForge_1.21.11": 294,
+    "NeoForge_26.1.2": 294,
+    "NeoForge_26.2": 294,
+    "NeoForge_26.3": 294
+  },
+  "locales": {
+    "af_za": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "af-ZA"
+    },
+    "ar_sa": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "ar-SA"
+    },
+    "az_az": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "az-AZ"
+    },
+    "ba_ru": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "ba-RU"
+    },
+    "be_by": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "be-BY"
+    },
+    "bg_bg": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "bg-BG"
+    },
+    "br_fr": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "br-FR"
+    },
+    "bs_ba": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "bs-BA"
+    },
+    "ca_es": {
+      "keys": 294,
+      "same_as_english": 10,
+      "language_tag": "ca-ES"
+    },
+    "cs_cz": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "cs-CZ"
+    },
+    "cy_gb": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "cy-GB"
+    },
+    "da_dk": {
+      "keys": 294,
+      "same_as_english": 8,
+      "language_tag": "da-DK"
+    },
+    "de_at": {
+      "keys": 294,
+      "same_as_english": 8,
+      "language_tag": "de-AT"
+    },
+    "de_ch": {
+      "keys": 294,
+      "same_as_english": 8,
+      "language_tag": "de-CH"
+    },
+    "de_de": {
+      "keys": 294,
+      "same_as_english": 8,
+      "language_tag": "de-DE"
+    },
+    "el_gr": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "el-GR"
+    },
+    "en_au": {
+      "keys": 294,
+      "same_as_english": 293,
+      "language_tag": "en-AU"
+    },
+    "en_ca": {
+      "keys": 294,
+      "same_as_english": 293,
+      "language_tag": "en-CA"
+    },
+    "en_gb": {
+      "keys": 294,
+      "same_as_english": 293,
+      "language_tag": "en-GB"
+    },
+    "en_nz": {
+      "keys": 294,
+      "same_as_english": 293,
+      "language_tag": "en-NZ"
+    },
+    "en_us": {
+      "keys": 294,
+      "same_as_english": 294,
+      "language_tag": "en-US"
+    },
+    "eo_uy": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "eo-UY"
+    },
+    "es_ar": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "es-AR"
+    },
+    "es_cl": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "es-CL"
+    },
+    "es_ec": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "es-EC"
+    },
+    "es_es": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "es-ES"
+    },
+    "es_mx": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "es-MX"
+    },
+    "es_uy": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "es-UY"
+    },
+    "es_ve": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "es-VE"
+    },
+    "et_ee": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "et-EE"
+    },
+    "eu_es": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "eu-ES"
+    },
+    "fa_ir": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "fa-IR"
+    },
+    "fi_fi": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "fi-FI"
+    },
+    "fil_ph": {
+      "keys": 294,
+      "same_as_english": 20,
+      "language_tag": "fil-PH"
+    },
+    "fr_ca": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "fr-CA"
+    },
+    "fr_ch": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "fr-CH"
+    },
+    "fr_fr": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "fr-FR"
+    },
+    "fy_nl": {
+      "keys": 294,
+      "same_as_english": 13,
+      "language_tag": "fy-NL"
+    },
+    "ga_ie": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "ga-IE"
+    },
+    "gd_gb": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "gd-GB"
+    },
+    "gl_es": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "gl-ES"
+    },
+    "haw_us": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "haw-US"
+    },
+    "he_il": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "he-IL"
+    },
+    "hi_in": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "hi-IN"
+    },
+    "hr_hr": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "hr-HR"
+    },
+    "hu_hu": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "hu-HU"
+    },
+    "hy_am": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "hy-AM"
+    },
+    "id_id": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "id-ID"
+    },
+    "ig_ng": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "ig-NG"
+    },
+    "is_is": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "is-IS"
+    },
+    "it_it": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "it-IT"
+    },
+    "ja_jp": {
+      "keys": 294,
+      "same_as_english": 12,
+      "language_tag": "ja-JP"
+    },
+    "jv_id": {
+      "keys": 294,
+      "same_as_english": 8,
+      "language_tag": "jv-ID"
+    },
+    "ka_ge": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "ka-GE"
+    },
+    "kk_kz": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "kk-KZ"
+    },
+    "kn_in": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "kn-IN"
+    },
+    "ko_kr": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "ko-KR"
+    },
+    "ky_kg": {
+      "keys": 294,
+      "same_as_english": 7,
+      "language_tag": "ky-KG"
+    },
+    "lb_lu": {
+      "keys": 294,
+      "same_as_english": 14,
+      "language_tag": "lb-LU"
+    },
+    "li_li": {
+      "keys": 294,
+      "same_as_english": 10,
+      "language_tag": "li-LI"
+    },
+    "lo_la": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "lo-LA"
+    },
+    "lt_lt": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "lt-LT"
+    },
+    "lv_lv": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "lv-LV"
+    },
+    "mk_mk": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "mk-MK"
+    },
+    "mn_mn": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "mn-MN"
+    },
+    "ms_my": {
+      "keys": 294,
+      "same_as_english": 8,
+      "language_tag": "ms-MY"
+    },
+    "mt_mt": {
+      "keys": 294,
+      "same_as_english": 8,
+      "language_tag": "mt-MT"
+    },
+    "nl_be": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "nl-BE"
+    },
+    "nl_nl": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "nl-NL"
+    },
+    "no_no": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "nb-NO"
+    },
+    "oc_fr": {
+      "keys": 294,
+      "same_as_english": 13,
+      "language_tag": "oc-FR"
+    },
+    "pl_pl": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "pl-PL"
+    },
+    "pt_br": {
+      "keys": 294,
+      "same_as_english": 7,
+      "language_tag": "pt-BR"
+    },
+    "pt_pt": {
+      "keys": 294,
+      "same_as_english": 7,
+      "language_tag": "pt-PT"
+    },
+    "ro_ro": {
+      "keys": 294,
+      "same_as_english": 9,
+      "language_tag": "ro-RO"
+    },
+    "ru_ru": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "ru-RU"
+    },
+    "se_no": {
+      "keys": 294,
+      "same_as_english": 11,
+      "language_tag": "se-NO"
+    },
+    "sk_sk": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "sk-SK"
+    },
+    "sl_si": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "sl-SI"
+    },
+    "so_so": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "so-SO"
+    },
+    "sq_al": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "sq-AL"
+    },
+    "sr_cs": {
+      "keys": 294,
+      "same_as_english": 7,
+      "language_tag": "sr-Latn"
+    },
+    "sr_sp": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "sr-Cyrl"
+    },
+    "sv_se": {
+      "keys": 294,
+      "same_as_english": 9,
+      "language_tag": "sv-SE"
+    },
+    "ta_in": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "ta-IN"
+    },
+    "th_th": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "th-TH"
+    },
+    "tl_ph": {
+      "keys": 294,
+      "same_as_english": 20,
+      "language_tag": "tl-PH"
+    },
+    "tr_tr": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "tr-TR"
+    },
+    "tt_ru": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "tt-RU"
+    },
+    "uk_ua": {
+      "keys": 294,
+      "same_as_english": 4,
+      "language_tag": "uk-UA"
+    },
+    "uz_uz": {
+      "keys": 294,
+      "same_as_english": 5,
+      "language_tag": "uz-UZ"
+    },
+    "val_es": {
+      "keys": 294,
+      "same_as_english": 10,
+      "language_tag": "ca-ES-valencia"
+    },
+    "vi_vn": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "vi-VN"
+    },
+    "yi_de": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "yi-DE"
+    },
+    "yo_ng": {
+      "keys": 294,
+      "same_as_english": 6,
+      "language_tag": "yo-NG"
+    },
+    "zh_cn": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "zh-CN"
+    },
+    "zh_hk": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "zh-HK"
+    },
+    "zh_tw": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "zh-TW"
+    },
+    "zlm_arab": {
+      "keys": 294,
+      "same_as_english": 3,
+      "language_tag": "ms-Arab"
+    }
+  },
+  "linguistic_review": "New completions are machine-assisted; no native-speaker review claimed",
+  "known_limit": "Legacy Minecraft can show a newer-pack warning for the shared pack_format 15"
+}

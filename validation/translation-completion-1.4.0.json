@@ -1,0 +1,711 @@
+{
+  "removed_english_copies": [
+    "brb",
+    "cv_cu",
+    "enp",
+    "enws",
+    "esan",
+    "go_fr",
+    "got_de",
+    "hal_ua",
+    "jbo_en",
+    "nah",
+    "ovd",
+    "pls",
+    "qcb_es",
+    "ry_ua",
+    "sah_sah",
+    "tzo_mx",
+    "vp_vl",
+    "vro"
+  ],
+  "deferred_for_completion": [
+    "ast_es",
+    "bar",
+    "be_latn",
+    "cbk_zam",
+    "fra_de",
+    "hn_no",
+    "io_en",
+    "isv",
+    "ksh",
+    "kw_gb",
+    "lzh",
+    "nds_de",
+    "nn_no",
+    "qid",
+    "rpr",
+    "sxu",
+    "tok",
+    "vec_it"
+  ],
+  "results": [
+    {
+      "locale": "af_za",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ar_sa",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "az_az",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ba_ru",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "be_by",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "bg_bg",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "br_fr",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "bs_ba",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ca_es",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "cs_cz",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "cy_gb",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "da_dk",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "de_at",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "de_ch",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "de_de",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "el_gr",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "en_au",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "en_ca",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "en_gb",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "en_nz",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "en_us",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "eo_uy",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "es_ar",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "es_cl",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "es_ec",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "es_es",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "es_mx",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "es_uy",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "es_ve",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "et_ee",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "eu_es",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "fa_ir",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "fi_fi",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "fil_ph",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "fo_fo",
+      "status": "ERROR",
+      "error": "fo: protected token lost in customrecipe.export.datapack.default_name"
+    },
+    {
+      "locale": "fr_ca",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "fr_ch",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "fr_fr",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "fur_it",
+      "status": "ERROR",
+      "error": "fur: protected token lost in customrecipe.builder.selected_ingredient"
+    },
+    {
+      "locale": "fy_nl",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ga_ie",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "gd_gb",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "gl_es",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "haw_us",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "he_il",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "hi_in",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "hr_hr",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "hu_hu",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "hy_am",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "id_id",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ig_ng",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "is_is",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "it_it",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ja_jp",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "jv_id",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ka_ge",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "kk_kz",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "kn_in",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ko_kr",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ky_kg",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "lb_lu",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "li_li",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "lmo",
+      "status": "ERROR",
+      "error": "lmo: protected token lost in customrecipe.builder.selected_ingredient"
+    },
+    {
+      "locale": "lo_la",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "lt_lt",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "lv_lv",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "mk_mk",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "mn_mn",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ms_my",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "mt_mt",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "nl_be",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "nl_nl",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "no_no",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "oc_fr",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "pl_pl",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "pt_br",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "pt_pt",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ro_ro",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "ru_ru",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "se_no",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "sk_sk",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "sl_si",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "so_so",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "sq_al",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "sr_cs",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "sr_sp",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "sv_se",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "szl",
+      "status": "ERROR",
+      "error": "szl: protected token lost in customrecipe.file_dialog.share_filter"
+    },
+    {
+      "locale": "ta_in",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "th_th",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "tl_ph",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "tr_tr",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "tt_ru",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "uk_ua",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "uz_uz",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "val_es",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "vi_vn",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "yi_de",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "yo_ng",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "zh_cn",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "zh_hk",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "zh_tw",
+      "status": "cached",
+      "keys": 294
+    },
+    {
+      "locale": "zlm_arab",
+      "status": "cached",
+      "keys": 294
+    }
+  ],
+  "new_translation_method": "Machine-assisted completion, plus existing same-language regional translations; no native-speaker review claimed",
+  "included_locales": [
+    "af_za",
+    "ar_sa",
+    "az_az",
+    "ba_ru",
+    "be_by",
+    "bg_bg",
+    "br_fr",
+    "bs_ba",
+    "ca_es",
+    "cs_cz",
+    "cy_gb",
+    "da_dk",
+    "de_at",
+    "de_ch",
+    "de_de",
+    "el_gr",
+    "en_au",
+    "en_ca",
+    "en_gb",
+    "en_nz",
+    "en_us",
+    "eo_uy",
+    "es_ar",
+    "es_cl",
+    "es_ec",
+    "es_es",
+    "es_mx",
+    "es_uy",
+    "es_ve",
+    "et_ee",
+    "eu_es",
+    "fa_ir",
+    "fi_fi",
+    "fil_ph",
+    "fr_ca",
+    "fr_ch",
+    "fr_fr",
+    "fy_nl",
+    "ga_ie",
+    "gd_gb",
+    "gl_es",
+    "haw_us",
+    "he_il",
+    "hi_in",
+    "hr_hr",
+    "hu_hu",
+    "hy_am",
+    "id_id",
+    "ig_ng",
+    "is_is",
+    "it_it",
+    "ja_jp",
+    "jv_id",
+    "ka_ge",
+    "kk_kz",
+    "kn_in",
+    "ko_kr",
+    "ky_kg",
+    "lb_lu",
+    "li_li",
+    "lo_la",
+    "lt_lt",
+    "lv_lv",
+    "mk_mk",
+    "mn_mn",
+    "ms_my",
+    "mt_mt",
+    "nl_be",
+    "nl_nl",
+    "no_no",
+    "oc_fr",
+    "pl_pl",
+    "pt_br",
+    "pt_pt",
+    "ro_ro",
+    "ru_ru",
+    "se_no",
+    "sk_sk",
+    "sl_si",
+    "so_so",
+    "sq_al",
+    "sr_cs",
+    "sr_sp",
+    "sv_se",
+    "ta_in",
+    "th_th",
+    "tl_ph",
+    "tr_tr",
+    "tt_ru",
+    "uk_ua",
+    "uz_uz",
+    "val_es",
+    "vi_vn",
+    "yi_de",
+    "yo_ng",
+    "zh_cn",
+    "zh_hk",
+    "zh_tw",
+    "zlm_arab"
+  ],
+  "excluded_locales": [
+    "ast_es",
+    "bar",
+    "be_latn",
+    "brb",
+    "cbk_zam",
+    "cv_cu",
+    "enp",
+    "enws",
+    "esan",
+    "fo_fo",
+    "fra_de",
+    "fur_it",
+    "go_fr",
+    "got_de",
+    "hal_ua",
+    "hn_no",
+    "io_en",
+    "isv",
+    "jbo_en",
+    "ksh",
+    "kw_gb",
+    "lmo",
+    "lzh",
+    "nah",
+    "nds_de",
+    "nn_no",
+    "ovd",
+    "pls",
+    "qcb_es",
+    "qid",
+    "rpr",
+    "ry_ua",
+    "sah_sah",
+    "sxu",
+    "szl",
+    "tok",
+    "tzo_mx",
+    "vec_it",
+    "vp_vl",
+    "vro"
+  ],
+  "english_wording_fixes": {
+    "customrecipe.vanilla.none": "No recipes found.",
+    "customrecipe.builder.search_item": "Search items...",
+    "customrecipe.custom_items.empty": "No custom items saved yet.",
+    "customrecipe.details.no_variants": "No interchangeable materials",
+    "customrecipe.import.save_to_apply": "Press Save to apply the import.",
+    "customrecipe.export.datapack.no_recipes": "No compatible custom crafting recipes to export."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "BSDShPlm": {
+    "changelog": "# 1.3.0\n\n## Custom Recipe [Translations]\n\nThis update adds the 93 newly translatable interface entries to English (US and UK), French, Spanish (Spain), and Italian.\n\n## Improved\n\n- These five language files now contain all 294 current entries. The other 134 files remain at 201 entries.\n\n## Compatibility / servers\n\n- Custom Recipe 1.5.4 or later exposes the new text to translation packs.\n- The same resource pack ZIP can be used with older mod versions, with the text those versions support.\n\n## Before updating\n\n- Existing recipes and configurations remain unchanged.\n"
+  },
+  "ghdGcq1q": {
+    "changelog": "# 1.2.0\n\n## Custom Recipe [Translations]\n\nInitial resource pack release with 139 language files containing 201 entries each. Some language variants are English placeholders or partial translations. Later Custom Recipe interface text is not included.\n\n## Before updating\n\n- Custom Recipe and its dependencies are required.\n- Existing recipes and configurations remain unchanged.\n"
+  }
+}

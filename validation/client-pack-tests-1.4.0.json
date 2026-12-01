@@ -1,0 +1,184 @@
+{
+  "status": "PASS",
+  "version_number": "1.4.0+Universal",
+  "archive_sha256": "392e1211fb6d3f116d8b9680731a056d2a361e751894a322099d36fb7c1d1841",
+  "tests": [
+    {
+      "variant": "Fabric_1.20.1",
+      "language": "it_it",
+      "translation_resolution": "PASS",
+      "menus_rendered": 18,
+      "runtime_pack_sha256": "392e1211fb6d3f116d8b9680731a056d2a361e751894a322099d36fb7c1d1841",
+      "observed_translations": {
+        "customrecipe.language_tag": "it-IT",
+        "customrecipe.home.manual_edit": "Modifica manuale",
+        "customrecipe.file.invalid_library": "File della libreria globale non valido.",
+        "customrecipe.export.report.title": "Rapporto sull'esportazione del datapack di Custom Recipe",
+        "customrecipe.settings.open": "Impostazioni di Custom Recipe"
+      },
+      "screenshots": [
+        {
+          "file": "menu-smoke-01-config.png",
+          "sha256": "3fb5b2583a1c74491611656860e653c4b3fb18b550046bf872796a16a22a07fe"
+        },
+        {
+          "file": "menu-smoke-02-mod-settings.png",
+          "sha256": "4761d38f8561efcb77a7821b0f23cb8ca325869019ca935cb1f2f1063615823a"
+        },
+        {
+          "file": "menu-smoke-03-custom-recipes.png",
+          "sha256": "d1cbe5b12e416e175eb586a5009e5e0c2a2e6441767b2fd949e49529abc13e32"
+        },
+        {
+          "file": "menu-smoke-04-recipe-builder.png",
+          "sha256": "e0919d42caeba33c6bc2fbae23e14294e8eca5d42875069d800bba88dfb561d5"
+        },
+        {
+          "file": "menu-smoke-05-ingredient-alternatives.png",
+          "sha256": "ad8248e35bb293a24750740137bf3b849315dcac38a3d7e4070ae91c7b3e05a4"
+        },
+        {
+          "file": "menu-smoke-06-recipe-target-select.png",
+          "sha256": "393a2a06a29aaf552e4005d1c4f27873087f84f7ea207600784b454c0f7fcad0"
+        },
+        {
+          "file": "menu-smoke-07-recipe-worlds.png",
+          "sha256": "8cf1bb31e35bb1f362a29ff05caaef66d2505afb6cdc90cea76565afb3f3ac7a"
+        },
+        {
+          "file": "menu-smoke-08-world-recipes.png",
+          "sha256": "0a172f8eeeaede8b8185a64a1c0c84f9411a663c794e312c0651e9eb22c3428c"
+        },
+        {
+          "file": "menu-smoke-09-custom-items.png",
+          "sha256": "7bc0668b9cd4eb6ed0796f27fc5128d1799be6a526537a408cbe3389393b64ca"
+        },
+        {
+          "file": "menu-smoke-10-rename-custom-item.png",
+          "sha256": "ccc1ec9d7880fa698b89e783ec2904e3410c62a703eb0d4a16d9a5f8cb92e56f"
+        },
+        {
+          "file": "menu-smoke-11-vanilla-recipes.png",
+          "sha256": "4f6bdce95c0c82251f0ea7a4386fdf0b06916ca1aeccc4b9dd8ffcb7982ce8e5"
+        },
+        {
+          "file": "menu-smoke-12-vanilla-recipe-details.png",
+          "sha256": "6af260e66b6d109717fad239549b9696b57f65003056756a62f0db0597ecd7f8"
+        },
+        {
+          "file": "menu-smoke-13-server-json.png",
+          "sha256": "a434bb32c0625dcd3db516497a91870e5966ce868a6fbd440d24e5e4f37d6b1e"
+        },
+        {
+          "file": "menu-smoke-14-export-format.png",
+          "sha256": "1094d391362c204f49ff3ba88d1ba259deeef9cbe96689874e038ae1f422679e"
+        },
+        {
+          "file": "menu-smoke-15-datapack-export.png",
+          "sha256": "2f81ac7dc246f3a6b71497fc30c0faf3cbcb7cacb1e3d5c908720b44bd470efe"
+        },
+        {
+          "file": "menu-smoke-16-import-configuration.png",
+          "sha256": "b63c4198637cd3b50f9c532f508066dc511d8e5ffd0d99b52c29d47e399de01c"
+        },
+        {
+          "file": "menu-smoke-17-import-global-library.png",
+          "sha256": "312f36fe35663cf049531e0a7e211712a13484c1aafb9a034adde6373dbe89a7"
+        },
+        {
+          "file": "menu-smoke-18-save-changes.png",
+          "sha256": "19ccdf07ad3fbb8ca8fa13d63a9c34ba1b39079b6638b79bf7678413b49fc70c"
+        }
+      ]
+    },
+    {
+      "variant": "Fabric_26.3",
+      "language": "de_de",
+      "translation_resolution": "PASS",
+      "menus_rendered": 18,
+      "runtime_pack_sha256": "392e1211fb6d3f116d8b9680731a056d2a361e751894a322099d36fb7c1d1841",
+      "observed_translations": {
+        "customrecipe.language_tag": "de-DE",
+        "customrecipe.home.manual_edit": "Manuelle Bearbeitung",
+        "customrecipe.file.invalid_library": "Ungültige globale Bibliotheksdatei.",
+        "customrecipe.export.report.title": "Custom Recipe Datenpaket-Exportbericht",
+        "customrecipe.settings.open": "Einstellungen für Custom Recipe"
+      },
+      "screenshots": [
+        {
+          "file": "menu-smoke-01-config.png",
+          "sha256": "a58336f722d40eb929070996f54bc8746e88df05f6693b59cf8986b97403ba9a"
+        },
+        {
+          "file": "menu-smoke-02-mod-settings.png",
+          "sha256": "96f10ab0c0134444f782843c96a96129bc13e14302ccf0adfa330d0891b65c99"
+        },
+        {
+          "file": "menu-smoke-03-custom-recipes.png",
+          "sha256": "059963a6b4f7de5f7aeb7b75d91e9e56551a3d738e08144db65d021ab4cfc498"
+        },
+        {
+          "file": "menu-smoke-04-recipe-builder.png",
+          "sha256": "37fb22e624c023e10192594fd8c905a64dd9854b3d2678f9eb0bf89c4896d227"
+        },
+        {
+          "file": "menu-smoke-05-ingredient-alternatives.png",
+          "sha256": "22eec496d63ce19b107b400bbb53833ff6d2b90a7d77ce913b27536e51df7e12"
+        },
+        {
+          "file": "menu-smoke-06-recipe-target-select.png",
+          "sha256": "b508993454c8d36f4f2202f98e6ac5d7c26e0e285a8dbdd795d0dbaa90ec737f"
+        },
+        {
+          "file": "menu-smoke-07-recipe-worlds.png",
+          "sha256": "6a8af6adee90d5c48b974197986fbf00ba65a87a29d8059ab764142e3c10e30d"
+        },
+        {
+          "file": "menu-smoke-08-world-recipes.png",
+          "sha256": "6042a882c6bfe145db3891575646df33b506607d8b2c7c745ed2b1f9a19cd2bd"
+        },
+        {
+          "file": "menu-smoke-09-custom-items.png",
+          "sha256": "50299c44b8eb4e91fa3cad01ce39148b1e92ee118e34fcd59fc9dc79b295ebd1"
+        },
+        {
+          "file": "menu-smoke-10-rename-custom-item.png",
+          "sha256": "2f86f2cdea478a8e0981d5b90d721da7117120ab88ea8da541971939bdbe283f"
+        },
+        {
+          "file": "menu-smoke-11-vanilla-recipes.png",
+          "sha256": "a0a313e92a2e87a425e2bbf7be77c4df48069805ffb42246dbb81ca9223e8daf"
+        },
+        {
+          "file": "menu-smoke-12-vanilla-recipe-details.png",
+          "sha256": "9c78dd7cb1c62cd0c7d846aba3747a84da8a358dd02dcf0e2b3c0266bae870d6"
+        },
+        {
+          "file": "menu-smoke-13-server-json.png",
+          "sha256": "da09d5dcd08550cf251a9a4bdbaced6e3375f6d0ebaa7aba992a5adad3e71ae1"
+        },
+        {
+          "file": "menu-smoke-14-export-format.png",
+          "sha256": "8ca29eac9bcc678db08f01dc03e7d22123c5448fbe543553dfe97239922a2fc7"
+        },
+        {
+          "file": "menu-smoke-15-datapack-export.png",
+          "sha256": "43cf00e4d740792d6d411cf244ed3457b5348daeb6890247b9e5c0a666af087a"
+        },
+        {
+          "file": "menu-smoke-16-import-configuration.png",
+          "sha256": "40a1d627b9fbb74ec3fb78c82fef030f42ac34bb3d0456e62fd6ae98527773c1"
+        },
+        {
+          "file": "menu-smoke-17-import-global-library.png",
+          "sha256": "f2db06496df9d31e7fc261138f2ae4b4e8b84076c5243803ec1d50c1c96a9dd1"
+        },
+        {
+          "file": "menu-smoke-18-save-changes.png",
+          "sha256": "85ad94432122cafc62c7152b3c95da51d24b9d6fc52ec699e055eaf4df09bbee"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual resource loading, exact translated text checks and eighteen rendered screens per representative client; not a native-speaker review or gameplay test of all mod variants"
+}

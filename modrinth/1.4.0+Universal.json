@@ -1,0 +1,40 @@
+{
+  "name": "1.4.0+Universal",
+  "version_number": "1.4.0+Universal",
+  "project_id": "xBrBqRwH",
+  "game_versions": [
+    "1.16.5",
+    "1.18.2",
+    "1.19.2",
+    "1.20.1",
+    "1.21.1",
+    "1.21.10",
+    "1.21.11",
+    "1.21.8",
+    "26.1",
+    "26.1.1",
+    "26.1.2",
+    "26.2",
+    "26.3"
+  ],
+  "loaders": [
+    "minecraft"
+  ],
+  "environment": "client_only",
+  "version_type": "release",
+  "featured": true,
+  "dependencies": [
+    {
+      "project_id": "nGLLzNcJ",
+      "version_id": null,
+      "file_name": null,
+      "dependency_type": "required"
+    }
+  ],
+  "changelog": "# 1.4.0+Universal\n\n## Custom Recipe [Translations] — Universal resource pack\n\nThis update completes the interface text for the included languages and removes English-only placeholders from the pack.\n\n## Improved\n\n- **Complete interface coverage** — all **99 included language files** now contain the **294 current Custom Recipe text entries**, including recipe details, import/export menus, confirmations, and error messages.\n- Improved English labels and messages in the US, UK, Australian, Canadian, and New Zealand variants.\n- Corrected language tags used to format interface text.\n- Shortened German shapeless-recipe labels to fit the editor more comfortably.\n\n## Fixed\n\n- Removed **18 files that repeated English text** under other language names.\n- Kept **22 other incomplete translations** out of this release until their missing text can be completed and checked. Previous versions remain available in the source archives.\n- Updated the pack's displayed version and the published compatibility list to include the supported **26.1, 26.1.1, 26.1.2, 26.2, and 26.3** versions.\n\n## Compatibility / servers\n\n- **One ZIP** for every Minecraft version supported by Custom Recipe, from **1.16.5 through 26.3**; download the mod build matching your game version and loader.\n- **Custom Recipe is required**, with its usual dependencies. Version **1.5.4 or later** is recommended for the most complete interface coverage.\n- Install this translation pack on the **client**. The same ZIP is used with Fabric, Forge, and NeoForge.\n- Older Minecraft clients may show a pack-version warning when enabling the shared ZIP. Accept the warning to use the language files; some text hard-coded in old mod versions can still remain in English.\n\n## Before updating\n\n- Replace the previous pack ZIP and enable **1.4.0+Universal** in Resource Packs.\n- Recipes, saved custom items, and configurations remain unchanged.\n- Languages omitted from this release fall back to the mod's built-in text. See the included language list before updating.\n- Newly completed translations are **machine-assisted**; language corrections and reviews are welcome through the project's GitHub issues.\n",
+  "status": "listed",
+  "file_parts": [
+    "file"
+  ],
+  "primary_file": "file"
+}

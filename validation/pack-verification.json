@@ -28698,7 +28698,13 @@
     "NeoForge_26.2": 294,
     "NeoForge_26.3": 294
   },
-  "latest_sources_match_original_archive": true,
+  "current_pack": {
+    "version_number": "1.4.0+Universal",
+    "status": "PASS",
+    "language_files": 99,
+    "keys_per_language": 294
+  },
+  "historical_archives_preserved": true,
   "editable_source_root": ".",
   "in_game_test": false,
   "comprehensive_linguistic_review": false

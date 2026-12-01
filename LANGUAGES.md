@@ -1,149 +1,111 @@
-# Language coverage
+# Language coverage — 1.4.0+Universal
 
-Source: the original Modrinth 1.3.0 archive, compared with Custom Recipe 1.5.4.
+99 language files are included, each with all 294 current text entries. Existing translations were retained; missing entries were completed with machine assistance or reused from an existing translation of the same language. Full key coverage does not claim native-speaker review.
 
-Version **1.3.0** contains **139 language files**. **English (US and UK), French, Spanish (Spain), and Italian** cover all **294 current text entries**. The other **134 files** cover **201 entries** and fall back to the mod's built-in text for missing entries.
+| Language | Code | Entries |
+| --- | --- | --- |
+| Afrikaans (Suid-Afrika) | `af_za` | 294/294 |
+| العربية (العالم العربي) | `ar_sa` | 294/294 |
+| Azərbaycanca (Azərbaycan) | `az_az` | 294/294 |
+| Башҡортса (Башҡортостан, Рәсәй) | `ba_ru` | 294/294 |
+| Беларуская (Беларусь) | `be_by` | 294/294 |
+| Български (България) | `bg_bg` | 294/294 |
+| Brezhoneg (Breizh) | `br_fr` | 294/294 |
+| Bosanski (Bosna i Hercegovina) | `bs_ba` | 294/294 |
+| Català (Catalunya) | `ca_es` | 294/294 |
+| Čeština (Česko) | `cs_cz` | 294/294 |
+| Cymraeg (Cymru) | `cy_gb` | 294/294 |
+| Dansk (Danmark) | `da_dk` | 294/294 |
+| Deitsch (Österreich) | `de_at` | 294/294 |
+| Schwiizerdütsch (Schwiiz) | `de_ch` | 294/294 |
+| Deutsch (Deutschland) | `de_de` | 294/294 |
+| Ελληνικά (Ελλάδα) | `el_gr` | 294/294 |
+| English (Australia) | `en_au` | 294/294 |
+| English (Canada) | `en_ca` | 294/294 |
+| English (United Kingdom) | `en_gb` | 294/294 |
+| English (New Zealand) | `en_nz` | 294/294 |
+| English (US) | `en_us` | 294/294 |
+| Esperanto (Esperantujo) | `eo_uy` | 294/294 |
+| Español (Argentina) | `es_ar` | 294/294 |
+| Español (Chile) | `es_cl` | 294/294 |
+| Español (Ecuador) | `es_ec` | 294/294 |
+| Español (España) | `es_es` | 294/294 |
+| Español (México) | `es_mx` | 294/294 |
+| Español (Uruguay) | `es_uy` | 294/294 |
+| Español (Venezuela) | `es_ve` | 294/294 |
+| Eesti keel (Eesti) | `et_ee` | 294/294 |
+| Euskara (Euskal Herria) | `eu_es` | 294/294 |
+| فارسی (ايران) | `fa_ir` | 294/294 |
+| Suomi (Suomi) | `fi_fi` | 294/294 |
+| Filipino (Pilipinas) | `fil_ph` | 294/294 |
+| Français (Canada) | `fr_ca` | 294/294 |
+| Français (Suisse) | `fr_ch` | 294/294 |
+| Français (France) | `fr_fr` | 294/294 |
+| Frysk (Fryslân) | `fy_nl` | 294/294 |
+| Gaeilge (Éire) | `ga_ie` | 294/294 |
+| Gàidhlig (Alba) | `gd_gb` | 294/294 |
+| Galego (Galicia / Galiza) | `gl_es` | 294/294 |
+| ʻŌlelo Hawaiʻi (Hawaiʻi) | `haw_us` | 294/294 |
+| עברית (ישראל) | `he_il` | 294/294 |
+| हिंदी (भारत) | `hi_in` | 294/294 |
+| Hrvatski (Hrvatska) | `hr_hr` | 294/294 |
+| Magyar (Magyarország) | `hu_hu` | 294/294 |
+| Հայերեն (Հայաստան) | `hy_am` | 294/294 |
+| Bahasa Indonesia (Indonesia) | `id_id` | 294/294 |
+| Igbo (Naigeria) | `ig_ng` | 294/294 |
+| Íslenska (Ísland) | `is_is` | 294/294 |
+| Italiano (Italia) | `it_it` | 294/294 |
+| 日本語 (日本) | `ja_jp` | 294/294 |
+| Basa Jawa (Jawa, Indhonésiyah) | `jv_id` | 294/294 |
+| ქართული (საქართველო) | `ka_ge` | 294/294 |
+| Қазақша (Қазақстан) | `kk_kz` | 294/294 |
+| ಕನ್ನಡ (ಭಾರತ) | `kn_in` | 294/294 |
+| 한국어 (대한민국) | `ko_kr` | 294/294 |
+| Кыргызча (Кыргызстан) | `ky_kg` | 294/294 |
+| Lëtzebuergesch (Lëtzebuerg) | `lb_lu` | 294/294 |
+| Limburgs (Limburg) | `li_li` | 294/294 |
+| ລາວ (ປະເທດລາວ) | `lo_la` | 294/294 |
+| Lietuvių (Lietuva) | `lt_lt` | 294/294 |
+| Latviešu (Latvija) | `lv_lv` | 294/294 |
+| Македонски (Северна Македонија) | `mk_mk` | 294/294 |
+| Монгол (Монгол Улс) | `mn_mn` | 294/294 |
+| Bahasa Melayu (Malaysia) | `ms_my` | 294/294 |
+| Malti (Malta) | `mt_mt` | 294/294 |
+| Vlaams (België) | `nl_be` | 294/294 |
+| Nederlands (Nederland) | `nl_nl` | 294/294 |
+| Norsk bokmål (Norge) | `no_no` | 294/294 |
+| Occitan (Occitània) | `oc_fr` | 294/294 |
+| Polski (Polska) | `pl_pl` | 294/294 |
+| Português (Brasil) | `pt_br` | 294/294 |
+| Português (Portugal) | `pt_pt` | 294/294 |
+| Română (România) | `ro_ro` | 294/294 |
+| Русский (Россия) | `ru_ru` | 294/294 |
+| Davvisámegiella (Sápmi) | `se_no` | 294/294 |
+| Slovenčina (Slovensko) | `sk_sk` | 294/294 |
+| Slovenščina (Slovenija) | `sl_si` | 294/294 |
+| Soomaali (Soomaaliya) | `so_so` | 294/294 |
+| Shqip (Shqipëri) | `sq_al` | 294/294 |
+| Srpski (Srbija) | `sr_cs` | 294/294 |
+| Српски (Србија) | `sr_sp` | 294/294 |
+| Svenska (Sverige) | `sv_se` | 294/294 |
+| தமிழ் (இந்தியா) | `ta_in` | 294/294 |
+| ไทย (ประเทศไทย) | `th_th` | 294/294 |
+| Tagalog (Pilipinas) | `tl_ph` | 294/294 |
+| Türkçe (Türkiye) | `tr_tr` | 294/294 |
+| Татарча (Татарстан, Рәсәй) | `tt_ru` | 294/294 |
+| Українська (Україна) | `uk_ua` | 294/294 |
+| Özbekça (Özbekiston) | `uz_uz` | 294/294 |
+| Català (Valencià) (País Valencià) | `val_es` | 294/294 |
+| Tiếng Việt (Việt Nam) | `vi_vn` | 294/294 |
+| ייִדיש (אשכנזיש יידן) | `yi_de` | 294/294 |
+| Yorùbá (Nàìjíríà) | `yo_ng` | 294/294 |
+| 简体中文 (中国大陆) | `zh_cn` | 294/294 |
+| 繁體中文 (香港特別行政區) | `zh_hk` | 294/294 |
+| 繁體中文 (台灣) | `zh_tw` | 294/294 |
+| بهاس ملايو (مليسيا) | `zlm_arab` | 294/294 |
 
-The translation-quality labels below were supplied on the Modrinth project page by the contributor; this technical audit does not certify their linguistic accuracy. The 18 entries marked Untranslated include Anglish and Shakespearean English. Sixteen of these are non-English locales; all 18 reproduce nearly all legacy English text.
+## Excluded from this release
 
-| Language | Code | Status | Entries in 1.3.0 |
-| --- | --- | --- | --- |
-| Afrikaans | af_za | Reliable translation | 201/294 |
-| Albanian | sq_al | Reliable translation | 201/294 |
-| German (Germany) | de_de | Reliable translation | 201/294 |
-| Arabic | ar_sa | Reliable translation | 201/294 |
-| Armenian | hy_am | Reliable translation | 201/294 |
-| Asturian | ast_es | Reliable translation | 201/294 |
-| Azerbaijani | az_az | Reliable translation | 201/294 |
-| Bashkir | ba_ru | Reliable translation | 201/294 |
-| Basque | eu_es | Reliable translation | 201/294 |
-| Belarusian (Cyrillic) | be_by | Reliable translation | 201/294 |
-| Breton | br_fr | Reliable translation | 201/294 |
-| Bulgarian | bg_bg | Reliable translation | 201/294 |
-| Catalan | ca_es | Reliable translation | 201/294 |
-| Chavacano de Zamboanga | cbk_zam | Reliable translation | 201/294 |
-| Classical Chinese | lzh | Reliable translation | 201/294 |
-| Simplified Chinese | zh_cn | Reliable translation | 201/294 |
-| Korean | ko_kr | Reliable translation | 201/294 |
-| Cornish | kw_gb | Reliable translation | 201/294 |
-| Croatian | hr_hr | Reliable translation | 201/294 |
-| Danish | da_dk | Reliable translation | 201/294 |
-| Spanish (Spain) | es_es | Reliable translation | 294/294 |
-| Esperanto | eo_uy | Reliable translation | 201/294 |
-| Estonian | et_ee | Reliable translation | 201/294 |
-| Faroese | fo_fo | Reliable translation | 201/294 |
-| Filipino | fil_ph | Reliable translation | 201/294 |
-| Finnish | fi_fi | Reliable translation | 201/294 |
-| French (France) | fr_fr | Reliable translation | 294/294 |
-| Western Frisian | fy_nl | Reliable translation | 201/294 |
-| Friulian | fur_it | Reliable translation | 201/294 |
-| Scottish Gaelic | gd_gb | Reliable translation | 201/294 |
-| Galician | gl_es | Reliable translation | 201/294 |
-| Welsh | cy_gb | Reliable translation | 201/294 |
-| Georgian | ka_ge | Reliable translation | 201/294 |
-| Greek | el_gr | Reliable translation | 201/294 |
-| Hawaiian | haw_us | Reliable translation | 201/294 |
-| Hebrew | he_il | Reliable translation | 201/294 |
-| Hindi | hi_in | Reliable translation | 201/294 |
-| Høgnorsk | hn_no | Reliable translation | 201/294 |
-| Hungarian | hu_hu | Reliable translation | 201/294 |
-| Ido | io_en | Reliable translation | 201/294 |
-| Igbo | ig_ng | Reliable translation | 201/294 |
-| Indonesian | id_id | Reliable translation | 201/294 |
-| Interslavic | isv | Reliable translation | 201/294 |
-| Irish | ga_ie | Reliable translation | 201/294 |
-| Icelandic | is_is | Reliable translation | 201/294 |
-| Italian | it_it | Reliable translation | 294/294 |
-| Japanese | ja_jp | Reliable translation | 201/294 |
-| Javanese | jv_id | Reliable translation | 201/294 |
-| Kannada | kn_in | Reliable translation | 201/294 |
-| Kazakh | kk_kz | Reliable translation | 201/294 |
-| Kyrgyz | ky_kg | Reliable translation | 201/294 |
-| Lao | lo_la | Reliable translation | 201/294 |
-| Latvian | lv_lv | Reliable translation | 201/294 |
-| Limburgish | li_li | Reliable translation | 201/294 |
-| Lithuanian | lt_lt | Reliable translation | 201/294 |
-| Lombard | lmo | Reliable translation | 201/294 |
-| Luxembourgish | lb_lu | Reliable translation | 201/294 |
-| Macedonian | mk_mk | Reliable translation | 201/294 |
-| Malay (Jawi) | zlm_arab | Reliable translation | 201/294 |
-| Maltese | mt_mt | Reliable translation | 201/294 |
-| Mongolian (Cyrillic) | mn_mn | Reliable translation | 201/294 |
-| Dutch (Netherlands) | nl_nl | Reliable translation | 201/294 |
-| Norwegian Bokmål | no_no | Reliable translation | 201/294 |
-| Occitan | oc_fr | Reliable translation | 201/294 |
-| Uzbek | uz_uz | Reliable translation | 201/294 |
-| Persian | fa_ir | Reliable translation | 201/294 |
-| Polish | pl_pl | Reliable translation | 201/294 |
-| Portuguese (Brazil) | pt_br | Reliable translation | 201/294 |
-| Romanian | ro_ro | Reliable translation | 201/294 |
-| Russian | ru_ru | Reliable translation | 201/294 |
-| Northern Sami | se_no | Reliable translation | 201/294 |
-| Silesian | szl | Reliable translation | 201/294 |
-| Slovak | sk_sk | Reliable translation | 201/294 |
-| Slovenian | sl_si | Reliable translation | 201/294 |
-| Somali | so_so | Reliable translation | 201/294 |
-| Swedish | sv_se | Reliable translation | 201/294 |
-| Tamil | ta_in | Reliable translation | 201/294 |
-| Tatar | tt_ru | Reliable translation | 201/294 |
-| Czech | cs_cz | Reliable translation | 201/294 |
-| Thai | th_th | Reliable translation | 201/294 |
-| Toki Pona | tok | Reliable translation | 201/294 |
-| Turkish | tr_tr | Reliable translation | 201/294 |
-| Ukrainian | uk_ua | Reliable translation | 201/294 |
-| Venetian | vec_it | Reliable translation | 201/294 |
-| Vietnamese | vi_vn | Reliable translation | 201/294 |
-| Yiddish | yi_de | Reliable translation | 201/294 |
-| Yoruba | yo_ng | Reliable translation | 201/294 |
-| German (Austria) | de_at | Adaptation / variant | 201/294 |
-| German (Switzerland) | de_ch | Adaptation / variant | 201/294 |
-| Low German | nds_de | Adaptation / variant | 201/294 |
-| Bavarian | bar | Adaptation / variant | 201/294 |
-| Belarusian (Latin alphabet) | be_latn | Adaptation / variant | 201/294 |
-| Bosnian | bs_ba | Adaptation / variant | 201/294 |
-| Traditional Chinese (Taiwan) | zh_tw | Adaptation / variant | 201/294 |
-| Traditional Chinese (Hong Kong) | zh_hk | Adaptation / variant | 201/294 |
-| Spanish (Argentina) | es_ar | Adaptation / variant | 201/294 |
-| Spanish (Chile) | es_cl | Adaptation / variant | 201/294 |
-| Spanish (Ecuador) | es_ec | Adaptation / variant | 201/294 |
-| Spanish (Mexico) | es_mx | Adaptation / variant | 201/294 |
-| Spanish (Uruguay) | es_uy | Adaptation / variant | 201/294 |
-| Spanish (Venezuela) | es_ve | Adaptation / variant | 201/294 |
-| East Franconian | fra_de | Adaptation / variant | 201/294 |
-| French (Canada) | fr_ca | Adaptation / variant | 201/294 |
-| French (Switzerland) | fr_ch | Adaptation / variant | 201/294 |
-| Upper Saxon | sxu | Adaptation / variant | 201/294 |
-| Indonesian (old spelling) | qid | Adaptation / variant | 201/294 |
-| Kölsch | ksh | Adaptation / variant | 201/294 |
-| Malay (Latin alphabet) | ms_my | Adaptation / variant | 201/294 |
-| Dutch (Belgium) | nl_be | Adaptation / variant | 201/294 |
-| Norwegian Nynorsk | nn_no | Adaptation / variant | 201/294 |
-| Portuguese (Portugal) | pt_pt | Adaptation / variant | 201/294 |
-| Russian (pre-reform spelling) | rpr | Adaptation / variant | 201/294 |
-| Serbian (Latin alphabet) | sr_cs | Adaptation / variant | 201/294 |
-| Serbian (Cyrillic) | sr_sp | Adaptation / variant | 201/294 |
-| Tagalog | tl_ph | Adaptation / variant | 201/294 |
-| Valencian | val_es | Adaptation / variant | 201/294 |
-| English (USA) | en_us | English variant | 294/294 |
-| English (Australia) | en_au | English variant | 201/294 |
-| English (Canada) | en_ca | English variant | 201/294 |
-| English (New Zealand) | en_nz | English variant | 201/294 |
-| English (UK) | en_gb | English variant | 294/294 |
-| Andalusian | esan | Untranslated | 201/294 |
-| Shakespearean English | enws | Untranslated | 201/294 |
-| Anglish | enp | Untranslated | 201/294 |
-| Brabantian | brb | Untranslated | 201/294 |
-| Cantabrian | qcb_es | Untranslated | 201/294 |
-| Elfdalian | ovd | Untranslated | 201/294 |
-| Gallo | go_fr | Untranslated | 201/294 |
-| Gothic | got_de | Untranslated | 201/294 |
-| Halych dialect | hal_ua | Untranslated | 201/294 |
-| Lojban | jbo_en | Untranslated | 201/294 |
-| Nahuatl | nah | Untranslated | 201/294 |
-| Popoloca | pls | Untranslated | 201/294 |
-| Rusyn | ry_ua | Untranslated | 201/294 |
-| Sakha | sah_sah | Untranslated | 201/294 |
-| Chuvash | cv_cu | Untranslated | 201/294 |
-| Tzotzil | tzo_mx | Untranslated | 201/294 |
-| Viossa | vp_vl | Untranslated | 201/294 |
-| Võro | vro | Untranslated | 201/294 |
+Eighteen English-only placeholders were removed. Twenty-two other locales require manual completion and are not shipped. All previous files remain in the archived 1.2.0 and 1.3.0 ZIPs.
+
+`ast_es`, `bar`, `be_latn`, `brb`, `cbk_zam`, `cv_cu`, `enp`, `enws`, `esan`, `fo_fo`, `fra_de`, `fur_it`, `go_fr`, `got_de`, `hal_ua`, `hn_no`, `io_en`, `isv`, `jbo_en`, `ksh`, `kw_gb`, `lmo`, `lzh`, `nah`, `nds_de`, `nn_no`, `ovd`, `pls`, `qcb_es`, `qid`, `rpr`, `ry_ua`, `sah_sah`, `sxu`, `szl`, `tok`, `tzo_mx`, `vec_it`, `vp_vl`, `vro`
