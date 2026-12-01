@@ -1,0 +1,15 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "supported_formats": [
+      6,
+      64
+    ],
+    "min_format": 6,
+    "max_format": [
+      97,
+      1
+    ],
+    "description": "Custom Recipe Traduction - Gamera75 v1.3.0"
+  }
+}

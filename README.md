@@ -1,41 +1,54 @@
 # Custom Recipe [Translations]
 
-**Additional interface translations for Custom Recipe.**
+**Translation resource pack by Gamera75 for Custom Recipe by ZazacTTV (Zazac1).**
 
-This branch is reserved for the translation resource pack by **Gamera75**, in collaboration with **ZazacTTV (Zazac1)**.
+[Modrinth project](https://modrinth.com/project/xBrBqRwH) · [Report a translation pack issue](https://github.com/Zazac1/CustomRecipe/issues/new?title=%5BTranslation%20pack%5D%20&body=%23%23%20Translation%20pack%20problem%0A%0APack%3A%20Custom%20Recipe%20%5BTranslations%5D%0ASource%20branch%3A%20translations%0A%0A-%20Language%3A%0A-%20Minecraft%20version%3A%0A-%20Mod%20loader%3A%0A-%20Custom%20Recipe%20version%3A%0A-%20Translation%20pack%20version%3A%0A%0A%23%23%20Incorrect%20or%20missing%20text%0A%0A%0A%23%23%20Suggested%20correction%0A%0A%0A%23%23%20Steps%20to%20reproduce%20or%20screenshot%0A%0A) · [Language coverage](LANGUAGES.md) · [Verification report](validation/PACK_REVIEW.md)
 
-[Modrinth project](https://modrinth.com/project/xBrBqRwH) · [Report a translation pack issue](https://github.com/Zazac1/CustomRecipe/issues/new?title=%5BTranslation%20pack%5D%20&body=%23%23%20Translation%20pack%20problem%0A%0APack%3A%20Custom%20Recipe%20%5BTranslations%5D%0ASource%20branch%3A%20translations%0A%0A-%20Language%3A%0A-%20Minecraft%20version%3A%0A-%20Mod%20loader%3A%0A-%20Custom%20Recipe%20version%3A%0A-%20Translation%20pack%20version%3A%0A%0A%23%23%20Incorrect%20or%20missing%20text%0A%0A%0A%23%23%20Suggested%20correction%0A%0A%0A%23%23%20Steps%20to%20reproduce%20or%20screenshot%0A%0A) · [Original mod](https://modrinth.com/mod/custom-recipes-mod)
+## Imported releases
 
-## Project status
+| Pack version | Original ZIP | Language files | Coverage against Custom Recipe 1.5.4 |
+| --- | --- | --- | --- |
+| 1.2.0 | [Original archive](releases/1.2.0/CustomRecipe_Gamera75_v1.2.0_all_langages.zip) | 139 | 201/294 entries in every file |
+| 1.3.0 | [Original archive](releases/1.3.0/CustomRecipe_Gamera75_v1.3.0_all_langages.zip) | 139 | 294/294 in en_us, en_gb, fr_fr, es_es and it_it; 201/294 in the other 134 |
 
-The translation pack release files have not been added yet. Files inherited from the mod's base branch are not a translation pack release. Language counts, translation completeness, and pack compatibility will be documented after the pack files are available.
+The original archives are preserved byte for byte with their Modrinth metadata. Their SHA-1 and SHA-512 hashes have been verified.
 
-## Compatibility and releases
+The editable sources in [`resource-pack/`](resource-pack) are extracted from **1.3.0** and match its archive exactly. Files inherited elsewhere from the mod's base branch are not pack sources. No translation text or published release was changed during this import.
 
-**One resource pack for all Custom Recipe versions.** The same ZIP is intended for all Minecraft versions and loaders supported by the mod. Older mod versions may leave hard-coded text in English; Custom Recipe 1.5.4 or later exposes more interface text for translation.
+## Compatibility
 
-When the first pack release is uploaded, inspect its language files and document the exact included languages and any incomplete translations. Do not infer the language count from earlier descriptions.
+**One resource pack for all Custom Recipe versions.** Both archives contain hybrid resource pack metadata covering formats **6 through 97.1**, which covers the current mod's Minecraft versions through **26.3**. Older clients may show a newer-pack warning because the shared legacy pack_format is 15. The languages available in Minecraft's language menu depend on the game version.
 
-## Translation files
+Custom Recipe **1.5.4 or later** makes more interface text available for translation. Missing translations fall back to the mod's built-in text. A language file with all keys is not proof of translation quality.
 
-Resource pack translations belong in:
+The Modrinth releases currently omit **26.1, 26.1.1, 26.1.2, 26.2 and 26.3** from their compatibility lists despite the metadata range. See the [review](validation/PACK_REVIEW.md) for all warnings.
+
+## Verify the import
+
+Run with Python 3 and the standard library:
 
 ```text
-assets/customrecipe/lang/<language_code>.json
+python tools/verify_translation_packs.py
 ```
 
-Translate the values while preserving translation keys, format placeholders such as `%s`, and escape sequences. The `customrecipe.language_tag` value must be the appropriate BCP 47 language tag, rather than a translated sentence.
+To additionally compare the reference key set and format arguments with all 17 local mod variants:
 
-Use the Custom Recipe **1.5.4** language files as the reference for the newly translatable interface text. A resource pack cannot translate text that remains hard-coded in an older mod version.
+```text
+python tools/verify_translation_packs.py --mod-workspace /path/to/CustomRecipies
+```
 
-## Reporting problems
+The script checks hashes, ZIP safety and integrity, UTF-8/JSON, duplicate keys, empty values, format placeholders, coverage, pack metadata, PNG checksums, release differences, and equality of editable sources with the latest original archive. It writes [`validation/pack-verification.json`](validation/pack-verification.json) and exits with a nonzero status on a technical failure.
 
-[Open a translation pack issue](https://github.com/Zazac1/CustomRecipe/issues/new?title=%5BTranslation%20pack%5D%20&body=%23%23%20Translation%20pack%20problem%0A%0APack%3A%20Custom%20Recipe%20%5BTranslations%5D%0ASource%20branch%3A%20translations%0A%0A-%20Language%3A%0A-%20Minecraft%20version%3A%0A-%20Mod%20loader%3A%0A-%20Custom%20Recipe%20version%3A%0A-%20Translation%20pack%20version%3A%0A%0A%23%23%20Incorrect%20or%20missing%20text%0A%0A%0A%23%23%20Suggested%20correction%0A%0A%0A%23%23%20Steps%20to%20reproduce%20or%20screenshot%0A%0A) and include the selected language, incorrect or missing text, suggested correction, and Minecraft, mod, and pack versions.
+These are file and metadata checks. No in-game launch or comprehensive linguistic review is claimed.
 
-GitHub issues are shared across the repository's branches. The **[Translation pack]** title prefix identifies reports for this resource pack. Use the regular [mod issue form](https://github.com/Zazac1/CustomRecipe/issues/new) for mod gameplay bugs.
+## Contributing and reporting
+
+Translations belong in `resource-pack/assets/customrecipe/lang/<language_code>.json`. Preserve identifiers, `%s` format arguments, and escape sequences. `customrecipe.language_tag` is a BCP 47 locale tag.
+
+[Report a pack problem](https://github.com/Zazac1/CustomRecipe/issues/new?title=%5BTranslation%20pack%5D%20&body=%23%23%20Translation%20pack%20problem%0A%0APack%3A%20Custom%20Recipe%20%5BTranslations%5D%0ASource%20branch%3A%20translations%0A%0A-%20Language%3A%0A-%20Minecraft%20version%3A%0A-%20Mod%20loader%3A%0A-%20Custom%20Recipe%20version%3A%0A-%20Translation%20pack%20version%3A%0A%0A%23%23%20Incorrect%20or%20missing%20text%0A%0A%0A%23%23%20Suggested%20correction%0A%0A%0A%23%23%20Steps%20to%20reproduce%20or%20screenshot%0A%0A) with your selected language, incorrect text, suggested correction, and game, mod and pack versions. Issues are shared across branches; **[Translation pack]** identifies pack reports. The source branch is `translations`.
 
 ## Credits and license
 
+- Translation pack: **Gamera75**
 - Original mod: **ZazacTTV (Zazac1)**
-- Translation pack: **Gamera75**, in collaboration with ZazacTTV
 - License: **MIT**; see [LICENSE](LICENSE).
