@@ -226,11 +226,13 @@ def main():
     metadata = load_json((release_dir / 'modrinth-version.json').read_bytes())
     with zipfile.ZipFile(release_dir / metadata['files'][0]['filename']) as pack:
         archive_files = {name: pack.read(name) for name in pack.namelist() if not name.endswith('/')}
-    editable = {p.relative_to(ROOT / 'resource-pack').as_posix(): p.read_bytes()
-                for p in (ROOT / 'resource-pack').rglob('*') if p.is_file()}
+    pack_files = [ROOT / 'pack.mcmeta', ROOT / 'pack.png']
+    pack_files.extend(p for p in (ROOT / 'assets').rglob('*') if p.is_file())
+    editable = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in pack_files}
     if editable != archive_files:
         raise ValueError('Editable resource-pack sources differ from the original latest archive')
     report['latest_sources_match_original_archive'] = True
+    report['editable_source_root'] = '.'
     report['in_game_test'] = False
     report['comprehensive_linguistic_review'] = False
     destination = ROOT / 'validation/pack-verification.json'

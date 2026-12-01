@@ -1,15 +1,9 @@
-.gradle/
-.gradle-user/
+# Generated resource pack ZIPs
 build/
-bin/
-out/
-run/
-run-client/
-run-server/
-.idea/
-*.iml
-*.ipr
-*.iws
 
-# Loom generated files
-remappedSrc/
+# Python and editor files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.idea/

@@ -52,7 +52,7 @@ Older clients may still show the legacy newer-pack warning. A shared JSON-only l
 ## Reproducibility and limits
 
 - Downloaded ZIPs and Modrinth metadata are archived unchanged under releases/.
-- The editable resource-pack/ tree matches the latest original archive byte for byte.
+- The editable pack files at the repository root (assets/, pack.mcmeta, pack.png) match the latest original archive byte for byte.
 - No duplicate JSON keys, empty values, malformed UTF-8 or placeholder mismatches were found.
 - No unknown language codes were found against the Minecraft 26.3 registry.
 - No in-game test was performed. Linguistic accuracy across 139 locale files is not certified.

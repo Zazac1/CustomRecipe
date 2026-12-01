@@ -1,7 +1,9 @@
 # Preserve the exact bytes imported from Modrinth, including on Windows.
 releases/** -text
 releases/*/modrinth-version.json text eol=lf
-resource-pack/** -text
+assets/** -text
+pack.mcmeta -text
+pack.png -text
 .gitattributes text eol=lf
 reference/** text eol=lf
 tools/** text eol=lf

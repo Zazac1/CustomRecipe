@@ -13,7 +13,29 @@
 
 The original archives are preserved byte for byte with their Modrinth metadata. Their SHA-1 and SHA-512 hashes have been verified.
 
-The editable sources in [`resource-pack/`](resource-pack) are extracted from **1.3.0** and match its archive exactly. Files inherited elsewhere from the mod's base branch are not pack sources. No translation text or published release was changed during this import.
+The repository root is the resource pack source directory. [`pack.mcmeta`](pack.mcmeta), [`pack.png`](pack.png), and [`assets/`](assets) are extracted from **1.3.0** and match its archive exactly. The inherited Java and Gradle mod project has been removed from this branch. No translation text or published release was changed.
+
+## Pack directory and ZIP export
+
+```text
+pack.mcmeta
+pack.png
+assets/
+  customrecipe/
+    lang/
+      en_us.json
+      ...
+```
+
+Edit the language files directly under `assets/customrecipe/lang/`.
+
+To create an installable resource pack ZIP from this directory:
+
+```text
+python tools/build_pack.py
+```
+
+The result is `build/CustomRecipe-Translations.zip`. Its root contains `pack.mcmeta`, `pack.png`, and `assets/`, without an extra enclosing directory. Repository documentation, old release archives, references, and verification tools are excluded. You can also zip those three root entries manually.
 
 ## Compatibility
 
@@ -43,7 +65,7 @@ These are file and metadata checks. No in-game launch or comprehensive linguisti
 
 ## Contributing and reporting
 
-Translations belong in `resource-pack/assets/customrecipe/lang/<language_code>.json`. Preserve identifiers, `%s` format arguments, and escape sequences. `customrecipe.language_tag` is a BCP 47 locale tag.
+Translations belong in `assets/customrecipe/lang/<language_code>.json`. Preserve identifiers, `%s` format arguments, and escape sequences. `customrecipe.language_tag` is a BCP 47 locale tag.
 
 [Report a pack problem](https://github.com/Zazac1/CustomRecipe/issues/new?title=%5BTranslation%20pack%5D%20&body=%23%23%20Translation%20pack%20problem%0A%0APack%3A%20Custom%20Recipe%20%5BTranslations%5D%0ASource%20branch%3A%20translations%0A%0A-%20Language%3A%0A-%20Minecraft%20version%3A%0A-%20Mod%20loader%3A%0A-%20Custom%20Recipe%20version%3A%0A-%20Translation%20pack%20version%3A%0A%0A%23%23%20Incorrect%20or%20missing%20text%0A%0A%0A%23%23%20Suggested%20correction%0A%0A%0A%23%23%20Steps%20to%20reproduce%20or%20screenshot%0A%0A) with your selected language, incorrect text, suggested correction, and game, mod and pack versions. Issues are shared across branches; **[Translation pack]** identifies pack reports. The source branch is `translations`.
 
