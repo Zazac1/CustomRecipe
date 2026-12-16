@@ -217,8 +217,8 @@ public class VanillaRecipesScreen extends Screen {
     @Override
     protected void init() {
 
-        addRenderableOnly((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, minecraft, parent.target(),
-                parent.target().isWorld() ? parent.target().displayName() : "Global Library"));
+        ScreenRenderables.add(this, ctx -> RecipeTargetBadge.draw(ctx, minecraft, parent.target(),
+                parent.target().isWorld() ? UiText.targetName(parent.target()) : UiText.tr("customrecipe.screen.global_library")));
         // Search shares the exact inner left/right margins of the recipe table.
         int clearSearchX = recipeContentRight() - 18;
         searchField = addRenderableWidget(new EditBox(font, recipeContentX(), LEFT_SEARCH_Y,
@@ -237,7 +237,7 @@ public class VanillaRecipesScreen extends Screen {
             pendingSearchTicks = -1;
             resetSearch();
         }).bounds(clearSearchX, LEFT_SEARCH_Y, 18, 18).build());
-        addRenderableOnly((ctx, mx, my, d) -> CustomRecipeSprites.draw(ctx,
+        ScreenRenderables.add(this, ctx -> CustomRecipeSprites.draw(ctx,
                 CustomRecipeSprites.REJECT, clearSearchX, LEFT_SEARCH_Y, 18, 18));
 
         addRenderableWidget(Button.builder(Component.translatable("customrecipe.vanilla.ingredient", Component.translatable(matchIngredients ? "customrecipe.recipe.on" : "customrecipe.recipe.off")), b -> {
@@ -272,7 +272,7 @@ public class VanillaRecipesScreen extends Screen {
         String saveLabel = Component.translatable("customrecipe.button.save").getString();
         addRenderableWidget(Button.builder(Component.empty(), b -> parent.saveFromSubmenu())
                 .bounds(width / 2 - 100, bottom, 200, 22).build());
-        addRenderableOnly((ctx, mouseX, mouseY, delta) -> {
+        ScreenRenderables.add(this, ctx -> {
             int iconX = width / 2 - font.width(saveLabel) / 2 - 20;
             CustomRecipeSprites.draw(ctx, CustomRecipeSprites.SAVE, iconX, bottom + 3, 16, 16);
             ctx.centeredText(font, saveLabel, width / 2, bottom + 7, 0xFFFFFFFF);
@@ -816,10 +816,13 @@ public class VanillaRecipesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        float delta = ctx.partialTicks();
         ctx.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         renderPanels(ctx);
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx);
         if (loading && recipes.isEmpty()) {
             ctx.text(font, Component.translatable("customrecipe.vanilla.loading"), 8, LEFT_ROWS_Y + 2, 0xBBBBBB, false);
             return;
@@ -827,7 +830,7 @@ public class VanillaRecipesScreen extends Screen {
 
         List<VanillaRecipePage.VanillaRecipeInfo> shownRecipes = filteredRecipes();
         // Deliberately concise: the toolbar occupies the same upper area as this status line.
-        String countText = "Found " + total + " recipes";
+        String countText = UiText.tr("customrecipe.vanilla.found", total);
         ctx.text(font, Component.literal(countText), 8, LEFT_HEADER_Y, 0xFFFFEE88, false);
         if (shownRecipes.isEmpty()) {
             ctx.text(font, Component.translatable("customrecipe.vanilla.none"), 8, LEFT_ROWS_Y + 2, 0xFFBBBBBB, false);
@@ -870,11 +873,11 @@ public class VanillaRecipesScreen extends Screen {
     private void renderPreview(GuiGraphicsExtractor ctx) {
         int centerX = previewBoxX() + previewBoxW() / 2;
         if (selectedRecipe == null) {
-            ctx.centeredText(font, Component.literal("Select a recipe to preview"), centerX,
+            ctx.centeredText(font, Component.literal(UiText.tr("customrecipe.vanilla.select_preview")), centerX,
                     previewBoxY() + 14, 0xFFAAAAAA);
             return;
         }
-        ctx.centeredText(font, Component.literal("Recipe Preview"), centerX, previewBoxY() + 10, 0xFFFFFFFF);
+        ctx.centeredText(font, Component.literal(UiText.tr("customrecipe.details.title")), centerX, previewBoxY() + 10, 0xFFFFFFFF);
         ctx.centeredText(font, Component.literal(selectedRecipe.id()), centerX, previewBoxY() + 26, 0xFFAAAAAA);
 
         int gridX = previewGridX();
@@ -889,25 +892,25 @@ public class VanillaRecipesScreen extends Screen {
         ctx.text(font, "->", gridX + 82, gridY + 27, 0xFFFFFFFF, true);
         ctx.fill(gridX + 108, gridY + 24, gridX + 132, gridY + 48, 0xFF303030);
         drawPreviewItem(ctx, selectedRecipe.result(), gridX + 112, gridY + 28);
-        String layout = selectedRecipe.shapeless() ? "Shapeless: JSON ingredient order"
-                : "Shaped: " + selectedRecipe.gridWidth() + "x" + selectedRecipe.gridHeight() + " pattern";
+        String layout = selectedRecipe.shapeless() ? UiText.tr("customrecipe.details.shapeless_layout")
+                : UiText.tr("customrecipe.details.shaped_layout", selectedRecipe.gridWidth(), selectedRecipe.gridHeight());
         // The recipe ID above is the one canonical name in this compact view.
         // Keeping the format beneath it avoids a second, potentially overflowing output name.
         ctx.centeredText(font, Component.literal(layout), centerX, previewBoxY() + 42, 0xFFAAAAAA);
 
         int variantsX = previewVariantGridX();
         if (selectedDetails == null) {
-            ctx.centeredText(font, Component.literal("Loading variants…"), centerX,
+            ctx.centeredText(font, Component.literal(UiText.tr("customrecipe.vanilla.loading_variants")), centerX,
                     previewVariantGridY() - 18, 0xFFAAAAAA);
             return;
         }
         if (selectedDetails.variants().isEmpty()) {
             // This occupies the variants section rather than competing with the craft summary.
-            ctx.centeredText(font, Component.literal("No interchangeable material"), centerX,
+            ctx.centeredText(font, Component.literal(UiText.tr("customrecipe.details.no_variants")), centerX,
                     previewVariantGridY() - 18, 0xFFAAAAAA);
             return;
         }
-        ctx.centeredText(font, Component.literal("Material variants"), centerX,
+        ctx.centeredText(font, Component.literal(UiText.tr("customrecipe.details.material_variants")), centerX,
                 previewVariantGridY() - 18, 0xFFFFFFFF);
         int variantColumns = previewVariantColumns();
         for (int index = 0; index < Math.min(48, selectedDetails.variants().size()); index++) {

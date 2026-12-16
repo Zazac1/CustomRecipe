@@ -9,8 +9,8 @@
   ],
   "contact": {
     "homepage": "https://github.com/Zazac1/CustomRecipe",
-    "sources":  "https://github.com/Zazac1/CustomRecipe",
-    "issues":   "https://github.com/Zazac1/CustomRecipe/issues"
+    "sources": "https://github.com/Zazac1/CustomRecipe",
+    "issues": "https://github.com/Zazac1/CustomRecipe/issues"
   },
   "license": "MIT",
   "icon": "assets/customrecipe/icon.png",
@@ -30,9 +30,9 @@
     "customrecipe.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "26.3",
-    "java": ">=21",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
+    "java": ">=25",
     "fabric-api": "*"
   },
   "suggests": {

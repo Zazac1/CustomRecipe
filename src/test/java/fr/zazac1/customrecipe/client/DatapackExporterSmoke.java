@@ -95,6 +95,7 @@ public final class DatapackExporterSmoke {
         formats.put("26.1", 101);
         formats.put("26.2", 107);
         formats.put("26.3", 121);
+        formats.put("26.4", 129);
 
         require(DatapackExporter.supportedVersions().equals(String.join(", ", formats.keySet())),
                 "Supported-version display is incomplete or unordered");

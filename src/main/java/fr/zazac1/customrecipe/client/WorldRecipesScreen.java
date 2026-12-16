@@ -64,7 +64,7 @@ final class WorldRecipesScreen extends Screen {
                 toggle(target);
                 rebuildWidgets();
             }).bounds(x + 24, rowY, 316, 18).build());
-            addRenderableOnly((ctx, mouseX, mouseY, delta) -> CustomRecipeSprites.draw(ctx,
+            ScreenRenderables.add(this, ctx -> CustomRecipeSprites.draw(ctx,
                     isEnabled(target) ? CustomRecipeSprites.ACCEPT : CustomRecipeSprites.REJECT,
                     x, rowY, 18, 18));
             y += 22;
@@ -105,7 +105,7 @@ final class WorldRecipesScreen extends Screen {
 
     private String recipeName(CustomRecipeEntry recipe) {
         String id = recipe.result == null || recipe.result.isBlank() ? recipe.id : recipe.result;
-        if (id == null || id.isBlank()) return "Unnamed recipe";
+        if (id == null || id.isBlank()) return UiText.tr("customrecipe.recipe.unnamed");
         String path = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
         StringBuilder name = new StringBuilder();
         for (String word : path.split("_")) {
@@ -126,10 +126,13 @@ final class WorldRecipesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         context.centeredText(font, title, width / 2, 12, 0xFFFFFF);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
 
     @Override

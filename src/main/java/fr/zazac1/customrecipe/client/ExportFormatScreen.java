@@ -38,8 +38,11 @@ final class ExportFormatScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        returnTo.extractRenderState(context, -10_000, -10_000, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
+        context.extractWithoutMouse(() -> returnTo.extractRenderState(context));
         context.nextStratum();
         context.fill(0, 0, width, height, 0x98000000);
         int panelWidth = 300;
@@ -48,7 +51,7 @@ final class ExportFormatScreen extends Screen {
         int panelY = height / 2 - 72;
         context.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF8181B1E);
         border(context, panelX, panelY, panelWidth, panelHeight);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         context.centeredText(font, title, width / 2, panelY + 12, 0xFFFFFFFF);
         context.centeredText(font, Component.translatable("customrecipe.export.choose"),
                 width / 2, panelY + 26, 0xFFB8C7C1);

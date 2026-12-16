@@ -83,7 +83,10 @@ final class CustomItemsScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         int rowWidth = rowWidth();
         int x = rowX();
@@ -96,7 +99,7 @@ final class CustomItemsScreen extends Screen {
             int rowY = top + (i - start) * 28;
             context.fill(x, rowY, x + rowWidth, rowY + 26, 0xAA202630);
         }
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         context.centeredText(font, title, width / 2, 18, 0xFFFFFFFF);
         context.centeredText(font, Component.translatable("customrecipe.custom_items.command_hint"), width / 2, 33, 0xFFAAAAAA);
         for (int i = start; i < Math.min(parent.customItems.size(), start + pageSize); i++) {

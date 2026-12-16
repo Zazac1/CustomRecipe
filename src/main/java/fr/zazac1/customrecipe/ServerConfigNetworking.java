@@ -2,7 +2,7 @@ package fr.zazac1.customrecipe;
 
 import com.google.gson.Gson;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -66,35 +66,35 @@ public final class ServerConfigNetworking {
         });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-            var permission = new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS);
+            net.minecraft.server.permissions.PermissionProviderCheck<CommandSourceStack> permission = net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS);
             dispatcher.register(literal("customrecipe_item")
-                    .requires(source -> environment != net.minecraft.commands.Commands.CommandSelection.DEDICATED
-                            || source.permissions().hasPermission(permission))
+                    .requires(environment == net.minecraft.commands.Commands.CommandSelection.DEDICATED
+                            ? permission : net.minecraft.server.permissions.PermissionProviderCheck.ALWAYS_PASS.cast())
                     .then(literal("save")
                             .executes(context -> saveHeldItem(context.getSource(), null, null, false))
-                            .then(argument("name", StringArgumentType.greedyString())
+                            .then(argument("name", StringArgument.greedyString())
                                     .executes(context -> saveHeldItem(context.getSource(), null,
-                                            StringArgumentType.getString(context, "name"), false))))
+                                            StringArgument.getString(context, "name"), false))))
                     .then(literal("save_as")
-                            .then(argument("id", StringArgumentType.word())
+                            .then(argument("id", StringArgument.word())
                                     .executes(context -> saveHeldItem(context.getSource(),
-                                            StringArgumentType.getString(context, "id"), null, true))
-                                    .then(argument("name", StringArgumentType.greedyString())
+                                            StringArgument.getString(context, "id"), null, true))
+                                    .then(argument("name", StringArgument.greedyString())
                                             .executes(context -> saveHeldItem(context.getSource(),
-                                                    StringArgumentType.getString(context, "id"),
-                                                    StringArgumentType.getString(context, "name"), true)))))
-                    .then(literal("give").then(argument("id", StringArgumentType.word())
+                                                    StringArgument.getString(context, "id"),
+                                                    StringArgument.getString(context, "name"), true)))))
+                    .then(literal("give").then(argument("id", StringArgument.word())
                             .executes(context -> giveCustomItem(context.getSource(),
-                                    StringArgumentType.getString(context, "id")))))
-                    .then(literal("remove").then(argument("id", StringArgumentType.word())
+                                    StringArgument.getString(context, "id")))))
+                    .then(literal("remove").then(argument("id", StringArgument.word())
                             .executes(context -> removeCustomItem(context.getSource(),
-                                    StringArgumentType.getString(context, "id")))))
+                                    StringArgument.getString(context, "id")))))
                     .then(literal("list").executes(context -> listCustomItems(context.getSource()))));
 
             // This is the dedicated-server editor only. Local worlds use the pause-menu editor.
             if (environment == net.minecraft.commands.Commands.CommandSelection.DEDICATED) {
                 dispatcher.register(literal("customrecipe_server")
-                        .requires(source -> source.permissions().hasPermission(permission))
+                        .requires(permission)
                         .executes(context -> openEditor(context.getSource())));
             }
         });

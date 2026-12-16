@@ -1,52 +1,36 @@
-# Custom Recipe
+# Custom Recipe — Fabric 26.4
 
-Custom Recipe is a Fabric mod for creating, managing, and controlling crafting recipes directly in Minecraft. Build recipes with vanilla or modded items locally through ModMenu, or on a server through an operator editor.
+This branch contains **Custom Recipe 1.5.7** for **Minecraft 26.4 (Fabric)**, ported from the current Fabric 26.3 feature set.
 
-## Supported Minecraft versions
+[Download on Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/Ni9IRlj3) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/custom-recipes-mod) · [Report an issue](https://github.com/Zazac1/CustomRecipe/issues)
 
-Download the latest release matching your game version:
+## Installation and access
 
-- **1.20.1**
-- **1.21.1**
-- **1.21.8**
-- **1.21.11**
-- **26.2**
-- **26.3**
+- Requires Minecraft **26.4**, Java **25**, Fabric Loader **0.20.1 or newer**, and **Fabric API** for 26.4. Tested with Fabric API **0.169.4+26.4**.
+- **Mod Menu is optional.** Without it, open the editor using the CR button on the title screen. The single-player pause-menu button remains available.
+- With Mod Menu, use Custom Recipe's configuration entry. Its integration was tested with **22.0.0-rc.1**.
+- On a dedicated server, operators with the client mod can open the graphical editor using `/customrecipe_server`.
+- The mod runs on dedicated servers without loading its client screens. The graphical editor requires the client mod.
 
-All releases require Fabric Loader and Fabric API. ModMenu is optional and provides the local configuration entry point.
+## Features
 
-## Core features
+- Create shaped and shapeless recipes with ingredient quantities and output counts.
+- Reuse alternative groups, optionally requiring different items in repeated slots.
+- Preserve custom item components, names and damage in recipe ingredients and results.
+- Manage world-specific recipes and the reusable Global Library.
+- Browse and control vanilla/modded recipes and material variants.
+- Configure recipe-book availability and counted recipe placement/crafting.
+- Export complete Custom Recipe share files or compatible vanilla datapacks, including Minecraft **26.4** exports with format **129.0**, credits and licence information.
+- Use the translated editor in English (US/UK), French or Spanish; translation packs can override its language keys.
 
-- Create **shaped** and **shapeless** custom recipes.
-- Use both Minecraft and installed-mod items in ingredients and outputs.
-- Enable, disable, inspect, or remove custom recipes in-game.
-- Manage included built-in recipes, such as Elytra, Totem of Undying, Enchanted Golden Apple, Bottle o' Enchanting, and Heavy Core where available.
-- Browse default recipes with their real crafting grid, item icons, searchable outputs/ingredients, material variants, and per-variant or full-recipe disabling.
-- Mark a recipe **Known by default** to unlock it silently in every player's recipe book.
-- Keep the selected custom output usable in the green recipe book, including during Shift-crafting.
-- Preserve Vanilla priority for identical recipes; disable the default recipe when you intentionally want the custom replacement.
+## Build and validation
 
-## Local and server tools
+Use JDK 25:
 
-- **ModMenu / singleplayer:** create and manage local recipes from the in-game interface.
-- **Dedicated server:** operators use `/customrecipe` to open the server editor, save configuration, and reload recipes automatically.
-- Server configuration is validated and protected by operator permission.
+```sh
+./gradlew build
+```
 
-For server editing, install Custom Recipe on the server and on the operator's client. Different game versions may expose a slightly different interface because of Minecraft API changes.
+The build includes the datapack-export smoke tests. Development-only server and client drivers are kept under `validation/src`; the maintainer's full validation harness also uses shared files in the surrounding workspace.
 
-## 1.3.1 highlights
-
-The 1.3.1 release completes the recipe-management rework and adds per-world management:
-
-- A redesigned recipe creator with live item search, scrolling/batched results, reusable used-item tiles, protected slots, and a permanent Empty tile to clear mistakes safely.
-- A Global Library plus independent recipes for each local world, with a searchable world selector, thumbnails, and most-recently-played-first ordering.
-- Default Recipes include installed-mod recipes, status filters, tag-material previews, and interchangeable material variants.
-- Exact conflict handling: identical input and output recipes can disable the matching default recipe; recipes with the same input but a different output are guided toward Known by default instead.
-- Missing-mod recovery: recipes whose items no longer exist are marked corrupted and disabled until the mod is restored or the recipe is removed.
-- Client and server catalogs stay separate, so differing mod lists never leak items or recipes from one side to the other.
-
-## Compatibility notes
-
-- The latest feature set is available in **v1.3.1**.
-- Earlier supported versions retain their latest compatible feature set and fixes.
-- Choose the Modrinth file that matches your exact Minecraft version.
+The published port passed the Full suite (**26 PASS, 0 FAIL, 0 WARN**), including **25 server assertions**, eighteen menus, and the French visual journey. Additional clients verified a real integrated world and the optional Mod Menu integration. See [validation notes](validation/README.md) and [port details](PORT_26.4.md).

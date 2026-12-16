@@ -5,6 +5,10 @@ plugins {
 
 if (project.hasProperty('clientStartupValidation')) { sourceSets.main.java.srcDir '../validation/client-smoke/src/main/java' }
 if (project.hasProperty('recipeSyncValidation')) { sourceSets.main.java.srcDir '../validation/recipe-sync/mojang/src/main/java' }
+if (project.hasProperty('basicValidation')) {
+    sourceSets.main.java.srcDir 'validation/src/main/java'
+    sourceSets.main.java.srcDir '../validation/recipe-sync/mojang/src/main/java'
+}
 version = project.mod_version
 group = project.maven_group
 
@@ -50,13 +54,16 @@ loom {
         // shipped in a normal release JAR.
         visualValidationClient {
             client()
-            runDir = "../validation/runtime/Fabric_26.3-client"
+            runDir = "../validation/runtime/Fabric_26.4-client"
             vmArgs "-Xmx4096M", "-XX:StackShadowPages=32",
                     "-Dcustomrecipe.visualValidation=true"
             programArgs "--width", "1920", "--height", "1080"
         }
         server {
-            runDir = providers.gradleProperty("server_run_dir").getOrElse("run-server")
+            runDir = providers.gradleProperty("server_run_dir").getOrElse(project.hasProperty('basicValidation') ? "validation/runtime/server" : "run-server")
+            if (project.hasProperty('basicValidation')) {
+                vmArgs "-Dcustomrecipe.basicValidation=true", "-Dcustomrecipe.recipeSyncValidation=true"
+            }
         }
     }
 }
@@ -85,6 +92,9 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    if (project.hasProperty('titleModMenuValidation')) {
+        runtimeOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    }
 }
 
 processResources {
@@ -126,19 +136,6 @@ jar {
     }
 }
 
-// Fabric 26.3 development convenience: publish a freshly successful local build
-// to the dedicated Modrinth test profile. This is deliberately not shared by
-// any other version or publication task.
-tasks.named("build") {
-    doLast {
-        if (!project.hasProperty("skipLocalDeployment")) {
-            copy {
-                from tasks.named("jar")
-                into "C:/Users/isaac/AppData/Roaming/ModrinthApp/profiles/Fabric 26.3/mods"
-            }
-        }
-    }
-}
 
 publishing {
     publications {

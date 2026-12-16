@@ -6,8 +6,7 @@ import fr.zazac1.customrecipe.WorldRecipeAssignments;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,14 +34,14 @@ final class RecipeTargetBadge {
         if (target.isWorld()) {
             WorldIcon icon = worldIcon(client, target);
             if (icon != null) {
-                context.blit(RenderPipelines.GUI_TEXTURED, icon.id(), x, y, 0, 0, 24, 24,
+                context.blit(GuiPipeline.TEXTURED, icon.id(), x, y, 0, 0, 24, 24,
                         icon.width(), icon.height());
             } else {
                 context.item(ClientItemStacks.fromItem(Items.GRASS_BLOCK), x + 4, y + 4);
             }
         } else {
             Identifier globe = Identifier.fromNamespaceAndPath(CustomRecipeMod.MOD_ID, "textures/gui/world_globe.png");
-            context.blit(RenderPipelines.GUI_TEXTURED, globe, x + 4, y + 4,
+            context.blit(GuiPipeline.TEXTURED, globe, x + 4, y + 4,
                     0, 0, 16, 16, 16, 16);
         }
         context.text(client.font, label, x + 31, y + 8, 0xFFFFFFFF, true);
@@ -64,13 +63,12 @@ final class RecipeTargetBadge {
             if (worldDirectory == null) return missing(target.id());
             Path iconPath = worldDirectory.resolve("icon.png");
             if (!Files.isRegularFile(iconPath)) return missing(target.id());
-            try (InputStream input = Files.newInputStream(iconPath)) {
-                NativeImage image = NativeImage.read(input);
+            try (InputStream input = Files.newInputStream(iconPath);
+                 NativeImage image = NativeImage.read(input)) {
                 Identifier id = Identifier.fromNamespaceAndPath(CustomRecipeMod.MOD_ID,
                         "dynamic/world_icons/" + target.id().replaceAll("[^a-z0-9_./-]", "_"));
                 WorldIcon icon = new WorldIcon(id, image.getWidth(), image.getHeight());
-                client.getTextureManager().register(id,
-                        new DynamicTexture(() -> "Custom Recipe world icon", image));
+                WorldIconTextures.register(client.getTextureManager(), id, iconPath);
                 WORLD_ICONS.put(target.id(), icon);
                 return icon;
             }

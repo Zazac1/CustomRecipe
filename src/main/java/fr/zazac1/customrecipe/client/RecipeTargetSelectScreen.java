@@ -13,8 +13,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtAccounter;
@@ -43,7 +42,7 @@ final class RecipeTargetSelectScreen extends Screen {
     // Vanilla world entries are compact: 32px thumbnail and three 12px text lines.
     private static final int ROW = 42;
     private static final DateTimeFormatter LAST_PLAYED_FORMAT =
-            DateTimeFormatter.ofPattern("M/d/yy, h:mm a", Locale.US).withZone(ZoneId.systemDefault());
+            DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT).withZone(ZoneId.systemDefault());
     private final Screen parent;
     private final Function<RecipeTarget, Screen> selectedScreen;
     private final List<LocalWorld> worlds = new ArrayList<>();
@@ -132,7 +131,7 @@ final class RecipeTargetSelectScreen extends Screen {
             };
             String commands = data.getBooleanOr("allowCommands", false) ? Component.translatable("customrecipe.world.commands").getString() : "";
             String version = data.getCompoundOrEmpty("Version").getStringOr("Name", Component.translatable("customrecipe.world.unknown_version").getString());
-            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
+            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.withLocale(UiText.locale()).format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
             return new WorldDetails(name, played, lastPlayed,
                     mode + commands + Component.translatable("customrecipe.world.version", version).getString());
         } catch (IOException | RuntimeException ignored) {
@@ -144,13 +143,12 @@ final class RecipeTargetSelectScreen extends Screen {
     private WorldIcon loadIcon(Path directory, String id) {
         Path iconPath = directory.resolve("icon.png");
         if (!Files.isRegularFile(iconPath)) return null;
-        try (InputStream input = Files.newInputStream(iconPath)) {
-            NativeImage image = NativeImage.read(input);
+        try (InputStream input = Files.newInputStream(iconPath);
+             NativeImage image = NativeImage.read(input)) {
             Identifier textureId = Identifier.fromNamespaceAndPath(CustomRecipeMod.MOD_ID,
                     "dynamic/target_worlds/" + id.replaceAll("[^a-z0-9_./-]", "_"));
             WorldIcon icon = new WorldIcon(textureId, image.getWidth(), image.getHeight());
-            minecraft.getTextureManager().register(textureId,
-                    new DynamicTexture(() -> "Custom Recipe target world icon", image));
+                WorldIconTextures.register(minecraft.getTextureManager(), textureId, iconPath);
             return icon;
         } catch (IOException | RuntimeException ignored) {
             return null;
@@ -214,11 +212,14 @@ final class RecipeTargetSelectScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
         // Draw the normal screen background before the target list.
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         context.centeredText(font, title, width / 2, 8, 0xFFFFFF);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         List<LocalWorld> shown = visibleWorlds();
         for (int row = 0; row < shownRows(); row++) {
             int index = scroll + row;
@@ -230,7 +231,7 @@ final class RecipeTargetSelectScreen extends Screen {
             context.fill(listX(), y, listX() + listW(), y + ROW - 1, hovered ? 0x77335A42 : 0x66101010);
             drawBox(context, listX(), y, listW(), ROW, hovered ? 0xFFFFFFFF : 0xFF505050);
             if (world.icon != null) {
-                context.blit(RenderPipelines.GUI_TEXTURED, world.icon.id, listX() + 4, y + 5, 0, 0,
+                context.blit(GuiPipeline.TEXTURED, world.icon.id, listX() + 4, y + 5, 0, 0,
                         32, 32, world.icon.width, world.icon.height);
             } else {
                 context.item(ClientItemStacks.fromItem(Items.GRASS_BLOCK), listX() + 12, y + 13);

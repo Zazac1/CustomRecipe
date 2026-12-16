@@ -15,6 +15,14 @@ public class CustomRecipeMod implements ModInitializer {
         ServerConfigNetworking.initialize();
         installClientStartupValidationIfRequested();
         installRecipeSyncValidationIfRequested();
+        if (Boolean.getBoolean("customrecipe.basicValidation")) {
+            try {
+                Class.forName("fr.zazac1.customrecipe.validation.BasicValidation")
+                        .getMethod("initialize").invoke(null);
+            } catch (ReflectiveOperationException error) {
+                throw new IllegalStateException("Could not initialize the server integration checks", error);
+            }
+        }
         LOGGER.info("[CustomRecipe] Initialized.");
     }
 

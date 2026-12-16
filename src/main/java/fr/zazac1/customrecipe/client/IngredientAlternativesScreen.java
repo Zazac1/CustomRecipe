@@ -212,7 +212,10 @@ final class IngredientAlternativesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         drawPanel(context, leftX(), panelTop(), panelWidth(), panelBottom() - panelTop());
         drawPanel(context, rightX(), panelTop(), panelWidth(), panelBottom() - panelTop());
@@ -222,7 +225,7 @@ final class IngredientAlternativesScreen extends Screen {
                 maxMatchScroll(), draggingMatchScrollbar);
         if (hasAlternativeScrollbar()) drawScrollbar(context, rightScrollbarX(), alternativeScroll,
                 maxAlternativeScroll(), draggingAlternativeScrollbar);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
 
         context.centeredText(font, title, width / 2, 12, 0xFFFFFFFF);
         Component primaryLabel = Component.translatable("customrecipe.alternatives.primary",

@@ -171,7 +171,7 @@ public class CustomRecipesScreen extends Screen {
     }
     private int detailActionX() { return PAD + 4; }
     private int detailActionY() { return detailY() + 26; }
-    private int detailKnownX() { return detailActionX() + 32 + textRenderer.width("Shapeless"); }
+    private int detailKnownX() { return detailActionX() + 32 + textRenderer.width(UiText.tr("customrecipe.recipe.shapeless")); }
     private int detailH() {
         if (selectedQuickAdd >= 0) return QUICK_ADD_DETAIL_H;
         if (selectedRecipe < 0 || selectedRecipe >= recipes.size()) return DETAIL_H;
@@ -222,7 +222,7 @@ public class CustomRecipesScreen extends Screen {
             LocalRecipeConflictDetector.refresh(recipes, minecraft, parent.disabledRecipes);
         }
         // ── Fills ────────────────────────────────────────────────────────
-        addRenderableOnly((ctx, mx, my, d) -> {
+        ScreenRenderables.add(this, ctx -> {
             ctx.fill(PAD, listTop(), tableRight(), listTop() + listH(), 0x88101010);
             drawBox(ctx, PAD, listTop(), tableWidth(), listH(), 0xFF505050);
             // Spreadsheet-style column header: every icon has a named, fixed column.
@@ -287,8 +287,8 @@ public class CustomRecipesScreen extends Screen {
 
         // ── Titre ─────────────────────────────────────────────────────────
         if (libraryPicker) {
-            String libraryLabel = "Global Library";
-            addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client,
+            String libraryLabel = UiText.tr("customrecipe.screen.global_library");
+            addDrawable(ctx -> RecipeTargetBadge.draw(ctx, client,
                     GlobalRecipeTarget.INSTANCE, libraryLabel));
             boolean hasWorldTarget = parent.target().isWorld();
             int importable = hasWorldTarget ? parent.globalLibraryImportableCount() : 0;
@@ -310,11 +310,11 @@ public class CustomRecipesScreen extends Screen {
                     Component.translatable("customrecipe.import.nothing_to_add")));
             addDrawableChild(addAll);
         } else if (parent.target().isWorld()) {
-            addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client,
-                    parent.target(), "Recipes from " + parent.target().displayName()));
+            addDrawable(ctx -> RecipeTargetBadge.draw(ctx, client,
+                    parent.target(), UiText.tr("customrecipe.world.recipes_in", UiText.targetName(parent.target()))));
         } else {
-            addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client,
-                    parent.target(), "Global Library"));
+            addDrawable(ctx -> RecipeTargetBadge.draw(ctx, client,
+                    parent.target(), UiText.tr("customrecipe.screen.global_library")));
             int libraryActionW = 118;
         }
 
@@ -391,7 +391,7 @@ public class CustomRecipesScreen extends Screen {
                         clearAndInit();
                     }
             ).dimensions(deleteX(), y + 2, 18, 18).build());
-            if (!libraryPicker) addDrawable((ctx, mx, my, d) -> {
+            if (!libraryPicker) addDrawable(ctx -> {
                 if (quickAddEditMode) {
                     if (parent.target().isWorld()) drawBox(ctx, deleteX(), y + 2, 18, 18, 0xFFFFD447);
                     CustomRecipeSprites.draw(ctx, CustomRecipeSprites.ADD, deleteX() + 1, y + 3, 16, 16);
@@ -407,7 +407,7 @@ public class CustomRecipesScreen extends Screen {
                 selectedQuickAdd = -1;
                 clearAndInit();
             }).dimensions(quickAddX() + 2, listTop() + 3, 20, 20).build());
-            addDrawable((ctx, mx, my, d) -> {
+            addDrawable(ctx -> {
                 if (quickAddEditMode) {
                     ctx.fill(quickAddX() + 3, listTop() + 4, quickAddX() + 21, listTop() + 22, 0xFF303030);
                 }
@@ -422,7 +422,7 @@ public class CustomRecipesScreen extends Screen {
                     clearAndInit();
                 }).dimensions(quickAddX() + 2, quickAddY(i), 20, 20).build());
                 final int iconY = quickAddY(i);
-                addDrawable((ctx, mx, my, d) -> drawQuickAddIcon(ctx, quickIndex, quickAddX() + 4, iconY + 2));
+                addDrawable(ctx -> drawQuickAddIcon(ctx, quickIndex, quickAddX() + 4, iconY + 2));
             }
         }
 
@@ -475,12 +475,12 @@ public class CustomRecipesScreen extends Screen {
                 quickAddScroll = Math.min(quickAddScroll, quickAddMaxScroll());
                 clearAndInit();
             }).dimensions(detailRight() - 22, detailY() + 4, 18, 18).build());
-            addDrawable((ctx, mx, my, d) -> CustomRecipeSprites.draw(ctx,
+            addDrawable(ctx -> CustomRecipeSprites.draw(ctx,
                     CustomRecipeSprites.REJECT, detailRight() - 22, detailY() + 4, 18, 18));
         } else if (selectedRecipe >= 0 && selectedRecipe < recipes.size()) {
             CustomRecipeEntry e = recipes.get(selectedRecipe);
             boolean corrupted = isCorrupted(e);
-            String label = (corrupted ? "Corrupted: " : "") + toName(e.result) + (e.count > 1 ? " ×" + e.count : "");
+            String label = (corrupted ? UiText.tr("customrecipe.recipe.corrupted_prefix") : "") + toName(e.result) + (e.count > 1 ? " ×" + e.count : "");
             MultilineTextWidget nameW = new MultilineTextWidget(
                     PAD + 46, detailY() + 4,
                     Text.literal(label).withColor(corrupted ? 0xFF7777 : 0xFFEE77), textRenderer);
@@ -502,7 +502,7 @@ public class CustomRecipesScreen extends Screen {
 
             final int selected = selectedRecipe;
             if (libraryPicker) {
-                addDrawableChild(ButtonWidget.builder(Text.translatable("customrecipe.recipe.add_to", parent.target().displayName()), b -> {
+                addDrawableChild(ButtonWidget.builder(Text.translatable("customrecipe.recipe.add_to", UiText.targetName(parent.target())), b -> {
                     if (isCorrupted(recipes.get(selected))) return;
                     parent.addFromLibrary(recipes.get(selected));
                     client.gui.setScreen(new CustomRecipesScreen(parent));
@@ -511,7 +511,7 @@ public class CustomRecipesScreen extends Screen {
                 String mods = String.join(", ", RecipeIntegrity.requiredModIds(e));
                 MultilineTextWidget warning = new MultilineTextWidget(PAD + 4, detailY() + 76,
                         Text.translatable("customrecipe.recipe.missing", String.join(", ", missingItems(e))
-                                + " — reinstall " + (mods.isBlank() ? "the required mod" : mods) + " or delete this recipe.")
+                                + UiText.tr("customrecipe.recipe.reinstall_prefix") + (mods.isBlank() ? UiText.tr("customrecipe.recipe.required_mod") : mods) + UiText.tr("customrecipe.recipe.reinstall_suffix"))
                                 .withColor(0xFF7777), textRenderer);
                 warning.setMaxWidth(detailWidth() - 8);
                 warning.setMaxRows(1);
@@ -535,11 +535,11 @@ public class CustomRecipesScreen extends Screen {
                     toggleRecipeType(recipes.get(selected));
                     clearAndInit();
                 }).dimensions(typeX, detailActionY(), 20, 20).build());
-                addDrawable((ctx, mx, my, d) -> CustomRecipeSprites.drawToggle(ctx,
+                addDrawable(ctx -> CustomRecipeSprites.drawToggle(ctx,
                         shaped ? CustomRecipeSprites.LOCKED_BUTTON : CustomRecipeSprites.UNLOCKED_BUTTON,
                         typeX, detailActionY(), 20, 20,
-                        mx >= typeX && mx < typeX + 20
-                                && my >= detailActionY() && my < detailActionY() + 20));
+                        ctx.mouseX() >= typeX && ctx.mouseX() < typeX + 20
+                                && ctx.mouseY() >= detailActionY() && ctx.mouseY() < detailActionY() + 20));
                 boolean known = Boolean.TRUE.equals(e.known_by_default);
 
                 addDrawableChild(ButtonWidget.builder(Text.empty(),
@@ -549,11 +549,11 @@ public class CustomRecipesScreen extends Screen {
                             clearAndInit();
                         }
                 ).dimensions(knownX, detailActionY(), 20, 20).build());
-                addDrawable((ctx, mx, my, d) -> CustomRecipeSprites.drawToggle(ctx,
+                addDrawable(ctx -> CustomRecipeSprites.drawToggle(ctx,
                         known ? CustomRecipeSprites.KNOWN_BY_DEFAULT : CustomRecipeSprites.NOT_KNOWN_BY_DEFAULT,
                         knownX, detailActionY(), 20, 20,
-                        mx >= knownX && mx < knownX + 20
-                                && my >= detailActionY() && my < detailActionY() + 20));
+                        ctx.mouseX() >= knownX && ctx.mouseX() < knownX + 20
+                                && ctx.mouseY() >= detailActionY() && ctx.mouseY() < detailActionY() + 20));
                 String conflict = firstEnabledConflict(e);
                 if (conflict != null) {
                     MultilineTextWidget warning = new MultilineTextWidget(PAD + 4, detailMessageY(),
@@ -609,7 +609,7 @@ public class CustomRecipesScreen extends Screen {
             int saveY = saveButtonY();
             addDrawableChild(ButtonWidget.builder(Text.empty(), b -> parent.saveFromSubmenu())
                     .dimensions(outerButtonX(), saveY, OUTER_BUTTON_W, SAVE_BUTTON_H).build());
-            addDrawable((ctx, mouseX, mouseY, delta) -> {
+            addDrawable(ctx -> {
                 int iconX = width / 2 - textRenderer.width(saveLabel) / 2 - 20;
                 CustomRecipeSprites.draw(ctx, CustomRecipeSprites.SAVE, iconX, saveY + 3, 16, 16);
                 ctx.centeredText(textRenderer, saveLabel, width / 2, saveY + 7, 0xFFFFFFFF);
@@ -1029,9 +1029,12 @@ public class CustomRecipesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        float delta = ctx.partialTicks();
         ctx.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx);
     }
 
     @Override
@@ -1133,7 +1136,7 @@ public class CustomRecipesScreen extends Screen {
         if (firstEnabledConflict(e) != null) {
             return res + count;
         }
-        return res + count + " — " + ingCount + " ingredient(s)";
+        return UiText.tr("customrecipe.recipe.summary", res + count, ingCount);
     }
 
     /** Compact visual mode marker: a 3×3 grid for shaped, loose dots for shapeless. */
@@ -1173,7 +1176,7 @@ public class CustomRecipesScreen extends Screen {
     }
 
     private String shortRecipeId(String id) {
-        if (id == null) return "unknown recipe";
+        if (id == null) return UiText.tr("customrecipe.recipe.unknown");
         int colon = id.indexOf(':');
         return colon >= 0 ? id.substring(colon + 1) : id;
     }
@@ -1253,7 +1256,7 @@ public class CustomRecipesScreen extends Screen {
     }
 
     private <T extends Renderable> T addDrawable(T renderable) {
-        addRenderableOnly(renderable);
+        ScreenRenderables.add(this, renderable);
         return renderable;
     }
 

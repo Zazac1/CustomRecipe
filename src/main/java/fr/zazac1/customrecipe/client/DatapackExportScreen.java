@@ -66,9 +66,9 @@ final class DatapackExportScreen extends Screen {
     }
 
     private String defaultPackName() {
-        String target = config.target().displayName().replaceFirst("^Current\\s+", "").trim();
-        return target.isBlank() || target.equalsIgnoreCase("Global Library")
-                ? "Custom Recipe Datapack" : target + " Recipes";
+        return config.target().isWorld()
+                ? UiText.tr("customrecipe.export.datapack.world_name", UiText.targetName(config.target()))
+                : UiText.tr("customrecipe.export.datapack.default_name");
     }
 
     private String clientVersion() {
@@ -95,18 +95,18 @@ final class DatapackExportScreen extends Screen {
         WindowsFileDialogs.saveZip(filename, path -> {
             try {
                 DatapackExporter.export(path, packName, description, version, config.recipes,
-                        config.target().displayName());
+                        UiText.targetName(config.target()));
                 if (minecraft.player != null) minecraft.player.sendSystemMessage(Component.translatable(
                         "customrecipe.export.datapack.success", path.getFileName().toString(), preview.exportable()));
                 minecraft.gui.setScreen(config);
             } catch (java.io.IOException error) {
-                reportError(error.getMessage());
+                reportError(UiText.message(error.getMessage()));
             }
         }, this::reportError);
     }
 
     private void reportError(String message) {
-        errorMessage = message == null || message.isBlank() ? "Export failed." : message;
+        errorMessage = message == null || message.isBlank() ? UiText.tr("customrecipe.export.datapack.failed") : message;
         CustomRecipeMod.LOGGER.error("[Custom Recipe] Datapack export failed: {}", errorMessage);
     }
 
@@ -116,8 +116,11 @@ final class DatapackExportScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        config.extractRenderState(context, -10_000, -10_000, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
+        context.extractWithoutMouse(() -> config.extractRenderState(context));
         context.nextStratum();
         context.fill(0, 0, width, height, 0x98000000);
         int panelWidth = 440;
@@ -126,7 +129,7 @@ final class DatapackExportScreen extends Screen {
         int panelY = height / 2 - 132;
         context.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF8181B1E);
         ExportFormatScreen.border(context, panelX, panelY, panelWidth, panelHeight);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
 
         context.centeredText(font, title, width / 2, panelY + 12, 0xFFFFFFFF);
         context.text(font, Component.translatable("customrecipe.export.datapack.name"), panelX + 18, panelY + 48,

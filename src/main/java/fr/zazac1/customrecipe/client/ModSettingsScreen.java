@@ -67,15 +67,18 @@ final class ModSettingsScreen extends Screen {
         addRenderableWidget(Button.builder(Component.empty(), button -> {
             reset.run(); save(); minecraft.gui.setScreen(new ModSettingsScreen(parent));
         }).tooltip(Tooltip.create(Component.translatable("customrecipe.settings.reset"))).bounds(x, y, 20, 20).build());
-        addRenderableOnly((ctx, mouseX, mouseY, delta) -> CustomRecipeSprites.draw(ctx, CustomRecipeSprites.RESET, x + 2, y + 2, 16, 16));
+        ScreenRenderables.add(this, ctx -> CustomRecipeSprites.draw(ctx, CustomRecipeSprites.RESET, x + 2, y + 2, 16, 16));
     }
-    private void setDefaultTarget(RecipeTarget target) { config.default_editor_target_id = target.id(); config.default_editor_target_name = target.displayName(); save(); }
+    private void setDefaultTarget(RecipeTarget target) { config.default_editor_target_id = target.id(); config.default_editor_target_name = UiText.targetName(target); save(); }
     private void save() { ConfigLoader.saveIntegrityState(config); }
-    @Override public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    @Override public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         context.centeredText(font, title, width / 2, height / 2 - 86, 0xFFFFFF);
         context.centeredText(font, Component.translatable("customrecipe.settings.preload_hint"), width / 2, height / 2 + 26, 0xAAAAAA);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
     }
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
 }

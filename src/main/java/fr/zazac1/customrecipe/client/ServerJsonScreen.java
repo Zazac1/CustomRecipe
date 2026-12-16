@@ -22,7 +22,7 @@ public class ServerJsonScreen extends Screen {
     private String error = "";
 
     public ServerJsonScreen(ConfigScreen parent, ModConfig config) {
-        super(Component.literal("Manual Edit"));
+        super(Component.literal(UiText.tr("customrecipe.home.manual_edit")));
         this.parent = parent;
         // Keep Gson's pretty-printed layout: this is an editor, not a single-line field.
         this.initialJson = ConfigLoader.toJson(config);
@@ -30,29 +30,29 @@ public class ServerJsonScreen extends Screen {
 
     @Override
     protected void init() {
-        addRenderableOnly((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, minecraft, parent.target(),
-                parent.target().isWorld() ? parent.target().displayName() : "Global Library"));
+        ScreenRenderables.add(this, ctx -> RecipeTargetBadge.draw(ctx, minecraft, parent.target(),
+                parent.target().isWorld() ? UiText.targetName(parent.target()) : UiText.tr("customrecipe.screen.global_library")));
         int margin = 14;
-        addRenderableWidget(new MultiLineTextWidget(margin + 31, 12,
-                Component.literal("WARNING: Advanced editor. Invalid or incompatible JSON can erase recipe settings. Use Save only after checking it."),
-                font));
+        addRenderableWidget(new MultiLineTextWidget(margin, 34,
+                Component.literal(UiText.tr("customrecipe.json.warning")),
+                font).setMaxWidth(Math.max(100, width - margin * 2)));
 
-        int editorTop = 44;
+        int editorTop = 74;
         int editorHeight = Math.max(70, height - editorTop - 52);
         jsonField = addRenderableWidget(MultiLineEditBox.builder()
                 .setX(margin)
                 .setY(editorTop)
                 .setPlaceholder(Component.literal("{\n  \"custom_recipes\": []\n}"))
-                .build(font, width - margin * 2, editorHeight, Component.literal("Server config JSON")));
+                .build(font, width - margin * 2, editorHeight, Component.literal(UiText.tr("customrecipe.json.field"))));
         jsonField.setCharacterLimit(MAX_JSON_CHARS);
         jsonField.setValue(initialJson);
         setFocused(jsonField);
 
-        addRenderableWidget(Button.builder(Component.literal("    Apply JSON"), b -> apply())
+        addRenderableWidget(Button.builder(Component.literal("    " + UiText.tr("customrecipe.json.apply")), b -> apply())
                 .bounds(width / 2 - 102, height - 28, 98, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("   Cancel"), b -> minecraft.gui.setScreen(parent))
+        addRenderableWidget(Button.builder(Component.literal("   " + UiText.tr("customrecipe.button.cancel")), b -> minecraft.gui.setScreen(parent))
                 .bounds(width / 2 + 4, height - 28, 98, 20).build());
-        addRenderableOnly((ctx, mx, my, d) -> {
+        ScreenRenderables.add(this, ctx -> {
             CustomRecipeSprites.draw(ctx, CustomRecipeSprites.ACCEPT, width / 2 - 98, height - 27, 18, 18);
             CustomRecipeSprites.draw(ctx, CustomRecipeSprites.REJECT, width / 2 + 8, height - 27, 18, 18);
         });
@@ -61,7 +61,7 @@ public class ServerJsonScreen extends Screen {
     private void apply() {
         ModConfig config = ConfigLoader.fromJson(jsonField.getValue());
         if (config == null) {
-            error = "Invalid JSON";
+            error = UiText.tr("customrecipe.json.invalid");
             return;
         }
         parent.replaceConfig(config);
@@ -78,9 +78,12 @@ public class ServerJsonScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        float delta = ctx.partialTicks();
         ctx.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx);
         if (!error.isEmpty()) ctx.text(font, error, 14, height - 44, 0xFF5555, false);
     }
 

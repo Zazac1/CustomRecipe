@@ -19,7 +19,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
@@ -93,7 +93,7 @@ public class ConfigScreen extends Screen {
                 ? (config.editor_world_id == null ? "" : config.editor_world_id)
                 : WorldRecipeAssignments.activeWorldId();
         this.editorWorldName = serverManaged
-                ? (config.editor_world_name == null ? "Current world" : config.editor_world_name)
+                ? (config.editor_world_name == null ? UiText.tr("customrecipe.world.current") : config.editor_world_name)
                 : WorldRecipeAssignments.activeWorldName();
         this.target = requestedTarget == null ? defaultTarget() : requestedTarget;
         this.targetConfig = this.target.resolve(config);
@@ -114,7 +114,7 @@ public class ConfigScreen extends Screen {
 
     private RecipeTarget defaultTarget() {
         if (!editorWorldId.isBlank()) return new WorldRecipeTarget(editorWorldId,
-                "Current " + editorWorldName);
+                UiText.tr("customrecipe.world.current_named", editorWorldName));
         return GlobalRecipeTarget.INSTANCE;
     }
 
@@ -128,12 +128,12 @@ public class ConfigScreen extends Screen {
         int top = height / 2 - (buttonHeight * 6 + gap * 5) / 2;
         boolean hasWorldTarget = target.isWorld();
 
-        addRenderableOnly((ctx, mouseX, mouseY, delta) ->
+        ScreenRenderables.add(this, ctx ->
                 ctx.centeredText(font, Component.translatable("customrecipe.home.title"), width / 2, top - 27, 0xFFFFFFFF));
 
         addRenderableWidget(Button.builder(Component.empty(), b -> minecraft.gui.setScreen(new ModSettingsScreen(this)))
                 .bounds(width - 28, height - 28, 20, 20).build());
-        addRenderableOnly((ctx, mouseX, mouseY, delta) -> CustomRecipeSprites.draw(ctx,
+        ScreenRenderables.add(this, ctx -> CustomRecipeSprites.draw(ctx,
                 Identifier.fromNamespaceAndPath(CustomRecipeMod.MOD_ID, "textures/gui/icons/settings.png"), width - 26, height - 26, 16, 16));
 
         Button selectWorld = Button.builder(Component.empty(),
@@ -144,7 +144,7 @@ public class ConfigScreen extends Screen {
                 Component.translatable("customrecipe.home.current_world_locked")));
         addRenderableWidget(selectWorld);
         addHomeButton(top, buttonWidth, Component.translatable("customrecipe.home.select_world").getString(),
-                hasWorldTarget ? "(" + target.displayName() + ")" : Component.translatable("customrecipe.home.global").getString(), Items.MAP, selectWorld.active);
+                hasWorldTarget ? "(" + UiText.targetName(target) + ")" : Component.translatable("customrecipe.home.global").getString(), Items.MAP, selectWorld.active);
 
         int libraryY = top + buttonHeight + gap;
         addRenderableWidget(Button.builder(Component.empty(),
@@ -183,17 +183,17 @@ public class ConfigScreen extends Screen {
         addRenderableWidget(Button.builder(Component.empty(), b -> save())
                 .bounds(x, saveY, buttonWidth, buttonHeight).build());
         addHomeSaveButton(saveY, buttonWidth);
-        addRenderableWidget(Button.builder(Component.literal("Export"),
+        addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.export")),
                 b -> minecraft.gui.setScreen(new ExportFormatScreen(this)))
                 .bounds(width / 2 - 104, saveY + 32, 100, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Import"), b -> importAll()).bounds(width / 2 + 4, saveY + 32, 100, 20).build());
+        addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.import")), b -> importAll()).bounds(width / 2 + 4, saveY + 32, 100, 20).build());
     }
 
     /** Draws the large home entries while the normal ButtonWidget keeps hover/click behavior. */
     private void addHomeButton(int y, int buttonWidth, String label, String subtitle,
                                Item icon, boolean active) {
         int x = width / 2 - buttonWidth / 2;
-        addRenderableOnly((ctx, mouseX, mouseY, delta) -> {
+        ScreenRenderables.add(this, ctx -> {
             // Text drawing uses the top of its 9 px glyph box, not its baseline.
             // Keep both one-line and two-line entries centered inside the 28 px button.
             int mainY = subtitle == null ? y + 10 : y + 4;
@@ -208,7 +208,7 @@ public class ConfigScreen extends Screen {
             int iconY = y + 6;
             if (label.equals(Component.translatable("customrecipe.home.select_world").getString())) {
                 Identifier globe = Identifier.fromNamespaceAndPath(CustomRecipeMod.MOD_ID, "textures/gui/world_globe.png");
-                ctx.blit(RenderPipelines.GUI_TEXTURED, globe, iconX + 1, y + 6,
+                ctx.blit(GuiPipeline.TEXTURED, globe, iconX + 1, y + 6,
                         0, 0, 16, 16, 16, 16);
             } else {
                 ctx.item(ClientItemStacks.fromItem(icon), iconX + 2, iconY);
@@ -220,7 +220,7 @@ public class ConfigScreen extends Screen {
     private void addHomeSaveButton(int y, int buttonWidth) {
         int x = width / 2 - buttonWidth / 2;
         String label = Component.translatable("customrecipe.button.save").getString();
-        addRenderableOnly((ctx, mouseX, mouseY, delta) -> {
+        ScreenRenderables.add(this, ctx -> {
             CustomRecipeSprites.draw(ctx, CustomRecipeSprites.SAVE, x + 12, y + 6, 16, 16);
             ctx.centeredText(font, label, width / 2, y + 10, 0xFFFFFFFF);
         });
@@ -233,8 +233,8 @@ public class ConfigScreen extends Screen {
         int cx = width / 2 - btnW / 2;
         int cy = height / 2 - 20;
 
-        addRenderableOnly((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, minecraft, target,
-                target.isWorld() ? target.displayName() : "Global Library"));
+        ScreenRenderables.add(this, ctx -> RecipeTargetBadge.draw(ctx, minecraft, target,
+                target.isWorld() ? UiText.targetName(target) : UiText.tr("customrecipe.screen.global_library")));
 
         // Title
         int titleX = Math.max(8, (width - font.width(title.getString())) / 2);
@@ -242,7 +242,7 @@ public class ConfigScreen extends Screen {
 
         boolean canChooseTarget = !serverManaged;
         Button targetButton = Button.builder(
-                Component.literal("Target: " + target.displayName() + " ▼"),
+                Component.literal(UiText.tr("customrecipe.home.target", UiText.targetName(target))),
                 b -> {
                     if (canChooseTarget) minecraft.gui.setScreen(new RecipeTargetSelectScreen(this));
                 }
@@ -251,41 +251,41 @@ public class ConfigScreen extends Screen {
         addRenderableWidget(targetButton);
 
         addRenderableWidget(Button.builder(
-                Component.literal("My Recipes"),
+                Component.literal(UiText.tr("customrecipe.screen.my_recipes")),
                 b -> minecraft.gui.setScreen(new CustomRecipesScreen(this))
         ).bounds(cx, cy, btnW, btnH).build());
 
         addRenderableWidget(Button.builder(
-                Component.literal("Create a Recipe"),
+                Component.literal(UiText.tr("customrecipe.builder.create")),
                 b -> minecraft.gui.setScreen(new RecipeBuilderScreen(this))
         ).bounds(cx, cy + 24, btnW, btnH).build());
 
         if (serverManaged) {
             addRenderableWidget(Button.builder(
-                    Component.literal("Default Recipes"),
+                    Component.literal(UiText.tr("customrecipe.home.vanilla")),
                     // This editor changes server recipes, so it only browses the server catalog.
                     b -> minecraft.gui.setScreen(new VanillaRecipesScreen(this))
             ).bounds(cx, cy + 48, btnW, btnH).build());
 
             addRenderableWidget(Button.builder(
-                    Component.literal("Manual Edit"),
+                    Component.literal(UiText.tr("customrecipe.home.manual_edit")),
                     b -> minecraft.gui.setScreen(new ServerJsonScreen(this, currentConfig()))
             ).bounds(cx, cy + 72, btnW, btnH).build());
         } else {
             boolean hasWorldTarget = target.isWorld();
             Button vanillaButton = Button.builder(
-                    Component.literal(hasWorldTarget ? "Default Recipes" : "Select a world for Default Recipes")
+                    Component.literal(hasWorldTarget ? UiText.tr("customrecipe.home.vanilla") : UiText.tr("customrecipe.home.select_world_for_defaults"))
                             .withColor(hasWorldTarget ? 0xFFFFFF : 0x777777),
                     b -> minecraft.gui.setScreen(new VanillaRecipesScreen(this, true))
             ).bounds(cx, cy + 48, btnW, btnH).build();
             vanillaButton.active = hasWorldTarget;
             if (!hasWorldTarget) vanillaButton.setTooltip(Tooltip.create(
-                    Component.literal("Select a world to access its vanilla recipes.")));
+                    Component.literal(UiText.tr("customrecipe.home.select_world_hint"))));
             addRenderableWidget(vanillaButton);
         }
 
         addRenderableWidget(Button.builder(
-                Component.literal("Save"),
+                Component.literal(UiText.tr("customrecipe.builder.save")),
                 b -> save()
         ).bounds(cx, cy + (serverManaged ? 104 : 80), btnW, btnH).build());
     }
@@ -302,8 +302,8 @@ public class ConfigScreen extends Screen {
 
     private String exportFileName() {
         String targetName = target.isWorld()
-                ? target.displayName().replaceFirst("^Current\\s+", "")
-                : "Global Library";
+                ? UiText.targetName(target).replaceFirst("^Current\\s+", "")
+                : UiText.tr("customrecipe.screen.global_library");
         String safeName = targetName.replaceAll("[\\\\/:*?\"<>|]", "-").trim()
                 .replaceAll("\\s+", "-").replaceAll("-+", "-");
         return (safeName.isBlank() ? "World" : safeName) + "-custom-recipes.json";
@@ -330,7 +330,7 @@ public class ConfigScreen extends Screen {
     private void reportFileDialogError(String detail) {
         CustomRecipeMod.LOGGER.error("[Custom Recipe] File chooser error: {}", detail);
         if (minecraft.player != null) {
-            minecraft.player.sendSystemMessage(Component.literal("[Custom Recipe] " + detail));
+            minecraft.player.sendSystemMessage(Component.literal(UiText.tr("customrecipe.file_dialog.error", UiText.message(detail))));
         }
     }
 
@@ -347,7 +347,7 @@ public class ConfigScreen extends Screen {
         }
         if (minecraft.player != null) {
             minecraft.player.sendSystemMessage(Component.literal(
-                    "[Custom Recipe] Impossible d'" + action + " une configuration : " + detail));
+                    UiText.tr("importer".equals(action) ? "customrecipe.file.import_failed" : "customrecipe.file.export_failed", UiText.message(detail))));
         }
     }
 
@@ -369,10 +369,10 @@ public class ConfigScreen extends Screen {
             serverSavePending = false;
             if (saved) {
                 initialConfigJson = ConfigLoader.toJson(currentConfig());
-                if (minecraft.player != null) minecraft.player.sendSystemMessage(Component.literal("[Custom Recipe] " + message));
+                if (minecraft.player != null) minecraft.player.sendSystemMessage(Component.literal("[Custom Recipe] " + UiText.message(message)));
                 minecraft.gui.setScreen(parent);
             } else {
-                if (minecraft.player != null) minecraft.player.sendSystemMessage(Component.literal("[Custom Recipe] Save failed: " + message));
+                if (minecraft.player != null) minecraft.player.sendSystemMessage(Component.literal(UiText.tr("customrecipe.server.save_failed", UiText.message(message))));
                 minecraft.gui.setScreen(this);
             }
         });
@@ -507,7 +507,7 @@ public class ConfigScreen extends Screen {
         if (!target.isWorld()) return new ConfigLoader.LibraryImportResult(0, 0);
         currentConfig();
         ConfigLoader.LibraryImportResult result = ConfigLoader.importGlobalLibraryToWorld(
-                baseConfig, target.id(), target.displayName());
+                baseConfig, target.id(), UiText.targetName(target));
         recipes.clear();
         recipes.addAll(targetConfig.custom_recipes);
         return result;
@@ -728,9 +728,12 @@ public class ConfigScreen extends Screen {
 
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        int mouseX = ctx.mouseX();
+        int mouseY = ctx.mouseY();
+        float delta = ctx.partialTicks();
         ctx.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
-        super.extractRenderState(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx);
     }
 
     @Override

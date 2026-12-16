@@ -65,8 +65,11 @@ final class RenameCustomItemScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        parent.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
+        parent.extractRenderState(context);
         context.fill(0, 0, width, height, 0x98000000);
 
         int panelWidth = Math.min(360, width - 32);
@@ -75,7 +78,7 @@ final class RenameCustomItemScreen extends Screen {
         int panelY = height / 2 - panelHeight / 2;
         context.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF0181B1E);
         drawBorder(context, panelX, panelY, panelWidth, panelHeight, 0xFF6E7678);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
 
         context.centeredText(font, title, width / 2, panelY + 11, 0xFFFFFFFF);
         context.text(font, Component.translatable("customrecipe.custom_items.name"), panelX + 16, panelY + 27, 0xFFCCCCCC, true);

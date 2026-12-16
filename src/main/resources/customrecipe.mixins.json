@@ -1,7 +1,7 @@
 {
   "required": true,
   "package": "fr.zazac1.customrecipe.mixin",
-  "compatibilityLevel": "JAVA_21",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "ServerRecipeManagerMixin",
     "FabricRecipeSyncEntryMixin",
@@ -16,7 +16,9 @@
   ],
   "client": [
     "client.GameMenuScreenMixin",
-    "client.GhostSlotsMixin"
+    "client.TitleScreenMixin",
+    "client.GhostSlotsMixin",
+    "client.ScreenRenderablesAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -39,8 +39,11 @@ final class ImportGlobalLibraryScreen extends Screen {
     public void onClose() { minecraft.gui.setScreen(returnTo); }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        returnTo.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
+        returnTo.extractRenderState(context);
         context.fill(0, 0, width, height, 0x98000000);
         int panelWidth = 340;
         int panelHeight = 112;
@@ -49,9 +52,9 @@ final class ImportGlobalLibraryScreen extends Screen {
         context.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF0181B1E);
         border(context, panelX, panelY, panelWidth, panelHeight, 0xFF6E7678);
         context.horizontalLine(panelX + 8, panelX + panelWidth - 9, panelY + 62, 0xFF3E4749);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         context.centeredText(font, title, width / 2, panelY + 12, 0xFFFFFFFF);
-        context.centeredText(font, Component.translatable("customrecipe.import.confirm", recipeCount, config.target().displayName()),
+        context.centeredText(font, Component.translatable("customrecipe.import.confirm", recipeCount, UiText.targetName(config.target())),
                 width / 2, panelY + 31, 0xFFE0E6E3);
         context.centeredText(font, Component.translatable("customrecipe.import.safe"), width / 2, panelY + 45, 0xFFB8C7C1);
     }

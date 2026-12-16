@@ -35,11 +35,14 @@ final class SaveChangesScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
         // Keep the editor visible: this screen behaves as a modal confirmation, not a new menu.
         // Render it with an off-screen pointer so widgets behind the modal cannot
         // retain or acquire a hover highlight while interaction is blocked.
-        returnTo.extractRenderState(context, -10_000, -10_000, delta);
+        context.extractWithoutMouse(() -> returnTo.extractRenderState(context));
         // Start a new GUI layer so item models from the editor cannot bleed
         // through the modal panel, its buttons, or its text.
         context.nextStratum();
@@ -52,7 +55,7 @@ final class SaveChangesScreen extends Screen {
         context.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF8181B1E);
         drawBorder(context, panelX, panelY, panelWidth, panelHeight, 0xFF6E7678);
         context.horizontalLine(panelX + 8, panelX + panelWidth - 9, panelY + 52, 0xFF3E4749);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
 
         context.centeredText(font, Component.translatable("customrecipe.save.title"), width / 2, panelY + 12, 0xFFFFFFFF);
         context.centeredText(font, Component.translatable("customrecipe.save.line1"), width / 2, panelY + 28, 0xFFE0E6E3);

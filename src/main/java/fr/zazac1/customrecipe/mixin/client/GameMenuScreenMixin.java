@@ -6,7 +6,8 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import fr.zazac1.customrecipe.client.ScreenRenderables;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,8 +35,8 @@ public abstract class GameMenuScreenMixin extends Screen {
                 button -> minecraft.gui.setScreen(ConfigScreen.fromPauseMenu((Screen) (Object) this)))
                 .tooltip(Tooltip.create(Component.translatable("customrecipe.tooltip.open")))
                 .bounds(buttonX, buttonY, 20, 20).build());
-        addRenderableOnly((context, mouseX, mouseY, delta) -> context.blit(
-                RenderPipelines.GUI_TEXTURED, RECIPE_CREATOR_LOGO,
+        ScreenRenderables.add(this, context -> context.blit(
+                GuiPipeline.TEXTURED, RECIPE_CREATOR_LOGO,
                 buttonX + 2, buttonY + 2, 0, 0, 16, 16, 16, 16));
     }
 }

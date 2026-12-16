@@ -2,7 +2,7 @@ package fr.zazac1.customrecipe.client;
 
 import fr.zazac1.customrecipe.CustomRecipeMod;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 /** Original GUI sprites supplied for Custom Recipe' actions and recipe states. */
@@ -46,7 +46,7 @@ final class CustomRecipeSprites {
     }
 
     static void draw(GuiGraphicsExtractor context, Identifier sprite, int x, int y, int width, int height) {
-        context.blit(RenderPipelines.GUI_TEXTURED, sprite, x, y, 0, 0, width, height, width, height);
+        context.blit(GuiPipeline.TEXTURED, sprite, x, y, 0, 0, width, height, width, height);
     }
 
     /** Draws an icon toggle with a visible hover/focus-style outline above the sprite. */
