@@ -1,47 +1,30 @@
 # Custom Recipe — NeoForge 26.3
 
-Port de **Custom Recipe 1.4.7** pour **Minecraft 26.3**, avec **NeoForge 26.3.0.98 ou supérieur** et **Java 25**.
+Create and manage crafting recipes in Minecraft. This branch (`neoforge/26.3`) builds **Custom Recipe 1.5.4** for **Minecraft 26.3** on **NeoForge**.
 
-Ce projet reprend les fonctionnalités et les adaptations Minecraft de `Fabric_26.3`, avec une intégration NeoForge fondée sur `NeoForge_1.21.11` : bibliothèque globale, recettes propres à chaque monde, ajout automatique dans tous les mondes, objets personnalisés et composants, quantités, recettes avec ou sans forme, règles sur les recettes existantes et livre de recettes.
+[Download 1.5.4](https://modrinth.com/mod/custom-recipes-mod/version/8JFElUz9) · [Changelog](CHANGELOG.md) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/custom-recipes-mod) · [Report an issue](https://github.com/Zazac1/CustomRecipe/issues) · [Other versions and loaders](https://github.com/Zazac1/CustomRecipe#source-branches)
 
-## Compilation et installation
+## Installation
 
-Depuis ce dossier, avec un JDK 25 installé :
+- Use Java **25** with NeoForge **26.3.0.98 or newer** for Minecraft 26.3. No additional library mod is required.
+- Put `customrecipe-1.5.4+26.3.jar` in the `mods` folder. Use the **CR** button on the title screen or the configuration button in NeoForge’s mod list.
+- In singleplayer, the pause-menu shortcut opens the editor for the current world.
+- On a dedicated server, install Custom Recipe on the server. Players can use configured server recipes without the client mod. Operators who want the graphical editor also install it on their client and run `/customrecipe_server`.
 
-```powershell
-.\gradlew.bat build
-```
+## Working with recipes
 
-Le fichier à installer est `build/libs/customrecipe-1.4.7+26.3.jar`. Copier ce fichier dans le dossier `mods` d'une installation **NeoForge pour Minecraft 26.3**. Fabric Loader, Fabric API et Mod Menu ne sont pas nécessaires.
+- Search vanilla and modded items to build shaped or shapeless recipes. Set ingredient quantities and output counts separately.
+- Save alternative ingredients as reusable groups. Require different choices across repeated slots when needed.
+- Use `/customrecipe_item` to manage custom items with their saved data.
+- Keep recipes specific to one world, copy them through the Global Library or apply them to all worlds. Quick Add templates only take effect after you add them.
+- Use **Known by default** for recipe-book access. Browse existing recipes and disable a recipe or a specific material variant.
+- Export a Custom Recipe share file for a complete backup. For a vanilla datapack, select the target version and check the report for recipes Minecraft cannot represent.
+- The editor includes US and UK English, French and Spanish. The [translation pack](https://github.com/Zazac1/CustomRecipe/tree/translations) provides additional languages.
 
-## Utilisation
+## Building this branch
 
-- Ouvrir la configuration depuis le bouton de configuration de Custom Recipe dans la liste des mods NeoForge.
-- En solo, utiliser aussi le bouton Custom Recipe du menu pause pour gérer le monde en cours.
-- Sur un serveur dédié, un opérateur utilise `/customrecipe_server`. Installer le mod sur le serveur et sur le client de l'opérateur.
-- `/customrecipe_item` permet d'enregistrer, distribuer et gérer les objets personnalisés.
-- Les configurations sont stockées dans `config/customrecipe.json`, séparément pour le client et le serveur.
+Run `./gradlew build` on Linux or macOS, or `.\gradlew.bat build` on Windows, with JDK **25**. The mod JAR is `build/libs/customrecipe-1.5.4+26.3.jar`.
 
-## Développement et vérification
+The development drivers in [validation/src](validation/src) are excluded from the release JAR.
 
-```powershell
-.\gradlew.bat runClient
-.\gradlew.bat runServer
-```
-
-Les dossiers de jeu sont `run/client` et `run/server`. `run-local-test.ps1` prépare un serveur et un client de développement avec Java 25, sans réutiliser les mondes des autres variantes.
-
-Depuis la racine commune, la validation automatique de ce port s'exécute avec :
-
-```powershell
-.\test-all.ps1 -Mode Full -Version NeoForge_26.3
-```
-
-Le rapport commun se trouve dans `validation/results/latest.md`. La compilation et les contrats automatiques ne remplacent pas les scénarios fonctionnels en jeu ; voir `VALIDATION.md` pour les contrôles réellement effectués sur ce port.
-
-## Références
-
-- Code de référence Minecraft : `../Fabric_26.3`.
-- Intégration de référence du loader : `../NeoForge_1.21.11`.
-- [Kit officiel NeoForge 26.3 avec NeoGradle](https://github.com/NeoForgeMDKs/MDK-26.3-NeoGradle).
-- Licence MIT : [LICENSE](LICENSE).
+The maintainer’s full game tests use a shared workspace outside this checkout. See [validation notes](validation/README.md) for the scope of the checks.

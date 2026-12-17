@@ -1,3 +1,5 @@
+> **Historical report for 1.4.7.** See the [current validation notes](validation/README.md) for this branch.
+
 # Vérification du port NeoForge 26.3
 
 Date : **25 octobre 2026**.

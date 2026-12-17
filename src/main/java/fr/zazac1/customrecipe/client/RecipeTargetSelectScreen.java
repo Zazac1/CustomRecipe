@@ -40,7 +40,7 @@ final class RecipeTargetSelectScreen extends Screen {
     // Vanilla world entries are compact: 32px thumbnail and three 12px text lines.
     private static final int ROW = 42;
     private static final DateTimeFormatter LAST_PLAYED_FORMAT =
-            DateTimeFormatter.ofPattern("M/d/yy, h:mm a", Locale.US).withZone(ZoneId.systemDefault());
+            DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT).withZone(ZoneId.systemDefault());
     private final Screen parent;
     private final Function<RecipeTarget, Screen> selectedScreen;
     private final List<LocalWorld> worlds = new ArrayList<>();
@@ -129,7 +129,7 @@ final class RecipeTargetSelectScreen extends Screen {
             };
             String commands = data.getBooleanOr("allowCommands", false) ? Component.translatable("customrecipe.world.commands").getString() : "";
             String version = data.getCompoundOrEmpty("Version").getStringOr("Name", Component.translatable("customrecipe.world.unknown_version").getString());
-            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
+            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.withLocale(UiText.locale()).format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
             return new WorldDetails(name, played, lastPlayed,
                     mode + commands + Component.translatable("customrecipe.world.version", version).getString());
         } catch (IOException | RuntimeException ignored) {

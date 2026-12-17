@@ -1,31 +1,27 @@
-# Tests de base dans Minecraft
+# Validation — NeoForge 26.3 / Custom Recipe 1.5.4
 
-Cette suite de développement vérifie le mod dans un serveur Minecraft NeoForge chargé, avec ses Mixins actifs. Les objets de test utilisent un joueur simulé NeoForge et les véritables menus de craft de Minecraft. Elle ne modifie pas le code du mod distribué.
+Full run on 2026-12-17 · **25 passed, 0 failed, 0 warnings**.
 
-Les classes de `validation/src/main/java` sont compilées uniquement avec `-PbasicValidation` et sont toujours exclues du JAR distribué.
+- Verified project structure, resource JSON, mixin declarations, all four bundled locales and 294 translation keys.
+- Built the mod and checked JAR contents, version and bytecode.
+- Opened the title shortcut, rendered all 18 menus and saved a screenshot of each in an isolated Minecraft client (`en_us`).
+- Passed 27 assertions on a real game server with a simulated player, including crafting, ingredient consumption and configuration persistence.
 
-## Exécution
+## Reproducing the checks
 
-1. Sauvegarder les configurations de développement de `run/client/config` et `run/server/config`. Les profils de test doivent rester séparés d'une partie habituelle.
-2. Démarrer le serveur : `./gradlew.bat runServer -PbasicValidation`.
-3. Dans sa console, exécuter `cr_basic_tests prepare`, puis attendre la fin de `/reload`.
-4. Pour le scénario d'import, copier `logs/basic/client-fixture.json` dans `run/client/config/customrecipe.json` avant de démarrer le client.
-5. Démarrer le client avec `./gradlew.bat runClient -PbasicValidation`, rejoindre le serveur de développement et attendre le chargement du monde.
-6. Dans la console du serveur, exécuter `cr_basic_tests run`.
-7. Lire `logs/basic/results.json`. Un `FAIL` doit être corrigé ou expliqué comme une erreur de préparation du test, puis le test doit être réexécuté.
-8. Effectuer les contrôles visuels et les échanges réseau depuis l'éditeur : la suite serveur ne remplace pas ces manipulations.
-9. Fermer les deux jeux, restaurer les configurations sauvegardées, puis exécuter depuis la racine commune `./test-all.ps1 -Mode Full -Version NeoForge_26.3` sans le paramètre de développement.
+Follow the [shared Windows runner instructions](https://github.com/Zazac1/CustomRecipe/tree/fabric/26.4/tools/workspace). Clone `neoforge/26.3` into `NeoForge_26.3` and use `-Version NeoForge_26.3` from the parent workspace.
 
-`prepare` conserve la configuration serveur initiale dans `logs/basic/server-config-before.json`. Ne pas supprimer cette sauvegarde avant la restauration.
+The branch includes [development-only test sources](src). These are excluded from the distributed mod.
 
-## Couverture
+## Server scenarios
 
-- Recettes avec et sans forme, décalage et miroir, quantités minimales et résultat multiple.
-- Consommation réelle via les menus de Minecraft, Shift-craft et rejet d'un ancien résultat devenu invalide.
-- Ingrédients et résultats nommés, durabilité, composants exacts et remplissage depuis le livre de recettes.
-- Priorité Vanilla, remplacement intentionnel, variantes de matériaux et règles globales avec exceptions par monde.
-- Recettes désactivées ou corrompues, séparation des mondes et bibliothèque automatique.
-- Déblocage automatique, sérialisation, export/import et déduplication.
-- Refus de sauvegarde sans permission, JSON invalide, taille excessive et écriture volontairement bloquée.
+- Shaped, mirrored and shifted patterns, shapeless recipes, required quantities and multiple outputs.
+- Normal and Shift crafting, stale results, custom components, damage and recipe-book placement.
+- Recipe priority, material rules, world overrides, the Global Library and import/export.
+- Permission checks, malformed JSON, size limits and simulated write failures.
 
-Les captures et le rapport d'exécution complètent ces assertions ; voir `../VALIDATION.md`.
+The menu checks confirm that screens open and render. They do not cover every interaction or third-party modpack. A standalone Gradle build does not run the in-game suite.
+
+[Archived 1.4.7 validation report](../VALIDATION.md)
+
+[Published JAR on Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/8JFElUz9) · SHA-256 `049388beeec10fce15e1a7d1b42b1db76cd8c512f47f5329a6e0ec9f0076a11c`
