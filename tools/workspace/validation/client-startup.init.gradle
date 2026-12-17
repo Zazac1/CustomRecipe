@@ -1,0 +1,29 @@
+import org.gradle.api.tasks.JavaExec
+
+gradle.beforeProject { project ->
+    project.plugins.withId('fabric-loom') {
+        if (project.hasProperty('clientStartupValidation') && project.hasProperty('titleModMenuValidation')) {
+            project.dependencies.add('modRuntimeOnly', "com.terraformersmc:modmenu:${project.modmenu_version}")
+        }
+    }
+}
+
+// Keep the automatic client smoke test away from every normal development
+// profile. The main validation runner enables this init script explicitly.
+gradle.projectsEvaluated {
+    gradle.rootProject.allprojects { project ->
+        if (!project.hasProperty('clientStartupValidation')) {
+            return
+        }
+
+        project.tasks.matching { it.name == 'runClient' }.configureEach { task ->
+            if (!(task instanceof JavaExec)) {
+                throw new GradleException("runClient must be a JavaExec task, got ${task.class.name}")
+            }
+            def runtime = project.findProperty('client_run_dir') ?: 'validation/runtime/client-startup'
+            task.workingDir(project.file(runtime))
+            task.setJvmArgs(task.jvmArgs.findAll { !it.toString().startsWith('-Xmx') } + ['-Xmx2G'])
+            task.systemProperty('customrecipe.clientStartupValidation', 'true')
+        }
+    }
+}

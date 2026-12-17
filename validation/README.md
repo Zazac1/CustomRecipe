@@ -1,5 +1,15 @@
 # Validation — Fabric 26.4 / Custom Recipe 1.5.7
 
+Full run on 2026-12-17 · **26 passed, 0 failed, 0 warnings**.
+
+- Verified project structure, resource JSON, mixin declarations, all four bundled locales and 294 translation keys.
+- Built the mod and checked JAR contents, version and bytecode.
+- Opened the title shortcut, rendered all 18 menus and saved a screenshot of each in an isolated Minecraft client (`en_us`).
+- Passed 25 assertions on a real game server with a simulated player, including crafting, ingredient consumption and configuration persistence.
+- Checked additional screenshots from the French editor workflow.
+
+## Original release checks
+
 The published artifact passed these checks on 16 December 2026:
 
 - Full suite: **26 PASS, 0 FAIL, 0 WARN** for this variant.
@@ -16,7 +26,7 @@ Runtime versions: Minecraft 26.4, Fabric Loader 0.20.1, Fabric API 0.169.4+26.4,
 
 `src/main/java/.../BasicValidation.java` is the development-only server driver. `src/client/java` contains the visual, integrated-world and shutdown helpers. Normal release builds exclude validation classes and do not activate these drivers.
 
-The `clientStartupValidation` and `recipeSyncValidation` Gradle flags use the maintainer workspace's sibling `../validation/client-smoke` and `../validation/recipe-sync/mojang` sources. The full `test-all.ps1` runner and native-client launch scripts also live in that surrounding workspace; this branch does not claim that a standalone checkout includes the complete multi-version harness. A normal `./gradlew build` is self-contained and runs the datapack-export smoke tests.
+Follow the [workspace setup instructions](../tools/workspace/README.md) for the shared menu, recipe synchronization and Full tests. The standalone Gradle build runs the datapack export smoke tests. Additional integrated-world and Mod Menu probes use separate maintainer scripts.
 
 These checks do not claim testing of every modpack, an external vanilla client without the mod, third-party colour providers or native Windows file dialogs. The dedicated-server craft assertions use a simulated player; the integrated-world complement uses a real client connection.
 

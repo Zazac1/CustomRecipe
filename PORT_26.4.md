@@ -1,6 +1,6 @@
 # Custom Recipe — Fabric 26.4
 
-Port local créé le 16 décembre 2026 à partir des sources de travail actuelles de `Fabric_26.3`, incluant ses changements non encore committés. Branche locale : `fabric/26.4`. Version du mod : `1.5.7+26.4`.
+Port créé le 16 décembre 2026 à partir de la version 1.5.4 de Fabric 26.3. Les sources de `1.5.7+26.4` sont sur la branche [fabric/26.4](https://github.com/Zazac1/CustomRecipe/tree/fabric/26.4).
 
 ## Dépendances
 
@@ -32,4 +32,4 @@ Les tests de serveur utilisent un joueur simulé dans un vrai serveur Fabric. Il
 
 Résultat final : **26 PASS, 0 FAIL, 0 WARN** en Full, dont 25 assertions serveur. Les compléments de monde solo connecté et des dix-huit menus avec Mod Menu RC passent aussi. Le JAR normal ne contient aucune classe de validation ; ses 118 classes correspondent aux classes compilées testées. SHA-256 : `5458d8124e9590dadfa55229b6ac701f375bdcab0d80d262a12fbbcbf3499b54`.
 
-Publication autorisée ensuite par Isaac : [Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/Ni9IRlj3) publiée et téléchargement vérifié ; envoi [CurseForge](https://www.curseforge.com/minecraft/mc-mods/custom-recipes-mod/files/10359025) accepté, statut `upload-accepted; not-publicly-listed-yet`. Sources de la version publiée sur la branche `fabric/26.4`. La variante NeoForge n'est pas créée tant que seules des versions bêta 26.4 sont disponibles.
+La version 1.5.7 est disponible sur [Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/Ni9IRlj3). Le dépôt sur [CurseForge](https://www.curseforge.com/minecraft/mc-mods/custom-recipes-mod/files/10359025) a été accepté le 16 décembre. Le port NeoForge 26.4 reste distinct de cette branche Fabric.
