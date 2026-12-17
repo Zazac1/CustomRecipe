@@ -124,18 +124,18 @@ public class ClientInit implements ClientModInitializer {
                 return;
             }
             context.client().gui.setScreen(new ConfigScreen(context.client().gui.screen(), config,
-                    "Server Recipes (OP)", true, ClientServerConfigNetworking::save));
+                    UiText.tr("customrecipe.server.title"), true, ClientServerConfigNetworking::save));
         });
         ClientPlayNetworking.registerGlobalReceiver(ServerConfigSaveResultPayload.ID, (payload, context) -> {
             try {
                 SaveResult result = GSON.fromJson(payload.json(), SaveResult.class);
                 if (result == null) {
-                    ClientServerConfigNetworking.completeSave(false, "The server returned an invalid save response.");
+                    ClientServerConfigNetworking.completeSave(false, UiText.tr("customrecipe.server.invalid_response"));
                 } else {
                     ClientServerConfigNetworking.completeSave(result.saved(), result.message());
                 }
             } catch (RuntimeException error) {
-                ClientServerConfigNetworking.completeSave(false, "The server returned an invalid save response.");
+                ClientServerConfigNetworking.completeSave(false, UiText.tr("customrecipe.server.invalid_response"));
             }
         });
         ClientPlayNetworking.registerGlobalReceiver(VanillaRecipePagePayload.ID, (payload, context) -> {

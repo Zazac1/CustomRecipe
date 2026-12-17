@@ -276,26 +276,26 @@ public class RecipeBuilderScreen extends Screen {
     @Override
     protected void init() {
         addRenderableOnly((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, minecraft, parent.target(),
-                parent.target().isWorld() ? parent.target().displayName() : "Global Library"));
+                parent.target().isWorld() ? UiText.targetName(parent.target()) : UiText.tr("customrecipe.screen.global_library")));
         shapelessScroll = Math.max(0, Math.min(maxShapelessScroll(), shapelessScroll));
         paletteScroll = Math.max(0, Math.min(maxPaletteScroll(), paletteScroll));
         if (itemFieldText.isBlank() && itemMatches.isEmpty()) itemMatches = findItemMatches("");
 
         // Background fills + grid + result slot drawn via addDrawable
         addRenderableOnly((ctx, mx, my, d) -> renderFills(ctx, mx, my));
-        addRenderableWidget(makeRightLabel(rightX() + 8, panelY() + 8, "Recipe preview", 0xFFEECC77));
+        addRenderableWidget(makeRightLabel(rightX() + 8, panelY() + 8, UiText.tr("customrecipe.details.title"), 0xFFEECC77));
         if (shaped) {
             addRenderableWidget(makeRightLabel(rightX() + 8, shapelessHeaderY(),
-                    "Shaped ingredients (" + shapedIngredientCount() + "/9)", 0xFF8FC7E8));
+                    UiText.tr("customrecipe.recipe.shaped_ingredients", shapedIngredientCount()), 0xFF8FC7E8));
         }
 
         // ── Left panel ───────────────────────────────────────────────────
 
         // Slot label
-        String slotLabel = selectedShapelessSlot >= 0 ? "Ingredient " + (selectedShapelessSlot + 1) + ":" : switch (selectedSlot) {
-            case -2 -> "Click a slot…";
-            case -1 -> "Result item:";
-            default -> "Slot " + (selectedSlot + 1) + ":";
+        String slotLabel = selectedShapelessSlot >= 0 ? UiText.tr("customrecipe.builder.selected_ingredient", selectedShapelessSlot + 1) : switch (selectedSlot) {
+            case -2 -> UiText.tr("customrecipe.builder.click_slot");
+            case -1 -> UiText.tr("customrecipe.builder.result_item");
+            default -> UiText.tr("customrecipe.builder.selected_slot", selectedSlot + 1);
         };
         // Align this label with the search field's visible text, not its outer frame.
         addRenderableWidget(makeLabel(leftX() + 4, slotLabelY(), slotLabel, 0xCCCCCC));
@@ -303,7 +303,7 @@ public class RecipeBuilderScreen extends Screen {
         // Item search field
         itemField = addRenderableWidget(new EditBox(
                 font, leftX() + 4, fieldY() + SEARCH_TEXT_Y_OFFSET,
-                leftW() - 22, SEARCH_H, Component.literal("item")));
+                leftW() - 22, SEARCH_H, Component.literal(UiText.tr("customrecipe.builder.search_item"))));
         // The whole search-and-clear control already has one shared outline in render().
         // Do not render a second TextField border beside the × button.
         itemField.setBordered(false);
@@ -382,9 +382,9 @@ public class RecipeBuilderScreen extends Screen {
                 modeX, modeY, 20, 20,
                 mx >= modeX && mx < modeX + 20 && my >= modeY && my < modeY + 20));
         addRenderableWidget(makeRightLabel(modeX + 24, modeY + 6,
-                shaped ? "Shaped" : "Shapeless", shaped ? 0xFFD700 : 0x88FFFF));
+                shaped ? UiText.tr("customrecipe.recipe.shaped") : UiText.tr("customrecipe.recipe.shapeless"), shaped ? 0xFFD700 : 0x88FFFF));
 
-        int knownX = modeX + 32 + font.width("Shapeless");
+        int knownX = modeX + 32 + font.width(UiText.tr("customrecipe.recipe.shapeless"));
         int knownY = modeY;
         addRenderableWidget(Button.builder(Component.empty(),
                 b -> { knownByDefault = !knownByDefault; rebuildWidgets(); }
@@ -394,7 +394,7 @@ public class RecipeBuilderScreen extends Screen {
                 knownX, knownY, 20, 20,
                 mx >= knownX && mx < knownX + 20 && my >= knownY && my < knownY + 20));
         addRenderableWidget(makeRightLabel(knownX + 24, knownY + 6,
-                "Known by default: " + (knownByDefault ? "ON" : "OFF"),
+                UiText.tr("customrecipe.recipe.known", UiText.tr(knownByDefault ? "customrecipe.recipe.on" : "customrecipe.recipe.off")),
                 knownByDefault ? 0xFF55FF55 : 0xFFFF7777));
 
         if (!shaped) addShapelessListControls();
@@ -1643,7 +1643,7 @@ public class RecipeBuilderScreen extends Screen {
                 int nameY = row.alternativeCount() > 0 ? rowY + 3 : rowY + 8;
                 ctx.text(font, name, x + 42, nameY, 0xFFDDDDDD, false);
                 if (row.alternativeCount() > 0) {
-                    ctx.text(font, "Alt: " + row.alternativeCount(), x + 42, rowY + 14, 0xFF8FC7E8, false);
+                    ctx.text(font, UiText.tr("customrecipe.builder.alternative_count", row.alternativeCount()), x + 42, rowY + 14, 0xFF8FC7E8, false);
                 }
                 ctx.text(font, "×" + row.count(), countX, rowY + 7,
                         selectedShapelessSlot == row.slotIndex() ? 0xFFFFFFFF : 0xFFEECC77, false);
