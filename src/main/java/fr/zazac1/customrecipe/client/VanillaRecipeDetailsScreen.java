@@ -41,7 +41,7 @@ public final class VanillaRecipeDetailsScreen extends Screen {
     protected void init() {
         ConfigScreen config = parent.configScreen();
         addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client, config.target(),
-                config.target().isWorld() ? config.target().displayName() : "Global Library"));
+                config.target().isWorld() ? UiText.targetName(config.target()) : UiText.tr("customrecipe.screen.global_library")));
         if (details == null) parent.requestDetails(this, recipe.id());
         addDrawableChild(ButtonWidget.builder(Text.translatable("customrecipe.button.back"), b -> client.setScreen(parent))
                 .dimensions(width / 2 - 50, height - 28, 100, 20).build());
@@ -111,10 +111,10 @@ public final class VanillaRecipeDetailsScreen extends Screen {
         ctx.fill(left + 108, top + 24, left + 132, top + 48, 0xFF303030);
         drawItem(ctx, recipe.result(), left + 112, top + 28);
         ctx.drawCenteredTextWithShadow(textRenderer, Text.literal(itemName(recipe.result())), width / 2, top + 82, 0xFFFFFFFF);
-        String layout = recipe.shapeless() ? "Shapeless: JSON ingredient order" : "Shaped: " + recipe.gridWidth() + "x" + recipe.gridHeight() + " pattern";
+        String layout = recipe.shapeless() ? UiText.tr("customrecipe.details.shapeless_layout") : UiText.tr("customrecipe.details.shaped_layout", recipe.gridWidth(), recipe.gridHeight());
         ctx.drawCenteredTextWithShadow(textRenderer, Text.literal(layout), width / 2, top + 98, 0xFFAAAAAA);
         if (details != null && !details.variants().isEmpty()) {
-            ctx.drawTextWithShadow(textRenderer, "Material variants", variantGridX(), 26, 0xFFFFFFFF);
+            ctx.drawTextWithShadow(textRenderer, UiText.tr("customrecipe.details.material_variants"), variantGridX(), 26, 0xFFFFFFFF);
             for (int index = 0; index < details.variants().size() && index < 48; index++) {
                 VanillaRecipeDetails.VariantPreview variant = details.variants().get(index);
                 int x = variantGridX() + (index % VARIANT_COLUMNS) * VARIANT_CELL;
@@ -132,7 +132,7 @@ public final class VanillaRecipeDetailsScreen extends Screen {
                 drawItem(ctx, variant.materialId(), x + 2, y + 2);
             }
         } else if (details != null) {
-            ctx.drawTextWithShadow(textRenderer, "No interchangeable material", width - 180, 26, 0xFFAAAAAA);
+            ctx.drawTextWithShadow(textRenderer, UiText.tr("customrecipe.details.no_variants"), width - 180, 26, 0xFFAAAAAA);
         }
     }
 

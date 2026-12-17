@@ -135,7 +135,7 @@ public class ClientInit implements ClientModInitializer {
                     return;
                 }
                 deferEditorOpen(() -> client.setScreen(new ConfigScreen(client.currentScreen, config,
-                        "Server Recipes (OP)", true, ClientServerConfigNetworking::save)));
+                        UiText.tr("customrecipe.server.title"), true, ClientServerConfigNetworking::save)));
             });
         });
         ClientPlayNetworking.registerGlobalReceiver(ServerConfigSaveResultPayload.ID, (client, handler, buffer, responseSender) -> {

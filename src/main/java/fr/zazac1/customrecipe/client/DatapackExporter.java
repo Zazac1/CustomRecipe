@@ -83,7 +83,7 @@ final class DatapackExporter {
 
     static Preview preview(List<CustomRecipeEntry> recipes, String version) {
         if (!supportsVersion(version)) return new Preview(0, recipes == null ? 0 : recipes.size(),
-                Collections.singletonList("Unsupported Minecraft version"));
+                Collections.singletonList(UiText.tr("customrecipe.export.reason.unsupported_version")));
         int exportable = 0;
         int skipped = 0;
         Set<String> reasons = new LinkedHashSet<>();
@@ -103,9 +103,9 @@ final class DatapackExporter {
     static void export(Path destination, String packName, String description, String version,
                        List<CustomRecipeEntry> recipes, String targetName) throws IOException {
         VersionSpec spec = spec(version);
-        if (spec == null) throw new IOException("Unsupported Minecraft version: " + version);
+        if (spec == null) throw new IOException(UiText.tr("customrecipe.export.datapack.unsupported_version", version));
         Preview preview = preview(recipes, version);
-        if (preview.exportable() == 0) throw new IOException("No vanilla-compatible custom recipe to export.");
+        if (preview.exportable() == 0) throw new IOException(UiText.tr("customrecipe.export.datapack.no_recipes"));
 
         String namespace = safeNamespace(packName);
         Set<String> usedNames = new LinkedHashSet<>();
@@ -165,24 +165,24 @@ final class DatapackExporter {
     }
 
     private static String skipReason(CustomRecipeEntry recipe) {
-        if (recipe == null) return "Empty recipe entry";
-        if (Boolean.FALSE.equals(recipe.enabled)) return "Disabled recipes";
-        if (Boolean.TRUE.equals(recipe.corrupted)) return "Recipes with missing items";
-        if (recipe.hasCountedIngredients()) return "Ingredient quantities greater than one";
-        if (recipe.hasDistinctIngredients()) return "Distinct-alternative constraints";
-        if (isCustomReference(recipe.result)) return "Custom Item references";
-        if (!validItemId(recipe.result)) return "Invalid result item IDs";
+        if (recipe == null) return UiText.tr("customrecipe.export.reason.empty_entry");
+        if (Boolean.FALSE.equals(recipe.enabled)) return UiText.tr("customrecipe.export.reason.disabled");
+        if (Boolean.TRUE.equals(recipe.corrupted)) return UiText.tr("customrecipe.export.reason.missing_items");
+        if (recipe.hasCountedIngredients()) return UiText.tr("customrecipe.export.reason.counted");
+        if (recipe.hasDistinctIngredients()) return UiText.tr("customrecipe.export.reason.distinct");
+        if (isCustomReference(recipe.result)) return UiText.tr("customrecipe.export.reason.custom_item");
+        if (!validItemId(recipe.result)) return UiText.tr("customrecipe.export.reason.invalid_result");
 
         if ("shaped".equalsIgnoreCase(recipe.type)) {
             if (recipe.pattern == null || recipe.pattern.isEmpty() || recipe.keys == null || recipe.keys.isEmpty()) {
-                return "Incomplete shaped recipes";
+                return UiText.tr("customrecipe.export.reason.incomplete_shaped");
             }
             for (String key : recipe.keys.keySet()) {
                 String invalid = invalidOptionReason(recipe.keyOptions(key));
                 if (invalid != null) return invalid;
             }
         } else {
-            if (recipe.ingredients == null || recipe.ingredients.isEmpty()) return "Empty shapeless recipes";
+            if (recipe.ingredients == null || recipe.ingredients.isEmpty()) return UiText.tr("customrecipe.export.reason.empty_shapeless");
             for (int index = 0; index < recipe.ingredients.size(); index++) {
                 String invalid = invalidOptionReason(recipe.ingredientOptions(index));
                 if (invalid != null) return invalid;
@@ -192,10 +192,10 @@ final class DatapackExporter {
     }
 
     private static String invalidOptionReason(List<String> options) {
-        if (options == null || options.isEmpty()) return "Ingredients without an item";
+        if (options == null || options.isEmpty()) return UiText.tr("customrecipe.export.reason.empty_ingredient");
         for (String option : options) {
-            if (isCustomReference(option)) return "Custom Item references";
-            if (!validItemId(option)) return "Invalid ingredient item IDs";
+            if (isCustomReference(option)) return UiText.tr("customrecipe.export.reason.custom_item");
+            if (!validItemId(option)) return UiText.tr("customrecipe.export.reason.invalid_ingredient");
         }
         return null;
     }
@@ -212,7 +212,7 @@ final class DatapackExporter {
     private static JsonObject packMetadata(VersionSpec spec, String description) {
         JsonObject pack = new JsonObject();
         pack.addProperty("description", description == null || description.trim().isEmpty()
-                ? "Recipes exported from Custom Recipe" : description.trim());
+                ? UiText.tr("customrecipe.export.datapack.default_description") : description.trim());
         if (spec.modernPackMetadata()) {
             pack.add("min_format", packFormat(spec));
             pack.add("max_format", packFormat(spec));
@@ -297,31 +297,31 @@ final class DatapackExporter {
     }
 
     private static String credits(String packName, String version, String targetName, Preview preview) {
-        return "Datapack: " + packName + "\n"
-                + "Target Minecraft version: " + version + "\n"
-                + "Source library/world: " + targetName + "\n"
-                + "Exported recipes: " + preview.exportable() + "\n"
-                + "Skipped recipes: " + preview.skipped() + "\n\n"
-                + "Generated with Custom Recipe by Zazac1.\n"
-                + "Project: https://modrinth.com/mod/custom-recipe\n";
+        return UiText.tr("customrecipe.export.report.pack", packName) + "\n"
+                + UiText.tr("customrecipe.export.report.version", version) + "\n"
+                + UiText.tr("customrecipe.export.report.source", targetName) + "\n"
+                + UiText.tr("customrecipe.export.report.exported", preview.exportable()) + "\n"
+                + UiText.tr("customrecipe.export.report.skipped", preview.skipped()) + "\n\n"
+                + UiText.tr("customrecipe.export.report.generated") + "\n"
+                + "https://modrinth.com/mod/custom-recipes-mod\n";
     }
 
     private static String exportReport(List<CustomRecipeEntry> recipes, Preview preview) {
         StringBuilder report = new StringBuilder()
-                .append("Custom Recipe datapack export report\n")
-                .append("Exported recipes: ").append(preview.exportable()).append('\n')
-                .append("Skipped recipes: ").append(preview.skipped()).append("\n\n")
-                .append("Only enabled, vanilla-compatible custom crafting recipes are exported.\n")
-                .append("Settings that disable or modify existing recipes require Custom Recipe and are not part of a vanilla datapack.\n");
+                .append(UiText.tr("customrecipe.export.report.title")).append('\n')
+                .append(UiText.tr("customrecipe.export.report.exported", preview.exportable())).append('\n')
+                .append(UiText.tr("customrecipe.export.report.skipped", preview.skipped())).append("\n\n")
+                .append(UiText.tr("customrecipe.export.report.compatibility")).append('\n')
+                .append(UiText.tr("customrecipe.export.report.mod_required")).append('\n');
         if (preview.skipped() > 0) {
-            report.append("\nSkipped entries:\n");
+            report.append("\n" + UiText.tr("customrecipe.export.report.skipped_entries") + "\n");
             int index = 1;
             for (CustomRecipeEntry recipe : recipes) {
                 String reason = skipReason(recipe);
                 if (reason == null) continue;
-                String name = recipe == null ? "<empty>"
+                String name = recipe == null ? UiText.tr("customrecipe.export.report.empty")
                         : recipe.id != null && !recipe.id.trim().isEmpty() ? recipe.id
-                        : recipe.result == null || recipe.result.trim().isEmpty() ? "recipe " + index : recipe.result;
+                        : recipe.result == null || recipe.result.trim().isEmpty() ? UiText.tr("customrecipe.export.report.unnamed", index) : recipe.result;
                 report.append("- ").append(name).append(": ").append(reason).append('\n');
                 index++;
             }

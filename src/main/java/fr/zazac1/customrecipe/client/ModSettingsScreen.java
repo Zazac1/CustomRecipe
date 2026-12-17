@@ -69,7 +69,7 @@ final class ModSettingsScreen extends Screen {
         }).tooltip(Tooltip.of(Text.translatable("customrecipe.settings.reset"))).dimensions(x, y, 20, 20).build());
         addDrawable((ctx, mouseX, mouseY, delta) -> CustomRecipeSprites.draw(ctx, CustomRecipeSprites.RESET, x + 2, y + 2, 16, 16));
     }
-    private void setDefaultTarget(RecipeTarget target) { config.default_editor_target_id = target.id(); config.default_editor_target_name = target.displayName(); save(); }
+    private void setDefaultTarget(RecipeTarget target) { config.default_editor_target_id = target.id(); config.default_editor_target_name = UiText.targetName(target); save(); }
     private void save() { ConfigLoader.saveIntegrityState(config); }
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context);

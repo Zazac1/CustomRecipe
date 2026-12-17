@@ -1,112 +1,59 @@
 # Changelog
 
-## 1.3.4+1.20.1
+## 1.5.4-1.20.1-(Fabric)
 
-### Port and compatibility
+### Custom Recipe — Minecraft 1.20.1 (Fabric)
 
-- Rebuilt the 1.20.1 Fabric version on the current Custom Recipe 1.3.4 architecture.
-- Old shared configurations are migrated safely to the active world; the original is retained in `.legacy-backup` and the preceding valid save in `.previous`.
-- Server-editor saves now wait for a durable server acknowledgement. A failed write leaves the confirmation window open and reports the failure instead of silently closing.
-- Increased the supported configuration transfer size for larger pre-migration recipe libraries.
+This update completes translations throughout the recipe editor and import/export menus.
 
-### Fixed
+### Improved
 
-- Fixed Default Recipes discovery for both Vanilla and installed-mod recipes on Minecraft 1.20.1 (`data/*/recipes`).
-- Fixed parsing of the legacy 1.20.1 `result.item` recipe format.
-- Removed the Heavy Core/Mace quick-add entry, which does not exist in Minecraft 1.20.1.
-- Fixed the unsaved-changes confirmation to use an opaque, readable overlay.
-
-## 1.3.2+1.20.1
-
-### Added
-
-- Added per-world recipe targets, a reusable Global Library, and full configuration Import and Export actions.
-- Added import confirmation details and world-name export filenames.
+- More editor labels, recipe details, import confirmations, export options and error messages now follow your selected game language.
+- English (US and UK), French and Spanish translations are aligned across every supported Minecraft version and loader.
+- Translation resource packs can now customize the newly translated interface text.
 
 ### Fixed
 
-- Added safe configuration writes, recovery copies, and migration of legacy recipe settings.
+- Fixed interface text that stayed in English when another supported language was selected.
+- Improved translated text layout in the JSON editor warning and confirmation buttons.
 
-## 1.2.1+1.20.1
+### Compatibility / servers
 
-### Recipe management overhaul
+- Supports **Minecraft 1.20.1** with **Fabric**.
+- **Fabric API** is required. **Mod Menu** and **Roughly Enough Items (REI)** remain optional.
 
-- Added **Known by default** for built-in and custom recipes, missing-mod recovery, and exact conflict handling.
-- Reworked **Default Recipes** with installed-mod recipes, live search, status filters, tag previews, and material variants.
-- Reworked the recipe creator with reusable items, persistent selection, protected slots, and an Empty clear tile.
+### Before updating
 
-### Client and server support
+- Existing recipes and configurations remain compatible.
+- No migration or additional setup is required after updating.
 
-- Kept client and server recipe catalogs separate so different mod lists remain safe.
-- Local ModMenu recipes are staged in the OP `/customrecipe` editor and are only published when the OP saves.
-- Staged recipes are checked against server items and recipes for missing mods and conflicts.
+[Download 1.5.4 on Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/Zni9BfvV)
 
-### 1.20.1 fixes
+## Changes in earlier 1.5 releases
 
-- Fixed local recipe discovery for Vanilla and installed mods (`recipes/` data paths and legacy result JSON).
-- Fixed interchangeable tag materials for tools and other recipes in the local browser.
-- Preserved disabled variants, custom-output selection, Vanilla priority, and Shift-crafting in the green recipe book.
+- **1.5.3** — Added the title-screen shortcut for editing recipes outside a world.
+- **1.5.2** — Restored Java 17 compatibility.
+- **1.5.1** — Added datapack export and support for server recipes without a client installation.
+- **1.5.0** — Added reusable ingredient groups with a distinct-item option.
 
-## 1.1.4+1.20.1
+## Earlier releases for Fabric 1.20.1
 
-- Fixed material variants in the local ModMenu editor: vanilla item tags are now resolved from Minecraft data before joining a world.
-- Fixed immediate result refresh after choosing a custom recipe from the green recipe book.
+| Version and release notes | Date (UTC) | Channel |
+| --- | --- | --- |
+| [1.5.3-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/zrOL01vM) | 2026-11-28 | Release |
+| [1.5.2-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/3Qb8hz0U) | 2026-11-21 | Release |
+| [1.5.1-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/m22Uw9hR) | 2026-11-10 | Release |
+| [1.5.0-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/Fw3pCBR2) | 2026-11-03 | Release |
+| [1.4.8-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/PQiKaNTQ) | 2026-10-31 | Release |
+| [1.4.7-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/zjCBfc9y) | 2026-10-24 | Release |
+| [1.4.5-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/gwWpmYMD) | 2026-10-21 | Release |
+| [1.4.1-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/peWkxWVp) | 2026-10-18 | Release |
+| [1.4.0-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/9ByyBG6b) | 2026-10-18 | Release |
+| [1.3.7-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/iJXVQlt9) | 2026-10-10 | Release |
+| [1.3.5-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/F7Umk0s9) | 2026-09-29 | Release |
+| [1.3.4-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/y6ixWzYv) | 2026-09-24 | Release |
+| [1.1.4-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/gWM16avr) | 2026-08-27 | Release |
+| [1.1.3-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/6aVYAYsR) | 2026-08-27 | Release |
+| [1.1.2-1.20.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/V6ByE4NA) | 2026-08-26 | Release |
 
-## 1.1.3+1.20.1
-
-### Recipe book improvements
-
-- Added the **Known by default** option to custom recipe creation and editing.
-- Recipes marked as known are added silently to the recipe book.
-- Custom recipes with the same inputs are grouped in the green recipe book.
-- Selecting a custom output from a mixed Vanilla/custom group now changes the crafting result immediately.
-- The selected custom output remains active while Shift-crafting.
-
-### Recipe priority and fixes
-
-- Vanilla recipes keep priority when they use the same inputs as a custom recipe.
-- Disabling the Vanilla recipe allows the custom recipe to be crafted.
-- Fixed the 1.20.1 client and dedicated-server startup crash introduced by the recipe-book controls.
-
-## 1.1.2+1.20.1
-
-### Added
-
-- Added full Fabric support for Minecraft 1.20.1.
-- Includes custom recipe creation, ModMenu configuration, `/customrecipe` server configuration, vanilla recipe controls, and material variants.
-
-### Fixed
-
-- Fixed vanilla recipe results and icons in the local ModMenu browser.
-- Fixed local custom recipes so they load in singleplayer after saving.
-
-## 1.1.1+1.20.1
-
-- Ported Recipes Creator 1.1.1 to Minecraft 1.20.1 (Fabric).
-
-## 1.1.1 - 2026-08-26
-
-### Fixed
-
-- Disabled crafting recipes remain visible in the server recipe browser after a restart, so they can be enabled again.
-
-## 1.1.0 - 2026-08-26
-
-### Added
-
-- OP-only `/customrecipe` server editor with configuration synchronization and recipe reload.
-- Vanilla crafting recipe browser with search, scrolling, and exact shaped/shapeless preview layouts.
-- Per-material variant controls for tag-based crafting ingredients, including per-variant and full-recipe disable states.
-- Server and ModMenu/local variant previews with icon-grid status indicators.
-- `run-local-test.ps1` for local client/server testing.
-
-### Changed
-
-- Custom recipes now use stable IDs to prevent duplicate entries between local and server configuration.
-- The main configuration action is named **Save**.
-- Raw JSON editing is now named **Manual Edit** and warns about advanced configuration changes.
-
-### Fixed
-
-- Empty vanilla-recipe searches no longer recreate the search screen in a loop.
-- Recipe previews preserve shaped recipe orientation, including 1x3 tools and 2x3 doors.
+[Archived development notes](https://github.com/Zazac1/CustomRecipe/blob/8808d319574de16c7d5a18bac687e01b308b9ebc/CHANGELOG.md) may include work inherited from other ports.

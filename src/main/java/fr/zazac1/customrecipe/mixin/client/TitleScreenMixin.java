@@ -1,0 +1,39 @@
+package fr.zazac1.customrecipe.mixin.client;
+
+import fr.zazac1.customrecipe.CustomRecipeMod;
+import fr.zazac1.customrecipe.client.ConfigScreen;
+import net.minecraft.client.gui.tooltip.Tooltip;
+import net.minecraft.client.gui.screen.TitleScreen;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+/** Opens the local recipe library before joining a world. */
+@Mixin(TitleScreen.class)
+public abstract class TitleScreenMixin extends Screen {
+    private static final Identifier RECIPE_CREATOR_LOGO = new Identifier(CustomRecipeMod.MOD_ID,
+            "textures/gui/pause_button.png");
+
+    protected TitleScreenMixin(Text title) {
+        super(title);
+    }
+
+    @Inject(method = "init", at = @At("TAIL"))
+    private void customrecipe$addRecipeCreator(CallbackInfo ci) {
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("modmenu")) return;
+        int buttonX = width - 28;
+        int buttonY = height - 40;
+        addDrawableChild(ButtonWidget.builder(Text.empty(),
+                button -> client.setScreen(ConfigScreen.fromModMenu((Screen) (Object) this)))
+                .tooltip(Tooltip.of(Text.translatable("customrecipe.tooltip.open")))
+                .dimensions(buttonX, buttonY, 20, 20).build());
+        addDrawable((context, mouseX, mouseY, delta) -> context.drawTexture(
+                RECIPE_CREATOR_LOGO,
+                buttonX + 2, buttonY + 2, 0, 0, 16, 16, 16, 16));
+    }
+}

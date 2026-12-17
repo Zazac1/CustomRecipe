@@ -90,7 +90,7 @@ public class ConfigScreen extends Screen {
                 ? (config.editor_world_id == null ? "" : config.editor_world_id)
                 : WorldRecipeAssignments.activeWorldId();
         this.editorWorldName = serverManaged
-                ? (config.editor_world_name == null ? "Current world" : config.editor_world_name)
+                ? (config.editor_world_name == null ? UiText.tr("customrecipe.world.current") : config.editor_world_name)
                 : WorldRecipeAssignments.activeWorldName();
         this.target = requestedTarget == null ? defaultTarget() : requestedTarget;
         this.targetConfig = this.target.resolve(config);
@@ -111,7 +111,7 @@ public class ConfigScreen extends Screen {
 
     private RecipeTarget defaultTarget() {
         if (!editorWorldId.isBlank()) return new WorldRecipeTarget(editorWorldId,
-                "Current " + editorWorldName);
+                UiText.tr("customrecipe.world.current_named", editorWorldName));
         return GlobalRecipeTarget.INSTANCE;
     }
 
@@ -141,7 +141,7 @@ public class ConfigScreen extends Screen {
                 Text.translatable("customrecipe.home.current_world_locked")));
         addDrawableChild(selectWorld);
         addHomeButton(top, buttonWidth, Text.translatable("customrecipe.home.select_world").getString(),
-                hasWorldTarget ? "(" + target.displayName() + ")" : Text.translatable("customrecipe.home.global").getString(), Items.MAP, selectWorld.active);
+                hasWorldTarget ? "(" + UiText.targetName(target) + ")" : Text.translatable("customrecipe.home.global").getString(), Items.MAP, selectWorld.active);
 
         int libraryY = top + buttonHeight + gap;
         addDrawableChild(ButtonWidget.builder(Text.empty(),
@@ -181,10 +181,10 @@ public class ConfigScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.empty(), b -> save())
                 .dimensions(x, saveY, buttonWidth, buttonHeight).build());
         addHomeSaveButton(saveY, buttonWidth);
-        addDrawableChild(ButtonWidget.builder(Text.literal("Export"),
+        addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.export")),
                 b -> client.setScreen(new ExportFormatScreen(this)))
                 .dimensions(width / 2 - 104, saveY + 32, 100, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Import"), b -> importAll()).dimensions(width / 2 + 4, saveY + 32, 100, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.import")), b -> importAll()).dimensions(width / 2 + 4, saveY + 32, 100, 20).build());
     }
 
     /** Draws the large home entries while the normal ButtonWidget keeps hover/click behavior. */
@@ -232,7 +232,7 @@ public class ConfigScreen extends Screen {
         int cy = height / 2 - 20;
 
         addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client, target,
-                target.isWorld() ? target.displayName() : "Global Library"));
+                target.isWorld() ? UiText.targetName(target) : UiText.tr("customrecipe.screen.global_library")));
 
         // Title
         int titleX = Math.max(8, (width - textRenderer.getWidth(title.getString())) / 2);
@@ -240,7 +240,7 @@ public class ConfigScreen extends Screen {
 
         boolean canChooseTarget = !serverManaged;
         ButtonWidget targetButton = ButtonWidget.builder(
-                Text.literal("Target: " + target.displayName() + " ▼"),
+                Text.literal(UiText.tr("customrecipe.home.target", UiText.targetName(target))),
                 b -> {
                     if (canChooseTarget) client.setScreen(new RecipeTargetSelectScreen(this));
                 }
@@ -249,41 +249,41 @@ public class ConfigScreen extends Screen {
         addDrawableChild(targetButton);
 
         addDrawableChild(ButtonWidget.builder(
-                Text.literal("My Recipes"),
+                Text.literal(UiText.tr("customrecipe.screen.my_recipes")),
                 b -> client.setScreen(new CustomRecipesScreen(this))
         ).dimensions(cx, cy, btnW, btnH).build());
 
         addDrawableChild(ButtonWidget.builder(
-                Text.literal("Create a Recipe"),
+                Text.literal(UiText.tr("customrecipe.builder.create")),
                 b -> client.setScreen(new RecipeBuilderScreen(this))
         ).dimensions(cx, cy + 24, btnW, btnH).build());
 
         if (serverManaged) {
             addDrawableChild(ButtonWidget.builder(
-                    Text.literal("Default Recipes"),
+                    Text.literal(UiText.tr("customrecipe.home.vanilla")),
                     // This editor changes server recipes, so it only browses the server catalog.
                     b -> client.setScreen(new VanillaRecipesScreen(this))
             ).dimensions(cx, cy + 48, btnW, btnH).build());
 
             addDrawableChild(ButtonWidget.builder(
-                    Text.literal("Manual Edit"),
+                    Text.literal(UiText.tr("customrecipe.home.manual_edit")),
                     b -> client.setScreen(new ServerJsonScreen(this, currentConfig()))
             ).dimensions(cx, cy + 72, btnW, btnH).build());
         } else {
             boolean hasWorldTarget = target.isWorld();
             ButtonWidget vanillaButton = ButtonWidget.builder(
-                    Text.literal(hasWorldTarget ? "Default Recipes" : "Select a world for Default Recipes")
+                    Text.literal(hasWorldTarget ? UiText.tr("customrecipe.home.vanilla") : UiText.tr("customrecipe.home.select_world_for_defaults"))
                             .setStyle(net.minecraft.text.Style.EMPTY.withColor(hasWorldTarget ? 0xFFFFFF : 0x777777)),
                     b -> client.setScreen(new VanillaRecipesScreen(this, true))
             ).dimensions(cx, cy + 48, btnW, btnH).build();
             vanillaButton.active = hasWorldTarget;
             if (!hasWorldTarget) vanillaButton.setTooltip(net.minecraft.client.gui.tooltip.Tooltip.of(
-                    Text.literal("Select a world to access its vanilla recipes.")));
+                    Text.literal(UiText.tr("customrecipe.home.select_world_hint"))));
             addDrawableChild(vanillaButton);
         }
 
         addDrawableChild(ButtonWidget.builder(
-                Text.literal("Save"),
+                Text.literal(UiText.tr("customrecipe.builder.save")),
                 b -> save()
         ).dimensions(cx, cy + (serverManaged ? 104 : 80), btnW, btnH).build());
     }
@@ -300,8 +300,8 @@ public class ConfigScreen extends Screen {
 
     private String exportFileName() {
         String targetName = target.isWorld()
-                ? target.displayName().replaceFirst("^Current\\s+", "")
-                : "Global Library";
+                ? UiText.targetName(target).replaceFirst("^Current\\s+", "")
+                : UiText.tr("customrecipe.screen.global_library");
         String safeName = targetName.replaceAll("[\\\\/:*?\"<>|]", "-").trim()
                 .replaceAll("\\s+", "-").replaceAll("-+", "-");
         return (safeName.trim().isEmpty() ? "World" : safeName) + "-custom-recipes.json";
@@ -328,7 +328,7 @@ public class ConfigScreen extends Screen {
     private void reportFileDialogError(String detail) {
         fr.zazac1.customrecipe.CustomRecipeMod.LOGGER.error("[Custom Recipe] File chooser error: {}", detail);
         if (client.player != null) {
-            client.player.sendMessage(Text.literal("[Custom Recipe] " + detail), false);
+            client.player.sendMessage(Text.literal(UiText.tr("customrecipe.file_dialog.error", UiText.message(detail))), false);
         }
     }
 
@@ -348,7 +348,7 @@ public class ConfigScreen extends Screen {
             fr.zazac1.customrecipe.CustomRecipeMod.LOGGER.error("[Custom Recipe] Impossible d'{} une configuration.", action, error);
         }
         if (client.player != null) {
-            client.player.sendMessage(Text.literal("[Custom Recipe] Impossible d'" + action + " une configuration : " + detail), false);
+            client.player.sendMessage(Text.literal(UiText.tr("importer".equals(action) ? "customrecipe.file.import_failed" : "customrecipe.file.export_failed", UiText.message(detail))), false);
         }
     }
 
@@ -376,10 +376,10 @@ public class ConfigScreen extends Screen {
             serverSavePending = false;
             if (saved) {
                 initialConfigJson = ConfigLoader.toJson(currentConfig());
-                if (client.player != null) client.player.sendMessage(Text.literal("[Custom Recipe] " + message), false);
+                if (client.player != null) client.player.sendMessage(Text.literal("[Custom Recipe] " + UiText.message(message)), false);
                 client.setScreen(parent);
             } else {
-                if (client.player != null) client.player.sendMessage(Text.literal("[Custom Recipe] Save failed: " + message), false);
+                if (client.player != null) client.player.sendMessage(Text.literal(UiText.tr("customrecipe.server.save_failed", UiText.message(message))), false);
                 client.setScreen(this);
             }
         });
@@ -510,7 +510,7 @@ public class ConfigScreen extends Screen {
         if (!target.isWorld()) return new ConfigLoader.LibraryImportResult(0, 0);
         currentConfig();
         ConfigLoader.LibraryImportResult result = ConfigLoader.importGlobalLibraryToWorld(
-                baseConfig, target.id(), target.displayName());
+                baseConfig, target.id(), UiText.targetName(target));
         recipes.clear();
         recipes.addAll(targetConfig.custom_recipes);
         return result;

@@ -58,7 +58,7 @@ final class ImportGlobalLibraryScreen extends Screen {
 
         context.drawCenteredTextWithShadow(textRenderer, title, width / 2, panelY + 12, 0xFFFFFFFF);
         context.drawCenteredTextWithShadow(textRenderer,
-                Text.translatable("customrecipe.import.confirm", recipeCount, config.target().displayName()),
+                Text.translatable("customrecipe.import.confirm", recipeCount, UiText.targetName(config.target())),
                 width / 2, panelY + 31, 0xFFE0E6E3);
         context.drawCenteredTextWithShadow(textRenderer, Text.translatable("customrecipe.import.safe"),
                 width / 2, panelY + 45, 0xFFB8C7C1);
