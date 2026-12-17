@@ -26,7 +26,7 @@ public final class RecipeWorldsScreen extends Screen {
     private int page;
 
     RecipeWorldsScreen(ConfigScreen config, CustomRecipesScreen returnScreen, int recipeIndex) {
-        super(Text.literal("Select worlds"));
+        super(Text.literal(UiText.tr("customrecipe.screen.select_worlds")));
         this.config = config;
         this.returnScreen = returnScreen;
         this.recipeIndex = recipeIndex;
@@ -39,16 +39,16 @@ public final class RecipeWorldsScreen extends Screen {
             return;
         }
         if (config.isServerManaged()) {
-            addDrawableChild(ButtonWidget.builder(Text.literal("Add current server world"), b -> {
+            addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.world.add_server")), b -> {
                 config.addToCurrentWorld(recipe());
                 client.setScreen(returnScreen);
             }).dimensions(width / 2 - 110, height / 2 - 12, 220, 20).build());
-            addDrawableChild(ButtonWidget.builder(Text.literal("Back"), b -> client.setScreen(returnScreen))
+            addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.back")), b -> client.setScreen(returnScreen))
                     .dimensions(width / 2 - 55, height / 2 + 16, 110, 20).build());
             return;
         }
-        search = new TextFieldWidget(textRenderer, width / 2 - 100, 28, 200, 20, Text.literal("Search worlds"));
-        search.setPlaceholder(Text.literal("Search..."));
+        search = new TextFieldWidget(textRenderer, width / 2 - 100, 28, 200, 20, Text.literal(UiText.tr("customrecipe.screen.search_worlds")));
+        search.setPlaceholder(Text.literal(UiText.tr("customrecipe.screen.search")));
         search.setChangedListener(value -> { page = 0; rebuild(); });
         addDrawableChild(search);
         client.getLevelStorage().loadSummaries(client.getLevelStorage().getLevelList()).thenAccept(loaded ->
@@ -80,7 +80,7 @@ public final class RecipeWorldsScreen extends Screen {
                 .dimensions(width / 2 - 150, height - 54, 40, 20).build());
         if (first + 7 < levels.size()) addDrawableChild(ButtonWidget.builder(Text.literal(">"), b -> { page++; rebuild(); })
                 .dimensions(width / 2 + 110, height - 54, 40, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Back"), b -> client.setScreen(returnScreen))
+        addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.back")), b -> client.setScreen(returnScreen))
                 .dimensions(width / 2 - 55, height - 28, 110, 20).build());
     }
 

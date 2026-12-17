@@ -137,7 +137,7 @@ public class CustomRecipesScreen extends Screen {
     }
     private int detailActionX() { return PAD + 4; }
     private int detailActionY() { return detailY() + 26; }
-    private int detailKnownX() { return detailActionX() + 32 + textRenderer.getWidth("Shapeless"); }
+    private int detailKnownX() { return detailActionX() + 32 + textRenderer.getWidth(UiText.tr("customrecipe.recipe.shapeless")); }
     private int detailH() {
         if (selectedQuickAdd >= 0) return QUICK_ADD_DETAIL_H;
         if (selectedRecipe < 0 || selectedRecipe >= recipes.size()) return DETAIL_H;
@@ -247,7 +247,7 @@ public class CustomRecipesScreen extends Screen {
 
         // ── Titre ─────────────────────────────────────────────────────────
         if (libraryPicker) {
-            String libraryLabel = "Global Library";
+            String libraryLabel = UiText.tr("customrecipe.screen.global_library");
             addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client,
                     GlobalRecipeTarget.INSTANCE, libraryLabel));
             boolean hasWorldTarget = parent.target().isWorld();
@@ -272,12 +272,12 @@ public class CustomRecipesScreen extends Screen {
                     Text.translatable("customrecipe.import.nothing_to_add")));
             addDrawableChild(addAll);
         } else if (parent.target().isWorld()) {
-            String worldLabel = "Recipes from " + parent.target().displayName();
+            String worldLabel = UiText.tr("customrecipe.world.recipes_in", UiText.targetName(parent.target()));
             addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client,
                     parent.target(), worldLabel));
         } else {
             addDrawable((ctx, mx, my, d) -> RecipeTargetBadge.draw(ctx, client,
-                    parent.target(), "Global Library"));
+                    parent.target(), UiText.tr("customrecipe.screen.global_library")));
             int libraryActionW = 118;
         }
 
@@ -443,7 +443,7 @@ public class CustomRecipesScreen extends Screen {
         } else if (selectedRecipe >= 0 && selectedRecipe < recipes.size()) {
             CustomRecipeEntry e = recipes.get(selectedRecipe);
             boolean corrupted = isCorrupted(e);
-            String label = (corrupted ? "Corrupted: " : "") + toName(e.result) + (e.count > 1 ? " ×" + e.count : "");
+            String label = (corrupted ? UiText.tr("customrecipe.recipe.corrupted_prefix") : "") + toName(e.result) + (e.count > 1 ? " ×" + e.count : "");
             MultilineTextWidget nameW = new MultilineTextWidget(
                     PAD + 46, detailY() + 4,
                     Text.literal(label).withColor(corrupted ? 0xFF7777 : 0xFFEE77), textRenderer);
@@ -465,7 +465,7 @@ public class CustomRecipesScreen extends Screen {
 
             final int selected = selectedRecipe;
             if (libraryPicker) {
-                addDrawableChild(ButtonWidget.builder(Text.translatable("customrecipe.recipe.add_to", parent.target().displayName()), b -> {
+                addDrawableChild(ButtonWidget.builder(Text.translatable("customrecipe.recipe.add_to", UiText.targetName(parent.target())), b -> {
                     if (isCorrupted(recipes.get(selected))) return;
                     parent.addFromLibrary(recipes.get(selected));
                     client.setScreen(new CustomRecipesScreen(parent));
@@ -474,7 +474,7 @@ public class CustomRecipesScreen extends Screen {
                 String mods = String.join(", ", RecipeIntegrity.requiredModIds(e));
                 MultilineTextWidget warning = new MultilineTextWidget(PAD + 4, detailY() + 76,
                         Text.translatable("customrecipe.recipe.missing", String.join(", ", missingItems(e))
-                                + " — reinstall " + (mods.isBlank() ? "the required mod" : mods) + " or delete this recipe.")
+                                + UiText.tr("customrecipe.recipe.reinstall_prefix") + (mods.isBlank() ? UiText.tr("customrecipe.recipe.required_mod") : mods) + UiText.tr("customrecipe.recipe.reinstall_suffix"))
                                 .withColor(0xFF7777), textRenderer);
                 warning.setMaxWidth(detailWidth() - 8);
                 warning.setMaxRows(1);
@@ -1098,7 +1098,7 @@ public class CustomRecipesScreen extends Screen {
         if (firstEnabledConflict(e) != null) {
             return res + count;
         }
-        return res + count + " — " + ingCount + " ingredient(s)";
+        return UiText.tr("customrecipe.recipe.summary", res + count, ingCount);
     }
 
     /** Compact visual mode marker: a 3×3 grid for shaped, loose dots for shapeless. */
@@ -1138,7 +1138,7 @@ public class CustomRecipesScreen extends Screen {
     }
 
     private String shortRecipeId(String id) {
-        if (id == null) return "unknown recipe";
+        if (id == null) return UiText.tr("customrecipe.recipe.unknown");
         int colon = id.indexOf(':');
         return colon >= 0 ? id.substring(colon + 1) : id;
     }
