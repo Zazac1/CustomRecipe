@@ -16,7 +16,7 @@ import java.util.List;
 /** Sends only vanilla-serializable recipes to clients that do not run Custom Recipe. */
 @Mixin(SUpdateRecipesPacket.class)
 public abstract class SynchronizeRecipesPacketMixin {
-    @ModifyVariable(method = "<init>", at = @At("HEAD"), argsOnly = true)
+    @ModifyVariable(method = "<init>(Ljava/util/Collection;)V", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private static Collection<IRecipe<?>> customrecipe$networkSafeRecipes(Collection<IRecipe<?>> recipes) {
         List<IRecipe<?>> networkRecipes = new ArrayList<IRecipe<?>>(recipes.size());
         for (IRecipe<?> candidate : recipes) {

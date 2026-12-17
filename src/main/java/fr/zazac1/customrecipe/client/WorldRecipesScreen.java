@@ -101,7 +101,7 @@ final class WorldRecipesScreen extends fr.zazac1.customrecipe.client.compat.Lega
 
     private String recipeName(CustomRecipeEntry recipe) {
         String id = recipe.result == null || recipe.result.trim().isEmpty() ? recipe.id : recipe.result;
-        if (id == null || id.trim().isEmpty()) return "Unnamed recipe";
+        if (id == null || id.trim().isEmpty()) return UiText.tr("customrecipe.recipe.unnamed");
         String path = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
         StringBuilder name = new StringBuilder();
         for (String word : path.split("_")) {

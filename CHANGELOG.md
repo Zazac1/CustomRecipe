@@ -1,38 +1,47 @@
-# 1.4.7-1.16.5-(Forge)
+# Changelog
 
-## Custom Recipe — Minecraft 1.16.5 (Forge)
+## 1.5.7-1.16.5-(Forge)
 
-This release brings Custom Recipe 1.4.7 to Minecraft 1.16.5 on Forge, including automatic Global Library recipes for existing and newly created worlds.
+### Custom Recipe — Minecraft 1.16.5 (Forge)
 
-## Added
+This update fixes compatibility with Polymorph when crafting recipes with shared ingredients.
 
-- **Forge for Minecraft 1.16.5** — create and manage custom crafting recipes in singleplayer and on dedicated servers.
-- **All Worlds recipes** — switch a Global Library recipe from `Library` to `All Worlds` to add it automatically to every world.
-- **Automatic setup for new worlds** — recipes marked `All Worlds` are added when a world is first opened or created.
+### Fixed
 
-## Improved
+- Custom Recipe and Polymorph can load together without the reported startup crash.
+- Choosing a recipe from the book or Polymorph keeps the intended output and consumes its configured ingredient quantities, including Shift-crafting.
+- Disabled recipes and material variants stay unavailable in the crafting table and recipe choices.
 
-- Switching a recipe back to `Library` removes only its automatically added copies.
-- Manually added recipes remain independent of the global toggle.
-- World-specific edits remain local instead of being overwritten by the Global Library.
+### Compatibility / servers
 
-## Fixed
+- Supports **Minecraft 1.16.5** with **Forge**.
+- **Cloth Config API** remains required on the client. **JEI**, **REI** and **Polymorph** remain optional.
 
-- The recipe book checks the full required ingredient quantities before marking a recipe as craftable.
-- Clicking a recipe places all required ingredients together; Shift placement respects available materials and stack limits.
-- Custom ingredient item data and quantities stay consistent between the server and clients.
-- Editor panels no longer cover text and item names, and menu buttons display correctly at different heights.
-- Selecting the mod's configuration and saving or reloading server recipes no longer cause the reported crashes.
-- The item search accepts the first left click and keeps typing active as results refresh.
+### Before updating
 
-## Compatibility / servers
+- Existing recipes and configurations remain compatible.
+- No migration is required.
 
-- Requires Minecraft **1.16.5**, **Forge 36.2.42 or newer for this Minecraft version**, and **Java 8**.
-- Requires **Cloth Config API 4.17.101 or newer**. JEI and REI integrations are optional.
-- Install matching Custom Recipe versions on the server and clients. Server operators open the editor with `/customrecipe_server`.
+[Download 1.5.7 on Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/76RJ9S3E)
 
-## Before updating
+## Changes in earlier 1.5 releases
 
-- Back up recipes and configurations before moving them to a different Minecraft version or mod loader.
-- Restart the server and clients together when replacing a development build to update ingredient synchronization.
-- Existing Global Library recipes remain in `Library` mode until explicitly switched to `All Worlds`.
+- **1.5.5** — Fixed recipe synchronization on Forge 1.16.5 servers.
+- **1.5.4** — Completed translations for the editor and import/export menus.
+- **1.5.3** — Added the title-screen shortcut for editing recipes outside a world.
+- **1.5.1** — Added datapack export and support for server recipes without a client installation.
+- **1.5.0** — Added reusable ingredient groups with a distinct-item option.
+
+## Earlier releases for Forge 1.16.5
+
+| Version and release notes | Date (UTC) | Channel |
+| --- | --- | --- |
+| [1.5.5-1.16.5-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/wC5NJgOb) | 2026-12-02 | Release |
+| [1.5.4-1.16.5-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/v2YiMv8M) | 2026-12-01 | Release |
+| [1.5.3-1.16.5-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/z5v6PErg) | 2026-11-28 | Release |
+| [1.5.1-1.16.5-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/xN8NdKOS) | 2026-11-10 | Release |
+| [1.5.0-1.16.5-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/lBDb6rID) | 2026-11-03 | Release |
+| [1.4.8-1.16.5-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/y9c5jrAr) | 2026-10-31 | Release |
+| [1.4.7-1.16.5-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/VcEHK3wU) | 2026-10-26 | Release |
+
+[Archived development notes](https://github.com/Zazac1/CustomRecipe/blob/4c0f3a475deb63d2dddcf94eab483eb91258d5da/CHANGELOG.md) may include work inherited from other ports.

@@ -1,46 +1,32 @@
 # Custom Recipe — Forge 1.16.5
 
-Custom Recipe **1.4.7** for **Minecraft 1.16.5**, **Forge 36.2.42 or newer for this Minecraft version**, and **Java 8**.
+Create and manage crafting recipes in Minecraft. This branch (`forge/1.16.5`) builds **Custom Recipe 1.5.7** for **Minecraft 1.16.5** on **Forge**.
 
-Create shaped and shapeless recipes with a visual editor, custom ingredient quantities and item data, a Global Library, per-world settings, and rules for existing recipes.
+[Download 1.5.7](https://modrinth.com/mod/custom-recipes-mod/version/76RJ9S3E) · [Changelog](CHANGELOG.md) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/custom-recipes-mod) · [Report an issue](https://github.com/Zazac1/CustomRecipe/issues) · [Other versions and loaders](https://github.com/Zazac1/CustomRecipe#source-branches)
 
 ## Installation
 
-- Install Forge for Minecraft 1.16.5 and Java 8.
-- Install Cloth Config API **4.17.101 or newer** for this Minecraft/loader combination.
-- Put `customrecipe-1.4.7+1.16.5.jar` in the `mods` folder on the server and clients.
-- JEI and REI are optional; use their Forge 1.16.5 releases.
-- Restart clients and servers together when replacing a development build, so ingredient quantities and custom item data use the matching synchronization format.
+- Use Java **8** with Forge for Minecraft 1.16.5 (build target **36.2.42**). Clients running the mod also require **Cloth Config API 4.17.101 or newer**.
+- Put `customrecipe-1.5.7+1.16.5.jar` in the `mods` folder. Use the **CR** button on the title screen or the configuration button in Forge’s mod list. JEI, REI and Polymorph are optional.
+- In singleplayer, the pause-menu shortcut opens the editor for the current world.
+- On a dedicated server, install Custom Recipe on the server. Players can use configured server recipes without the client mod. Operators who want the graphical editor also install it on their client and run `/customrecipe_server`.
 
-## Use
+## Working with recipes
 
-- Open the editor from Custom Recipe's configuration button in the Forge mod list.
-- In singleplayer, the Custom Recipe pause-menu button edits the current world.
-- On dedicated servers, operators use `/customrecipe_server`.
-- Switch a Global Library recipe to `All Worlds` to share it automatically with existing and new worlds.
-- The recipe book checks required quantities and places a complete craft; Shift placement uses the largest affordable batch within stack limits.
-- Client and server configurations are stored separately in `config/customrecipe.json`.
+- Search vanilla and modded items to build shaped or shapeless recipes. Set ingredient quantities and output counts separately.
+- Save alternative ingredients as reusable groups. Require different choices across repeated slots when needed.
+- Use `/customrecipe_item` to manage custom items with their saved data.
+- Keep recipes specific to one world, copy them through the Global Library or apply them to all worlds. Quick Add templates only take effect after you add them.
+- Use **Known by default** for recipe-book access. Browse existing recipes and disable a recipe or a specific material variant.
+- Export a Custom Recipe share file for a complete backup. For a vanilla datapack, select the target version and check the report for recipes Minecraft cannot represent.
+- The editor includes US and UK English, French and Spanish. The [translation pack](https://github.com/Zazac1/CustomRecipe/tree/translations) provides additional languages.
 
-## Build and development
+## Building this branch
 
-Build with **JDK 17**:
+Run `./gradlew build` on Linux or macOS, or `.\gradlew.bat build` on Windows, with JDK **17**. The mod JAR is `build/libs/customrecipe-1.5.7+1.16.5.jar`.
 
-```powershell
-.\gradlew.bat assemble
-```
+Jabel compiles the sources to Java 8 bytecode. Install a Java 8 JDK for local game runs and make it discoverable by Gradle. The `localDevelopment` source set handles synthetic ForgeGradle sessions and is excluded from distribution.
 
-The distributable is `build/libs/customrecipe-1.4.7+1.16.5.jar`. Jabel compiles the modern source syntax to Java 8 class files.
+The development drivers in [validation/src](validation/src) are excluded from the release JAR.
 
-Local Minecraft clients and servers run on **Java 8**, using separate `run/client` and `run/server` directories. Install a Java 8 JDK for Gradle toolchain discovery, or configure its location in `gradle.properties`. The shared development workspace also contains the Java 8 toolchain at the relative path already listed there.
-
-The `localDevelopment` source set is added only to the ForgeGradle client. It uses vanilla's offline social service only for ForgeGradle's synthetic placeholder session in a non-production environment. Real account sessions retain the normal authentication path. These classes and their mixin configuration are excluded from the distributed JAR and the dedicated-server launch.
-
-Validation sources are opt-in with `-PbasicValidation` and are always excluded from the distributed JAR. Compilation is separate from functional testing in Minecraft.
-
-## Release information
-
-- [Changelog](CHANGELOG.md)
-- [Validation record](VALIDATION.md)
-- [Custom Recipe on Modrinth](https://modrinth.com/mod/custom-recipes-mod)
-- Source branch: `forge/1.16.5`, following the existing loader/Minecraft branch convention.
-- License: [MIT](LICENSE).
+The maintainer’s full game tests use a shared workspace outside this checkout. See [validation notes](validation/README.md) for the scope of the checks.
