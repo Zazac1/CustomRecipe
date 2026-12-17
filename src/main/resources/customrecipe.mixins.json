@@ -12,6 +12,7 @@
   ],
   "client": [
     "client.GameMenuScreenMixin",
+    "client.TitleScreenMixin",
     "client.GhostRecipeMixin"
   ],
   "injectors": {

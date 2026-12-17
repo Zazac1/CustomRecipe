@@ -25,7 +25,7 @@ public final class RecipeWorldsScreen extends Screen {
     private TextFieldWidget searchBox;
 
     RecipeWorldsScreen(ConfigScreen config, CustomRecipesScreen returnScreen, int recipeIndex) {
-        super(Text.literal("Select worlds"));
+        super(Text.literal(UiText.tr("customrecipe.screen.select_worlds")));
         this.config = config;
         this.returnScreen = returnScreen;
         this.recipeIndex = recipeIndex;
@@ -40,11 +40,11 @@ public final class RecipeWorldsScreen extends Screen {
 
         if (config.isServerManaged()) {
             // A dedicated server cannot inspect a player's local saves; keep its current-world assignment flow.
-            addDrawableChild(ButtonWidget.builder(Text.literal("Add current server world"), b -> {
+            addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.world.add_server")), b -> {
                 config.addToCurrentWorld(recipe());
                 client.setScreen(returnScreen);
             }).dimensions(width / 2 - 110, height / 2 - 12, 220, 20).build());
-            addDrawableChild(ButtonWidget.builder(Text.literal("Back"), b -> client.setScreen(returnScreen))
+            addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.back")), b -> client.setScreen(returnScreen))
                     .dimensions(width / 2 - 55, height / 2 + 16, 110, 20).build());
             return;
         }
@@ -64,12 +64,12 @@ public final class RecipeWorldsScreen extends Screen {
         addDrawable((context, mouseX, mouseY, delta) -> drawRecipeStates(context));
         worldList.load();
 
-        searchBox = new TextFieldWidget(textRenderer, width / 2 - 100, 28, 200, 20, Text.literal("Search worlds"));
-        searchBox.setPlaceholder(Text.literal("Search...").setStyle(TextFieldWidget.SEARCH_STYLE));
+        searchBox = new TextFieldWidget(textRenderer, width / 2 - 100, 28, 200, 20, Text.literal(UiText.tr("customrecipe.screen.search_worlds")));
+        searchBox.setPlaceholder(Text.literal(UiText.tr("customrecipe.screen.search")).setStyle(TextFieldWidget.SEARCH_STYLE));
         searchBox.setChangedListener(worldList::setSearch);
         addDrawableChild(searchBox);
 
-        addDrawableChild(ButtonWidget.builder(Text.literal("Back"), b -> client.setScreen(returnScreen))
+        addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.back")), b -> client.setScreen(returnScreen))
                 .dimensions(width / 2 - 55, height - 28, 110, 20).build());
     }
 

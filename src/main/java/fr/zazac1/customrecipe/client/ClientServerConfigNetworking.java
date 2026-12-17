@@ -37,16 +37,16 @@ public final class ClientServerConfigNetworking {
 
     public static boolean save(ModConfig config, BiConsumer<Boolean, String> completion) {
         if (!canManageServer() || !ClientPlayNetworking.canSend(SaveServerConfigPayload.ID)) {
-            completion.accept(false, "The server editor is not available for this connection.");
+            completion.accept(false, UiText.tr("customrecipe.server.unavailable"));
             return false;
         }
         if (pendingSave != null) {
-            completion.accept(false, "A server save is already in progress.");
+            completion.accept(false, UiText.tr("customrecipe.server.save_pending"));
             return false;
         }
         String json = ConfigLoader.toJson(config);
         if (json.length() > MAX_CONFIG_CHARS) {
-            completion.accept(false, "The configuration is too large to send to the server.");
+            completion.accept(false, UiText.tr("customrecipe.server.config_too_large"));
             return false;
         }
         pendingSave = completion;
@@ -57,7 +57,7 @@ public final class ClientServerConfigNetworking {
     static void completeSave(boolean saved, String message) {
         BiConsumer<Boolean, String> completion = pendingSave;
         pendingSave = null;
-        if (completion != null) completion.accept(saved, message == null ? "" : message);
+        if (completion != null) completion.accept(saved, message == null ? "" : UiText.message(message));
     }
 
     /** Requests a server-only integrity and conflict check without saving anything. */
