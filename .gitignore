@@ -15,3 +15,11 @@ run-server/
 
 # Loom generated files
 remappedSrc/
+
+/.local-mods-dir
+
+# Local test output
+logs/
+validation/runtime/
+validation/logs/
+validation/artifacts/

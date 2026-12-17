@@ -126,15 +126,17 @@ jar {
     }
 }
 
-// Fabric 26.3 development convenience: publish a freshly successful local build
-// to the dedicated Modrinth test profile. This is deliberately not shared by
-// any other version or publication task.
+// An ignored, single-line path opts this checkout into local deployment.
+def localModsDir = providers.fileContents(layout.projectDirectory.file(".local-mods-dir")).asText
 tasks.named("build") {
     doLast {
-        if (!project.hasProperty("skipLocalDeployment")) {
-            copy {
-                from tasks.named("jar")
-                into "C:/Users/isaac/AppData/Roaming/ModrinthApp/profiles/Fabric 26.3/mods"
+        if (!project.hasProperty("skipLocalDeployment") && localModsDir.present) {
+            def destination = localModsDir.get().trim()
+            if (destination) {
+                copy {
+                    from tasks.named("jar")
+                    into destination
+                }
             }
         }
     }

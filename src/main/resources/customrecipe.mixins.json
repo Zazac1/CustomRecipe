@@ -16,6 +16,7 @@
   ],
   "client": [
     "client.GameMenuScreenMixin",
+    "client.TitleScreenMixin",
     "client.GhostSlotsMixin"
   ],
   "injectors": {
