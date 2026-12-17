@@ -112,10 +112,10 @@ public final class VanillaRecipeDetailsScreen extends Screen {
         ctx.fill(left + 108, top + 24, left + 132, top + 48, 0xFF303030);
         drawItem(ctx, recipe.result(), left + 112, top + 28);
         ctx.drawCenteredString(font, Component.literal(itemName(recipe.result())), width / 2, top + 82, 0xFFFFFFFF);
-        String layout = recipe.shapeless() ? "Shapeless: JSON ingredient order" : "Shaped: " + recipe.gridWidth() + "x" + recipe.gridHeight() + " pattern";
+        String layout = recipe.shapeless() ? UiText.tr("customrecipe.details.shapeless_layout") : UiText.tr("customrecipe.details.shaped_layout", recipe.gridWidth(), recipe.gridHeight());
         ctx.drawCenteredString(font, Component.literal(layout), width / 2, top + 98, 0xFFAAAAAA);
         if (details != null && !details.variants().isEmpty()) {
-            ctx.drawString(font, "Material variants", variantGridX(), 26, 0xFFFFFFFF);
+            ctx.drawString(font, UiText.tr("customrecipe.details.material_variants"), variantGridX(), 26, 0xFFFFFFFF);
             for (int index = 0; index < details.variants().size() && index < 48; index++) {
                 VanillaRecipeDetails.VariantPreview variant = details.variants().get(index);
                 int x = variantGridX() + (index % VARIANT_COLUMNS) * VARIANT_CELL;
@@ -133,7 +133,7 @@ public final class VanillaRecipeDetailsScreen extends Screen {
                 drawItem(ctx, variant.materialId(), x + 2, y + 2);
             }
         } else if (details != null) {
-            ctx.drawString(font, "No interchangeable material", width - 180, 26, 0xFFAAAAAA);
+            ctx.drawString(font, UiText.tr("customrecipe.details.no_variants"), width - 180, 26, 0xFFAAAAAA);
         }
     }
 

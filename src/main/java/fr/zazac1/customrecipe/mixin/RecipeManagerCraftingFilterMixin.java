@@ -31,7 +31,7 @@ abstract class RecipeManagerCraftingFilterMixin {
     @Inject(method = "getRecipeFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true, remap = false)
     private <I extends net.minecraft.world.item.crafting.RecipeInput, T extends Recipe<I>> void customrecipe$filterFirst(RecipeType<T> type, I input, Level world,
                                                                                        CallbackInfoReturnable<Optional<RecipeHolder<T>>> cir) {
-        filter(type, input, world, cir);
+        filter(type, input, world, null, cir);
     }
 
     /**
@@ -43,17 +43,40 @@ abstract class RecipeManagerCraftingFilterMixin {
     private <I extends net.minecraft.world.item.crafting.RecipeInput, T extends Recipe<I>> void customrecipe$filterPreferred(
             RecipeType<T> type, I input, Level world, RecipeHolder<T> preferred,
             CallbackInfoReturnable<Optional<RecipeHolder<T>>> cir) {
-        filter(type, input, world, cir);
+        filter(type, input, world, preferred, cir);
+    }
+
+    /** Keep recipe selectors such as Polymorph from offering disabled candidates. */
+    @Inject(method = "getRecipesFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;)Ljava/util/List;", at = @At("RETURN"), cancellable = true, remap = false)
+    private <I extends net.minecraft.world.item.crafting.RecipeInput, T extends Recipe<I>> void customrecipe$filterCandidates(
+            RecipeType<T> type, I input, Level world,
+            CallbackInfoReturnable<List<RecipeHolder<T>>> cir) {
+        ModConfig root = ConfigLoader.get();
+        WorldRecipeConfig worldConfig = ConfigLoader.activeWorldConfig(root);
+        List<String> disabledRecipes = ConfigLoader.effectiveDisabledRecipes(root, worldConfig);
+        List<RecipeVariantRule> disabledVariants = ConfigLoader.effectiveDisabledRecipeVariants(root, worldConfig);
+        if (disabledRecipes.isEmpty() && disabledVariants.isEmpty()) return;
+        cir.setReturnValue(cir.getReturnValue().stream()
+                .filter(entry -> !blocked(entry, input, disabledRecipes, disabledVariants)).toList());
     }
 
     private <I extends net.minecraft.world.item.crafting.RecipeInput, T extends Recipe<I>> void filter(
-            RecipeType<T> type, I input, Level world,
+            RecipeType<T> type, I input, Level world, RecipeHolder<T> preferred,
             CallbackInfoReturnable<Optional<RecipeHolder<T>>> cir) {
         ModConfig root = ConfigLoader.get();
         WorldRecipeConfig worldConfig = ConfigLoader.activeWorldConfig(root);
         List<String> disabledRecipes = ConfigLoader.effectiveDisabledRecipes(root, worldConfig);
         List<RecipeVariantRule> disabledVariants = ConfigLoader.effectiveDisabledRecipeVariants(root, worldConfig);
         if (disabledRecipes.isEmpty() && disabledVariants.isEmpty()) return;
+        // Preserve the book's selected recipe here instead of redirecting the
+        // CraftingMenu call that Polymorph also needs to replace. Apply the same
+        // disabled-recipe checks to the preferred entry as to every fallback.
+        if (preferred != null && type.equals(preferred.value().getType())
+                && !blocked(preferred, input, disabledRecipes, disabledVariants)
+                && preferred.value().matches(input, world)) {
+            cir.setReturnValue(Optional.of(preferred));
+            return;
+        }
         for (RecipeHolder<?> candidate : getRecipes()) {
             if (!type.equals(candidate.value().getType())) continue;
             @SuppressWarnings("unchecked") RecipeHolder<T> entry = (RecipeHolder<T>) candidate;

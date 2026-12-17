@@ -5,6 +5,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.ResultSlot;
+import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
@@ -25,14 +27,31 @@ public abstract class ResultSlotMixin {
     @Shadow @Final private CraftingContainer craftSlots;
 
     @Unique private int[] customrecipe$requiredCounts = new int[0];
+    @Unique private RecipeHolder<?> customrecipe$selectedRecipe;
+
+    // Shift-click awards the recipe before onTake and clears ResultContainer's
+    // recipeUsed. Remember that exact selection before it is cleared, rather
+    // than resolving the first matching recipe again and charging its amounts.
+    @Inject(method = "checkTakeAchievements", at = @At("HEAD"), remap = false)
+    private void customrecipe$rememberSelectedRecipe(CallbackInfo ci) {
+        if (((Slot) (Object) this).container instanceof ResultContainer result
+                && result.getRecipeUsed() != null) {
+            customrecipe$selectedRecipe = result.getRecipeUsed();
+        }
+    }
 
     @Inject(method = "onTake", at = @At("HEAD"), remap = false)
     private void customrecipe$captureRequiredCounts(Player player, ItemStack result, CallbackInfo ci) {
         customrecipe$requiredCounts = new int[0];
         if (!(player.level() instanceof ServerLevel level)) return;
         CraftingInput input = craftSlots.asCraftInput();
-        RecipeHolder<CraftingRecipe> recipe = level.getRecipeManager()
-                .getRecipeFor(RecipeType.CRAFTING, input, level).orElse(null);
+        RecipeHolder<?> recipe = ((Slot) (Object) this).container instanceof ResultContainer resultContainer
+                && resultContainer.getRecipeUsed() != null
+                ? resultContainer.getRecipeUsed() : customrecipe$selectedRecipe;
+        if (recipe == null || !(recipe.value() instanceof CraftingRecipe selected)
+                || !selected.matches(input, level)) {
+            recipe = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElse(null);
+        }
         if (recipe != null && recipe.value() instanceof CountedCraftingRecipe counted) {
             customrecipe$requiredCounts = counted.requiredCounts(input);
         }
@@ -52,5 +71,6 @@ public abstract class ResultSlotMixin {
     @Inject(method = "onTake", at = @At("RETURN"), remap = false)
     private void customrecipe$clearRequiredCounts(Player player, ItemStack result, CallbackInfo ci) {
         customrecipe$requiredCounts = new int[0];
+        customrecipe$selectedRecipe = null;
     }
 }

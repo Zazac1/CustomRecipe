@@ -33,7 +33,7 @@ final class ModSettingsScreen extends Screen {
     private Component autoLabel() { return Component.translatable("customrecipe.settings.auto_scale", yes(config.automatic_gui_scale)); }
     private Component preloadLabel() { return Component.translatable("customrecipe.settings.preload", yes(config.preload_recipes_on_startup)); }
     private Component targetLabel() { String name = "global".equals(config.default_editor_target_id) ? Component.translatable("customrecipe.home.global").getString() : config.default_editor_target_name; return Component.translatable("customrecipe.settings.open_target", name); }
-    private void setTarget(RecipeTarget target) { config.default_editor_target_id = target.id(); config.default_editor_target_name = target.displayName(); save(); }
+    private void setTarget(RecipeTarget target) { config.default_editor_target_id = target.id(); config.default_editor_target_name = UiText.targetName(target); save(); }
     private void save() { ConfigLoader.saveIntegrityState(config); }
     @Override
     public void render(GuiGraphics c, int mx, int my, float d) {

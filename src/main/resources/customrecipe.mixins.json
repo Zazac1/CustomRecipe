@@ -12,7 +12,9 @@
   ],
   "client": [
     "client.GameMenuScreenMixin",
-    "client.GhostRecipeMixin"
+    "client.TitleScreenMixin",
+    "client.GhostRecipeMixin",
+    "client.WorldlessItemColorsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

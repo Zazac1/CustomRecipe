@@ -1,44 +1,42 @@
 package fr.zazac1.customrecipe.mixin;
 
 import fr.zazac1.customrecipe.CustomRecipeMod;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.CraftingMenu;
-import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.Optional;
-
-/**
- * Keeps a custom recipe explicitly selected by the recipe book during
- * shift-crafting. 1.21.1 moved this lookup into slotChangedCraftingGrid.
- */
+/** Remembers a book selection without replacing other mods' recipe lookup. */
 @Mixin(value = CraftingMenu.class, remap = false)
 public abstract class CraftingScreenHandlerMixin {
-    @Redirect(
-            method = "slotChangedCraftingGrid",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/crafting/RecipeManager;getRecipeFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/crafting/RecipeHolder;)Ljava/util/Optional;"),
-            remap = false
-    )
-    private static Optional<RecipeHolder<CraftingRecipe>> customrecipe$keepBookRecipe(
-            RecipeManager manager, RecipeType<CraftingRecipe> type, RecipeInput input, Level level,
-            RecipeHolder<CraftingRecipe> requested) {
-        if (input instanceof CraftingInput craftingInput
-                && requested != null
-                && requested.id().getNamespace().equals(CustomRecipeMod.MOD_ID)
-                && requested.value().matches(craftingInput, level)) {
-            return Optional.of(requested);
-        }
-        // CraftingMenu always passes CraftingInput here; the instance check keeps the
-        // redirect compatible with RecipeManager's erased RecipeInput signature.
-        return input instanceof CraftingInput craftingInput
-                ? manager.getRecipeFor(type, craftingInput, level, requested)
-                : Optional.empty();
+    @Unique private RecipeHolder<CraftingRecipe> customrecipe$bookRecipe;
+
+    @Inject(method = "finishPlacingRecipe", at = @At("HEAD"), remap = false)
+    private void customrecipe$rememberBookRecipe(RecipeHolder<CraftingRecipe> recipe, CallbackInfo ci) {
+        customrecipe$bookRecipe = recipe != null && recipe.id().getNamespace().equals(CustomRecipeMod.MOD_ID)
+                ? recipe : null;
+    }
+
+    @ModifyVariable(method = "slotChangedCraftingGrid", at = @At("HEAD"),
+            argsOnly = true, ordinal = 0, remap = false)
+    private static RecipeHolder<CraftingRecipe> customrecipe$keepBookRecipe(
+            RecipeHolder<CraftingRecipe> requested, AbstractContainerMenu menu, Level world, Player player,
+            CraftingContainer inventory, ResultContainer result, RecipeHolder<CraftingRecipe> currentRecipe) {
+        if (requested != null || !(menu instanceof CraftingMenu)) return requested;
+        CraftingScreenHandlerMixin state = (CraftingScreenHandlerMixin) (Object) menu;
+        RecipeHolder<CraftingRecipe> saved = state.customrecipe$bookRecipe;
+        if (saved != null && saved.value().matches(inventory.asCraftInput(), world)) return saved;
+        state.customrecipe$bookRecipe = null;
+        return null;
     }
 }
