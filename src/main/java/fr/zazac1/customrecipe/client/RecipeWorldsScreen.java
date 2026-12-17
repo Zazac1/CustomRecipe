@@ -25,7 +25,7 @@ public final class RecipeWorldsScreen extends Screen {
     private EditBox searchBox;
 
     RecipeWorldsScreen(ConfigScreen config, CustomRecipesScreen returnScreen, int recipeIndex) {
-        super(Component.literal("Select worlds"));
+        super(Component.literal(UiText.tr("customrecipe.screen.select_worlds")));
         this.config = config;
         this.returnScreen = returnScreen;
         this.recipeIndex = recipeIndex;
@@ -40,11 +40,11 @@ public final class RecipeWorldsScreen extends Screen {
 
         if (config.isServerManaged()) {
             // A dedicated server cannot inspect a player's local saves; keep its current-world assignment flow.
-            addRenderableWidget(Button.builder(Component.literal("Add current server world"), b -> {
+            addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.world.add_server")), b -> {
                 config.addToCurrentWorld(recipe());
                 minecraft.setScreen(returnScreen);
             }).bounds(width / 2 - 110, height / 2 - 12, 220, 20).build());
-            addRenderableWidget(Button.builder(Component.literal("Back"), b -> minecraft.setScreen(returnScreen))
+            addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.back")), b -> minecraft.setScreen(returnScreen))
                     .bounds(width / 2 - 55, height / 2 + 16, 110, 20).build());
             return;
         }
@@ -64,12 +64,12 @@ public final class RecipeWorldsScreen extends Screen {
         addRenderableOnly((context, mouseX, mouseY, delta) -> drawRecipeStates(context));
         worldList.reloadWorldList();
 
-        searchBox = new EditBox(font, width / 2 - 100, 28, 200, 20, Component.literal("Search worlds"));
-        searchBox.setHint(Component.literal("Search..."));
+        searchBox = new EditBox(font, width / 2 - 100, 28, 200, 20, Component.literal(UiText.tr("customrecipe.screen.search_worlds")));
+        searchBox.setHint(Component.literal(UiText.tr("customrecipe.screen.search")));
         searchBox.setResponder(worldList::updateFilter);
         addRenderableWidget(searchBox);
 
-        addRenderableWidget(Button.builder(Component.literal("Back"), b -> minecraft.setScreen(returnScreen))
+        addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.back")), b -> minecraft.setScreen(returnScreen))
                 .bounds(width / 2 - 55, height - 28, 110, 20).build());
     }
 
