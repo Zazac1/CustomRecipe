@@ -19,3 +19,9 @@ replay_pid*.log
 
 # Loom generated files
 remappedSrc/
+
+# Local test output
+logs/
+validation/runtime/
+validation/logs/
+validation/artifacts/

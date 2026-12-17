@@ -37,7 +37,7 @@ import java.util.stream.Stream;
 public final class RecipeWorldsScreen extends Screen {
     private static final int ROW = 56;
     private static final DateTimeFormatter LAST_PLAYED_FORMAT =
-            DateTimeFormatter.ofPattern("M/d/yy, h:mm a", Locale.US).withZone(ZoneId.systemDefault());
+            DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT).withZone(ZoneId.systemDefault());
 
     private final ConfigScreen config;
     private final CustomRecipesScreen returnScreen;
@@ -47,7 +47,7 @@ public final class RecipeWorldsScreen extends Screen {
     private int scroll;
 
     RecipeWorldsScreen(ConfigScreen config, CustomRecipesScreen returnScreen, int recipeIndex) {
-        super(Component.literal("Select worlds"));
+        super(Component.literal(UiText.tr("customrecipe.screen.select_worlds")));
         this.config = config;
         this.returnScreen = returnScreen;
         this.recipeIndex = recipeIndex;
@@ -60,21 +60,21 @@ public final class RecipeWorldsScreen extends Screen {
             return;
         }
         if (config.isServerManaged()) {
-            addRenderableWidget(Button.builder(Component.literal("Add current server world"), b -> {
+            addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.world.add_server")), b -> {
                 config.addToCurrentWorld(recipe());
                 minecraft.setScreen(returnScreen);
             }).bounds(width / 2 - 110, height / 2 - 12, 220, 20).build());
-            addRenderableWidget(Button.builder(Component.literal("Back"), b -> minecraft.setScreen(returnScreen))
+            addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.back")), b -> minecraft.setScreen(returnScreen))
                     .bounds(width / 2 - 55, height / 2 + 16, 110, 20).build());
             return;
         }
 
         scanWorlds();
-        search = new EditBox(font, width / 2 - 100, 28, 200, 20, Component.literal("Search worlds"));
-        search.setHint(Component.literal("Search..."));
+        search = new EditBox(font, width / 2 - 100, 28, 200, 20, Component.literal(UiText.tr("customrecipe.screen.search_worlds")));
+        search.setHint(Component.literal(UiText.tr("customrecipe.screen.search")));
         search.setResponder(value -> scroll = 0);
         addRenderableWidget(search);
-        addRenderableWidget(Button.builder(Component.literal("Back"), b -> minecraft.setScreen(returnScreen))
+        addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.back")), b -> minecraft.setScreen(returnScreen))
                 .bounds(width / 2 - 55, height - 28, 110, 20).build());
     }
 
@@ -122,7 +122,7 @@ public final class RecipeWorldsScreen extends Screen {
             CompoundTag versionData = data.getCompound("Version").orElse(new CompoundTag());
             String version = versionData.getString("Name")
                     .orElse(Component.translatable("customrecipe.world.unknown_version").getString());
-            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
+            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.withLocale(UiText.locale()).format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
             return new WorldDetails(name, played,
                     mode + commands + Component.translatable("customrecipe.world.version", version).getString());
         } catch (IOException | RuntimeException ignored) {

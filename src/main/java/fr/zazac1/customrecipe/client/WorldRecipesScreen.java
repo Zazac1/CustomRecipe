@@ -89,7 +89,7 @@ final class WorldRecipesScreen extends Screen {
 
     private String recipeName(CustomRecipeEntry recipe) {
         String id = recipe.result == null || recipe.result.isBlank() ? recipe.id : recipe.result;
-        if (id == null || id.isBlank()) return "Unnamed recipe";
+        if (id == null || id.isBlank()) return UiText.tr("customrecipe.recipe.unnamed");
         String path = id.contains(":") ? id.substring(id.indexOf(':') + 1) : id;
         StringBuilder name = new StringBuilder();
         for (String word : path.split("_")) {

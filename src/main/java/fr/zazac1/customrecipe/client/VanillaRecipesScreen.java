@@ -825,7 +825,7 @@ public class VanillaRecipesScreen extends Screen {
         }
 
         List<VanillaRecipePage.VanillaRecipeInfo> shownRecipes = filteredRecipes();
-        String countText = "Found " + total + " recipes";
+        String countText = UiText.tr("customrecipe.vanilla.found", total);
         ctx.drawString(font, Component.literal(countText), 8, LEFT_HEADER_Y, 0xFFFFEE88, false);
         if (shownRecipes.isEmpty()) {
             ctx.drawString(font, Component.translatable("customrecipe.vanilla.none"), 8, LEFT_ROWS_Y + 2, 0xFFBBBBBB, false);
@@ -865,11 +865,11 @@ public class VanillaRecipesScreen extends Screen {
     private void renderPreview(GuiGraphics ctx) {
         int centerX = previewBoxX() + previewBoxW() / 2;
         if (selectedRecipe == null) {
-            ctx.drawCenteredString(font, Component.literal("Select a recipe to preview"), centerX,
+            ctx.drawCenteredString(font, Component.literal(UiText.tr("customrecipe.vanilla.select_preview")), centerX,
                     previewBoxY() + 14, 0xFFAAAAAA);
             return;
         }
-        ctx.drawCenteredString(font, Component.literal("Recipe Preview"), centerX, previewBoxY() + 10, 0xFFFFFFFF);
+        ctx.drawCenteredString(font, Component.literal(UiText.tr("customrecipe.details.title")), centerX, previewBoxY() + 10, 0xFFFFFFFF);
         ctx.drawCenteredString(font, Component.literal(selectedRecipe.id()), centerX, previewBoxY() + 26, 0xFFAAAAAA);
 
         int gridX = previewGridX();
@@ -884,21 +884,21 @@ public class VanillaRecipesScreen extends Screen {
         ctx.drawString(font, "->", gridX + 82, gridY + 27, 0xFFFFFFFF, true);
         ctx.fill(gridX + 108, gridY + 24, gridX + 132, gridY + 48, 0xFF303030);
         drawPreviewItem(ctx, selectedRecipe.result(), gridX + 112, gridY + 28);
-        String layout = selectedRecipe.shapeless() ? "Shapeless: JSON ingredient order"
-                : "Shaped: " + selectedRecipe.gridWidth() + "x" + selectedRecipe.gridHeight() + " pattern";
+        String layout = selectedRecipe.shapeless() ? UiText.tr("customrecipe.details.shapeless_layout")
+                : UiText.tr("customrecipe.details.shaped_layout", selectedRecipe.gridWidth(), selectedRecipe.gridHeight());
         ctx.drawCenteredString(font, Component.literal(layout), centerX, previewBoxY() + 42, 0xFFAAAAAA);
 
         if (selectedDetails == null) {
-            ctx.drawCenteredString(font, Component.literal("Loading variants…"), centerX,
+            ctx.drawCenteredString(font, Component.literal(UiText.tr("customrecipe.vanilla.loading_variants")), centerX,
                     previewVariantGridY() - 18, 0xFFAAAAAA);
             return;
         }
         if (selectedDetails.variants().isEmpty()) {
-            ctx.drawCenteredString(font, Component.literal("No interchangeable material"), centerX,
+            ctx.drawCenteredString(font, Component.literal(UiText.tr("customrecipe.details.no_variants")), centerX,
                     previewVariantGridY() - 18, 0xFFAAAAAA);
             return;
         }
-        ctx.drawCenteredString(font, Component.literal("Material variants"), centerX,
+        ctx.drawCenteredString(font, Component.literal(UiText.tr("customrecipe.details.material_variants")), centerX,
                 previewVariantGridY() - 18, 0xFFFFFFFF);
         int variantColumns = previewVariantColumns();
         int variantsX = previewVariantGridX();

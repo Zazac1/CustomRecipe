@@ -41,7 +41,7 @@ final class RecipeTargetSelectScreen extends Screen {
     // Vanilla world entries are compact: 32px thumbnail and three 12px text lines.
     private static final int ROW = 42;
     private static final DateTimeFormatter LAST_PLAYED_FORMAT =
-            DateTimeFormatter.ofPattern("M/d/yy, h:mm a", Locale.US).withZone(ZoneId.systemDefault());
+            DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT).withZone(ZoneId.systemDefault());
     private final ConfigScreen parent;
     private final Function<ConfigScreen, Screen> selectedScreen;
     private final Screen settingsParent;
@@ -138,7 +138,7 @@ final class RecipeTargetSelectScreen extends Screen {
             String commands = data.getBoolean("allowCommands").orElse(false) ? Component.translatable("customrecipe.world.commands").getString() : "";
             CompoundTag versionData = data.getCompound("Version").orElse(new CompoundTag());
             String version = versionData.getString("Name").orElse(Component.translatable("customrecipe.world.unknown_version").getString());
-            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
+            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.withLocale(UiText.locale()).format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
             return new WorldDetails(name, played, mode + commands + Component.translatable("customrecipe.world.version", version).getString());
         } catch (IOException | RuntimeException ignored) {
             return new WorldDetails(fallbackName, fallbackName, Component.translatable("customrecipe.world.local").getString());
