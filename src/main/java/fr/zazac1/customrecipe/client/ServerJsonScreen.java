@@ -19,7 +19,7 @@ public class ServerJsonScreen extends fr.zazac1.customrecipe.client.compat.Legac
     private String error = "";
 
     public ServerJsonScreen(ConfigScreen parent, ModConfig config) {
-        super(Component.literal("Manual Edit"));
+        super(Component.literal(UiText.tr("customrecipe.home.manual_edit")));
         this.parent = parent;
         this.initialJson = ConfigLoader.toJson(config).replaceAll("\\s+", " ");
     }
@@ -27,26 +27,26 @@ public class ServerJsonScreen extends fr.zazac1.customrecipe.client.compat.Legac
     @Override
     protected void init() {
         int margin = 14;
-        addRenderableWidget(new MultiLineTextWidget(margin, 12,
-                Component.literal("WARNING: Advanced editor. Invalid or incompatible JSON can erase recipe settings. Use Save only after checking it."),
-                font));
+        addRenderableWidget(new MultiLineTextWidget(margin, 34,
+                Component.literal(UiText.tr("customrecipe.json.warning")),
+                font).setMaxWidth(Math.max(100, width - margin * 2)));
 
-        jsonField = addRenderableWidget(new EditBox(font, margin, 40,
-                width - margin * 2, 20, Component.literal("Server config JSON")));
+        jsonField = addRenderableWidget(new EditBox(font, margin, 74,
+                width - margin * 2, 20, Component.literal(UiText.tr("customrecipe.json.field"))));
         jsonField.setMaxLength(MAX_JSON_CHARS);
         jsonField.setValue(initialJson);
         setFocused(jsonField);
 
-        addRenderableWidget(Button.builder(Component.literal("Apply JSON"), b -> apply())
+        addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.json.apply")), b -> apply())
                 .bounds(width / 2 - 102, height - 28, 98, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Cancel"), b -> minecraft.setScreen(parent))
+        addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.cancel")), b -> minecraft.setScreen(parent))
                 .bounds(width / 2 + 4, height - 28, 98, 20).build());
     }
 
     private void apply() {
         ModConfig config = ConfigLoader.fromJson(jsonField.getValue());
         if (config == null) {
-            error = "Invalid JSON";
+            error = UiText.tr("customrecipe.json.invalid");
             return;
         }
         parent.replaceConfig(config);

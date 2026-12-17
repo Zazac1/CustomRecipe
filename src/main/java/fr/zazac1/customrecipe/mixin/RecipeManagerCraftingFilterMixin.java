@@ -29,12 +29,18 @@ public abstract class RecipeManagerCraftingFilterMixin {
     }
     /** Crafting tables use this cached overload in 1.20.1. */
     @Inject(method = "getRecipeFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;Lnet/minecraft/resources/ResourceLocation;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
-    private <C extends Container, T extends Recipe<C>> void filterCachedFirst(RecipeType<T> type, C input, Level world, ResourceLocation ignoredId, CallbackInfoReturnable<Optional<Pair<ResourceLocation, T>>> cir) {
+    private <C extends Container, T extends Recipe<C>> void filterCachedFirst(RecipeType<T> type, C input, Level world, ResourceLocation preferredId, CallbackInfoReturnable<Optional<Pair<ResourceLocation, T>>> cir) {
         ModConfig root = ConfigLoader.get();
         WorldRecipeConfig worldConfig = ConfigLoader.activeWorldConfig(root);
         List<String> disabledRecipes = ConfigLoader.effectiveDisabledRecipes(root, worldConfig);
         List<RecipeVariantRule> disabledVariants = ConfigLoader.effectiveDisabledRecipeVariants(root, worldConfig);
         if (disabledRecipes.isEmpty() && disabledVariants.isEmpty()) return;
+        // Keep a valid cached choice when an unrelated recipe is disabled.
+        for (T r : getAllRecipesFor(type)) if (r.getId().equals(preferredId)
+                && !blocked(r, input, disabledRecipes, disabledVariants) && r.matches(input, world)) {
+            cir.setReturnValue(Optional.of(Pair.of(r.getId(), r)));
+            return;
+        }
         for (T r : getAllRecipesFor(type)) if (!blocked(r, input, disabledRecipes, disabledVariants) && r.matches(input, world)) { cir.setReturnValue(Optional.of(Pair.of(r.getId(), r))); return; } cir.setReturnValue(Optional.empty());
     }
     @Inject(method = "getRecipesFor(Lnet/minecraft/world/item/crafting/RecipeType;Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Ljava/util/List;", at = @At("RETURN"), cancellable = true)
