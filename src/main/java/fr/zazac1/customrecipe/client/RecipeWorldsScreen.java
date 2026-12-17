@@ -33,7 +33,7 @@ import net.minecraft.util.Identifier;
 @Environment(EnvType.CLIENT)
 public final class RecipeWorldsScreen extends Screen {
    private static final int ROW = 56;
-   private static final DateTimeFormatter LAST_PLAYED_FORMAT = DateTimeFormatter.ofPattern("M/d/yy, h:mm a", Locale.US).withZone(ZoneId.systemDefault());
+   private static final DateTimeFormatter LAST_PLAYED_FORMAT = DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT).withZone(ZoneId.systemDefault());
    private final ConfigScreen config;
    private final CustomRecipesScreen returnScreen;
    private final int recipeIndex;
@@ -42,7 +42,7 @@ public final class RecipeWorldsScreen extends Screen {
    private int scroll;
 
    RecipeWorldsScreen(ConfigScreen config, CustomRecipesScreen returnScreen, int recipeIndex) {
-      super(Text.literal("Select worlds"));
+      super(Text.literal(UiText.tr("customrecipe.screen.select_worlds")));
       this.config = config;
       this.returnScreen = returnScreen;
       this.recipeIndex = recipeIndex;
@@ -52,23 +52,23 @@ public final class RecipeWorldsScreen extends Screen {
       if (this.recipeIndex < 0 || this.recipeIndex >= this.config.recipes.size()) {
          this.client.setScreen(this.returnScreen);
       } else if (this.config.isServerManaged()) {
-         this.addDrawableChild(ButtonWidget.builder(Text.literal("Add current server world"), b -> {
+         this.addDrawableChild(ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.world.add_server")), b -> {
             this.config.addToCurrentWorld(this.recipe());
             this.client.setScreen(this.returnScreen);
          }).dimensions(this.width / 2 - 110, this.height / 2 - 12, 220, 20).build());
          this.addDrawableChild(
-            ButtonWidget.builder(Text.literal("Back"), b -> this.client.setScreen(this.returnScreen))
+            ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.back")), b -> this.client.setScreen(this.returnScreen))
                .dimensions(this.width / 2 - 55, this.height / 2 + 16, 110, 20)
                .build()
          );
       } else {
          this.scanWorlds();
-         this.search = new TextFieldWidget(this.textRenderer, this.width / 2 - 100, 28, 200, 20, Text.literal("Search worlds"));
-         this.search.setPlaceholder(Text.literal("Search..."));
+         this.search = new TextFieldWidget(this.textRenderer, this.width / 2 - 100, 28, 200, 20, Text.literal(UiText.tr("customrecipe.screen.search_worlds")));
+         this.search.setPlaceholder(Text.literal(UiText.tr("customrecipe.screen.search")));
          this.search.setChangedListener(value -> this.scroll = 0);
          this.addDrawableChild(this.search);
          this.addDrawableChild(
-            ButtonWidget.builder(Text.literal("Back"), b -> this.client.setScreen(this.returnScreen))
+            ButtonWidget.builder(Text.literal(UiText.tr("customrecipe.button.back")), b -> this.client.setScreen(this.returnScreen))
                .dimensions(this.width / 2 - 55, this.height - 28, 110, 20)
                .build()
          );
@@ -122,7 +122,7 @@ public final class RecipeWorldsScreen extends Screen {
             : "";
          NbtCompound versionData = data.contains("Version", 10) ? data.getCompound("Version") : new NbtCompound();
          String version = versionData.contains("Name", 8) ? versionData.getString("Name") : Text.translatable("customrecipe.world.unknown_version").getString();
-         String played = lastPlayed > 0L ? name + " (" + LAST_PLAYED_FORMAT.format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
+         String played = lastPlayed > 0L ? name + " (" + LAST_PLAYED_FORMAT.withLocale(UiText.locale()).format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
          return new RecipeWorldsScreen.WorldDetails(
             name, played, mode + commands + Text.translatable("customrecipe.world.version", new Object[]{version}).getString()
          );

@@ -20,7 +20,7 @@ public class ServerJsonScreen extends Screen {
    private String error = "";
 
    public ServerJsonScreen(ConfigScreen parent, ModConfig config) {
-      super(Text.literal("Manual Edit"));
+      super(Text.literal(UiText.tr("customrecipe.home.manual_edit")));
       this.parent = parent;
       this.initialJson = ConfigLoader.toJson(config);
    }
@@ -28,19 +28,17 @@ public class ServerJsonScreen extends Screen {
    protected void init() {
       this.addDrawable(
          (ctx, mx, my, d) -> RecipeTargetBadge.draw(
-            ctx, this.client, this.parent.target(), this.parent.target().isWorld() ? this.parent.target().displayName() : "Global Library"
+            ctx, this.client, this.parent.target(), this.parent.target().isWorld() ? UiText.targetName(this.parent.target()) : UiText.tr("customrecipe.screen.global_library")
          )
       );
       int margin = 14;
       this.addDrawableChild(
-         new MultilineTextWidget(
-            margin + 31,
-            12,
-            Text.literal("WARNING: Advanced editor. Invalid or incompatible JSON can erase recipe settings. Use Save only after checking it."),
+         new MultilineTextWidget(margin, 34,
+            Text.literal(UiText.tr("customrecipe.json.warning")),
             this.textRenderer
-         )
+         ).setMaxWidth(Math.max(100, width - margin * 2))
       );
-      int editorTop = 44;
+      int editorTop = 74;
       int editorHeight = Math.max(70, this.height - editorTop - 52);
       this.jsonField = (EditBoxWidget)this.addDrawableChild(
          new EditBoxWidget(
@@ -49,7 +47,7 @@ public class ServerJsonScreen extends Screen {
             editorTop,
             this.width - margin * 2,
             editorHeight,
-            Text.literal("Server config JSON"),
+            Text.literal(UiText.tr("customrecipe.json.field")),
             Text.literal("{\n  \"custom_recipes\": []\n}")
          )
       );
@@ -57,10 +55,10 @@ public class ServerJsonScreen extends Screen {
       this.jsonField.setText(this.initialJson);
       this.setFocused(this.jsonField);
       this.addDrawableChild(
-         ButtonWidget.builder(Text.literal("    Apply JSON"), b -> this.apply()).dimensions(this.width / 2 - 102, this.height - 28, 98, 20).build()
+         ButtonWidget.builder(Text.literal("    " + UiText.tr("customrecipe.json.apply")), b -> this.apply()).dimensions(this.width / 2 - 102, this.height - 28, 98, 20).build()
       );
       this.addDrawableChild(
-         ButtonWidget.builder(Text.literal("   Cancel"), b -> this.client.setScreen(this.parent))
+         ButtonWidget.builder(Text.literal("   " + UiText.tr("customrecipe.button.cancel")), b -> this.client.setScreen(this.parent))
             .dimensions(this.width / 2 + 4, this.height - 28, 98, 20)
             .build()
       );
@@ -73,7 +71,7 @@ public class ServerJsonScreen extends Screen {
    private void apply() {
       ModConfig config = ConfigLoader.fromJson(this.jsonField.getText());
       if (config == null) {
-         this.error = "Invalid JSON";
+         this.error = UiText.tr("customrecipe.json.invalid");
       } else {
          this.parent.replaceConfig(config);
          this.client.setScreen(this.parent);

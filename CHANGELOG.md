@@ -1,144 +1,60 @@
 # Changelog
 
-# 1.4.9-1.21.1-(Fabric)
+## 1.5.4-1.21.1-(Fabric)
 
-## Custom Recipe — Minecraft 1.21.1 (Fabric)
+### Custom Recipe — Minecraft 1.21.1 (Fabric)
 
-This update makes alternative ingredient groups easier to reuse, adds recipes that require different items from the same group, and improves editor readability.
+This update completes translations throughout the recipe editor and import/export menus.
 
-## Added
+### Improved
 
-- **Different items in repeated slots** — an alternative group can now require every repeated recipe slot to use a different item, such as four unique saplings instead of four copies of the same sapling.
-- The new rule works with both shaped and shapeless recipes and remains enforced during actual crafting.
+- More editor labels, recipe details, import confirmations, export options and error messages now follow your selected game language.
+- English (US and UK), French and Spanish translations are aligned across every supported Minecraft version and loader.
+- Translation resource packs can now customize the newly translated interface text.
 
-## Improved
+### Fixed
 
-- Alternative groups can be selected once and placed into several recipe slots without recreating the group each time.
-- Left-clicking a saved group reuses the complete group, while right-clicking expands or collapses its individual items.
-- The alternative ingredient editor now uses a clear, opaque background so the previous menu never interferes with its text.
+- Fixed interface text that stayed in English when another supported language was selected.
+- Improved translated text layout in the JSON editor warning and confirmation buttons.
 
-## Fixed
+### Compatibility / servers
 
-- Delete markers and carried items now stay above placed items and quantity labels.
-- Global Library previews now show the Shaped/Shapeless and Known by default icons consistently.
-- Alternative-group settings and the different-item rule are preserved after saving and reloading a recipe.
+- Supports **Minecraft 1.21.1** with **Fabric**.
+- **Fabric API** is required. **Mod Menu** and **Roughly Enough Items (REI)** remain optional.
 
-## Compatibility / servers
-
-- Requires **Minecraft 1.21.1**, **Fabric Loader 0.17.3 or newer**, and **Java 21 or newer**.
-- **Fabric API** and **Mod Menu** are required. **Roughly Enough Items (REI)** remains optional.
-- Install the matching Custom Recipe version on the server and clients when using server-managed recipes.
-
-## Before updating
+### Before updating
 
 - Existing recipes and configurations remain compatible.
-- The different-item rule is optional and remains disabled on existing alternative groups until enabled manually.
 - No migration or additional setup is required after updating.
 
-# 1.4.8-1.21.1-(Fabric)
+[Download 1.5.4 on Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/7DmHVmxP)
 
-## Custom Recipe — Minecraft 1.21.1 (Fabric)
+## Changes in earlier 1.5 releases
 
-This update lets recipe creators accept several interchangeable items in a single ingredient slot and improves the recipe editor's readability.
+- **1.5.3** — Added the title-screen shortcut for editing recipes outside a world.
+- **1.5.1** — Added datapack export and support for server recipes without a client installation.
+- **1.5.0** — Improved reusable alternative groups and fixed world selection.
 
-## Added
+## Earlier releases for Fabric 1.21.1
 
-- **Alternative ingredients** — choose several valid items for one ingredient slot in shaped or shapeless recipes, without creating every possible recipe combination.
-- **Alternative item picker** — search available items, add all matching results, or remove alternatives individually from a compact editor.
+| Version and release notes | Date (UTC) | Channel |
+| --- | --- | --- |
+| [1.5.3-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/GZNv6MCc) | 2026-11-28 | Release |
+| [1.5.1-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/bL8Rt6BW) | 2026-11-10 | Release |
+| [1.5.0-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/z1p4OIoU) | 2026-11-03 | Release |
+| [1.4.9-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/84lmOFXH) | 2026-11-02 | Release |
+| [1.4.8-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/7ObGM3ld) | 2026-10-30 | Release |
+| [1.4.7-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/ySXoNlyj) | 2026-10-24 | Release |
+| [1.4.6-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/DgHI0nUS) | 2026-10-24 | Release |
+| [1.4.5-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/jSUzJkqM) | 2026-10-21 | Release |
+| [1.4.1-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/f7DZExJ3) | 2026-10-18 | Release |
+| [1.4.0-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/YiHLop0V) | 2026-10-18 | Release |
+| [1.3.7-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/r5Qx4PFs) | 2026-10-07 | Release |
+| [1.3.5-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/MrfBNF4s) | 2026-09-29 | Release |
+| [1.3.4-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/baPRdhax) | 2026-09-23 | Release |
+| [1.3.1-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/9Cfj4erv) | 2026-09-19 | Release |
+| [1.2.1-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/Zh08CqJ5) | 2026-08-30 | Release |
+| [1.1.4-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/1CWmcKrO) | 2026-08-27 | Release |
+| [1.1.2-1.21.1-(Fabric)](https://modrinth.com/mod/custom-recipes-mod/version/dPQdfGyk) | 2026-08-26 | Release |
 
-## Improved
-
-- Alternative sets stay folded under their main item in the recipe builder; click the stacked item to expand or collapse the group.
-- Expanded groups use a scrollable two-row palette, and ingredient or result quantities can be adjusted with the mouse wheel.
-- Custom Recipe menus now keep Minecraft's standard menu background visible.
-
-## Fixed
-
-- The unsaved-changes confirmation now stays above recipe icons and uses the correct modal background.
-- Custom items in the alternative picker now show their complete Custom Recipe reference instead of an ambiguous base-item name.
-
-## Compatibility / servers
-
-- Requires **Minecraft 1.21.1**, **Fabric Loader 0.17.3 or newer**, and **Java 21 or newer**.
-- **Fabric API** and **Mod Menu** are required. **Roughly Enough Items (REI)** remains optional.
-- Install the matching Custom Recipe version on the server and clients when using server-managed recipes.
-
-## Before updating
-
-- Existing recipes and configurations remain compatible; ingredient slots without alternatives continue to work unchanged.
-- No migration or additional setup is required after updating.
-
-## 1.3.4+1.21.1
-
-### Added
-
-- Ported the 1.3.4 feature set to Minecraft 1.21.1.
-- Added the Default Recipes Show filter: All, Modded, and Vanilla.
-
-### Changed
-
-- Renamed the home-screen Vanilla Recipes entry to Default Recipes and the recipe-state filter to Status.
-
-### Fixed
-
-- Disabled crafting recipes and material variants now retain their native 1.21.1 network recipe format while being blocked during crafting.
-
-## 1.3.2+1.21.1
-
-### Added
-
-- Added central full-configuration Import and Export actions below Save.
-- Added import confirmation details and world-name export filenames.
-
-### Changed
-
-- Global Library imports now preserve Vanilla settings and related recipe state.
-
-### Fixed
-
-- Added safe configuration writes, recovery copies, and improved legacy migration.
-
-## 1.1.4+1.21.1
-
-- Added the **Known by default** option to recipe creation and editing; enabled recipes are silently added to every player's recipe book.
-- Custom recipes with identical inputs now share one recipe-book group and keep the selected output during Shift-crafting.
-- Fixed vanilla ingredient and material-variant previews in the local ModMenu editor for the 1.21 direct ingredient JSON format.
-- Fixed recipe-book output selection: a chosen custom result is no longer replaced by the first matching Vanilla result during crafting-result refreshes.
-- Added a Minecraft-JAR fallback when local recipe resources do not return any craft recipes.
-
-## 1.1.2+1.21.1
-
-### Changed
-
-- Recipes created through ModMenu are now drafts until an OP explicitly adds them to a server.
-
-## 1.1.1+1.21.1
-
-- Ported Recipes Creator 1.1.1 to Minecraft 1.21.1 (Fabric).
-
-## 1.1.1 - 2026-08-26
-
-### Fixed
-
-- Disabled crafting recipes remain visible in the server recipe browser after a restart, so they can be enabled again.
-
-## 1.1.0 - 2026-08-26
-
-### Added
-
-- OP-only `/customrecipe` server editor with configuration synchronization and recipe reload.
-- Vanilla crafting recipe browser with search, scrolling, and exact shaped/shapeless preview layouts.
-- Per-material variant controls for tag-based crafting ingredients, including per-variant and full-recipe disable states.
-- Server and ModMenu/local variant previews with icon-grid status indicators.
-- `run-local-test.ps1` for local client/server testing.
-
-### Changed
-
-- Custom recipes now use stable IDs to prevent duplicate entries between local and server configuration.
-- The main configuration action is named **Save**.
-- Raw JSON editing is now named **Manual Edit** and warns about advanced configuration changes.
-
-### Fixed
-
-- Empty vanilla-recipe searches no longer recreate the search screen in a loop.
-- Recipe previews preserve shaped recipe orientation, including 1x3 tools and 2x3 doors.
+[Archived development notes](https://github.com/Zazac1/CustomRecipe/blob/53a0b33d4ff29ea7b50a8bdecfd335ae0af3ecec/CHANGELOG.md) may include work inherited from other ports.

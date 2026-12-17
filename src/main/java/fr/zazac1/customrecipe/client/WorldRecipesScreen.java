@@ -117,7 +117,7 @@ final class WorldRecipesScreen extends Screen {
 
          return name.toString().trim();
       } else {
-         return "Unnamed recipe";
+         return UiText.tr("customrecipe.recipe.unnamed");
       }
    }
 
