@@ -4,7 +4,7 @@
 
 Both Modrinth releases have passed the technical archive/resource checks. The findings below remain warnings; neither release is certified as fully translated or functionally tested in-game.
 
-Reference: Custom Recipe 1.5.4, **294 keys**, checked against all **17 current mod source variants**. The language-code registry comes from the official Minecraft 26.3 asset metadata.
+Reference: Custom Recipe 1.5.4, **294 keys**, checked against all **17 mod source variants available at the time of this review**. The language-code registry comes from the official Minecraft 26.3 asset metadata.
 
 ## Release results
 

@@ -69,8 +69,17 @@ def check_pack(root=ROOT, mod_workspace=None):
             if any(Counter(FORMAT.findall(v)) != Counter(FORMAT.findall(reference[k])) for k,v in variant.items()):
                 raise ValueError(f'{path}: mod variant format mismatch')
             variants[path.relative_to(mod_workspace).parts[0]] = len(variant)
-        if len(variants) != 17:
-            raise ValueError('Expected to check all 17 mod variants')
+        # Match branch names, so a duplicate checkout cannot hide a missing port.
+        expected = {
+            'Fabric_1.20.1', 'Fabric_1.21.1', 'Fabric_1.21.8', 'Fabric_1.21.10',
+            'Fabric_1.21.11', 'Fabric_26.1.x', 'Fabric_26.2', 'Fabric_26.3', 'Fabric_26.4',
+            'Forge_1.16.5', 'Forge_1.18.2', 'Forge_1.19.2', 'Forge_1.20.1',
+            'NeoForge_1.21.1', 'NeoForge_1.21.11', 'NeoForge_26.1.2',
+            'NeoForge_26.2', 'NeoForge_26.3',
+        }
+        missing = expected.difference(variants)
+        if missing:
+            raise ValueError('Missing mod variants: ' + ', '.join(sorted(missing)))
     files = [root / 'pack.mcmeta', root / 'pack.png']
     files.extend(p for p in (root / 'assets').rglob('*') if p.is_file())
     if any(p.is_symlink() for p in files):
