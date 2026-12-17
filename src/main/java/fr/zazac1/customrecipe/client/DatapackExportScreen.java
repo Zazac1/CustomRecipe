@@ -63,9 +63,9 @@ final class DatapackExportScreen extends fr.zazac1.customrecipe.client.compat.Le
     }
 
     private String defaultPackName() {
-        String target = config.target().displayName().replaceFirst("^Current\\s+", "").trim();
-        return target.isBlank() || target.equalsIgnoreCase("Global Library")
-                ? "Custom Recipe Datapack" : target + " Recipes";
+        return config.target().isWorld()
+                ? UiText.tr("customrecipe.export.datapack.world_name", UiText.targetName(config.target()))
+                : UiText.tr("customrecipe.export.datapack.default_name");
     }
 
     private String clientVersion() {
@@ -92,19 +92,19 @@ final class DatapackExportScreen extends fr.zazac1.customrecipe.client.compat.Le
         WindowsFileDialogs.saveZip(filename, path -> {
             try {
                 DatapackExporter.export(path, packName, description, version, config.recipes,
-                        config.target().displayName());
+                        UiText.targetName(config.target()));
                 if (minecraft.player != null) minecraft.player.displayClientMessage(
                         fr.zazac1.customrecipe.Texts.translatable("customrecipe.export.datapack.success",
                                 path.getFileName().toString(), preview.exportable()), false);
                 minecraft.setScreen(config);
             } catch (java.io.IOException error) {
-                reportError(error.getMessage());
+                reportError(UiText.message(error.getMessage()));
             }
         }, this::reportError);
     }
 
     private void reportError(String message) {
-        errorMessage = message == null || message.isBlank() ? "Export failed." : message;
+        errorMessage = message == null || message.isBlank() ? UiText.tr("customrecipe.export.datapack.failed") : message;
         CustomRecipeMod.LOGGER.error("[Custom Recipe] Datapack export failed: {}", errorMessage);
     }
 

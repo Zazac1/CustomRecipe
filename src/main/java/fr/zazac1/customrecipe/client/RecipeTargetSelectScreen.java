@@ -38,7 +38,7 @@ final class RecipeTargetSelectScreen extends fr.zazac1.customrecipe.client.compa
     // Vanilla world entries are compact: 32px thumbnail and three 12px text lines.
     private static final int ROW = 42;
     private static final DateTimeFormatter LAST_PLAYED_FORMAT =
-            DateTimeFormatter.ofPattern("M/d/yy, h:mm a", Locale.US).withZone(ZoneId.systemDefault());
+            DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT).withZone(ZoneId.systemDefault());
     private final Screen parent;
     private final Function<fr.zazac1.customrecipe.RecipeTarget, Screen> selectedScreen;
     private final List<LocalWorld> worlds = new ArrayList<>();
@@ -127,7 +127,7 @@ final class RecipeTargetSelectScreen extends fr.zazac1.customrecipe.client.compa
             String commands = data.contains("allowCommands") && data.getBoolean("allowCommands") ? fr.zazac1.customrecipe.Texts.translatable("customrecipe.world.commands").getString() : "";
             CompoundTag versionData = data.contains("Version") ? data.getCompound("Version") : new CompoundTag();
             String version = versionData.contains("Name") ? versionData.getString("Name") : fr.zazac1.customrecipe.Texts.translatable("customrecipe.world.unknown_version").getString();
-            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
+            String played = lastPlayed > 0 ? name + " (" + LAST_PLAYED_FORMAT.withLocale(UiText.locale()).format(Instant.ofEpochMilli(lastPlayed)) + ")" : name;
             return new WorldDetails(name, played, mode + commands + fr.zazac1.customrecipe.Texts.translatable("customrecipe.world.version", version).getString());
         } catch (IOException | RuntimeException ignored) {
             return new WorldDetails(fallbackName, fallbackName, fr.zazac1.customrecipe.Texts.translatable("customrecipe.world.local").getString());

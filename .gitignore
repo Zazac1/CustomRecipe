@@ -21,3 +21,6 @@ validation/logs/
 
 # Loom generated files
 remappedSrc/
+
+# Local test output
+validation/artifacts/

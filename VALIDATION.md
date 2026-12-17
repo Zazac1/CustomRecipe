@@ -1,3 +1,5 @@
+> **Historical report for 1.4.7.** See the [current validation notes](validation/README.md) for this branch.
+
 # Release readiness — Forge 1.18.2
 
 Release: **1.4.7-1.18.2-(Forge)**. Date: **October 26, 2026**.

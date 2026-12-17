@@ -13,6 +13,7 @@ import net.minecraft.client.Minecraft;
 import fr.zazac1.customrecipe.client.compat.Button;
 import fr.zazac1.customrecipe.client.compat.Tooltip;
 import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.ClickEvent;
@@ -66,20 +67,27 @@ public final class ClientInit {
 
     /** Forge-native pause-menu hook; reliably runs after the 1.20.1 menu is built. */
     private static void onPauseScreenInit(ScreenEvent.InitScreenEvent.Post event) {
-        if (!(event.getScreen() instanceof PauseScreen) || Minecraft.getInstance().getSingleplayerServer() == null) return;
+        if (!showRecipeButton(event.getScreen())) return;
         int x = event.getScreen().width - 28;
-        int y = event.getScreen().height - 28;
+        int y = event.getScreen().height - (event.getScreen() instanceof TitleScreen ? 40 : 28);
         event.addListener(Button.builder(fr.zazac1.customrecipe.Texts.empty(), button ->
-                        Minecraft.getInstance().setScreen(ConfigScreen.fromPauseMenu(event.getScreen())))
+                        Minecraft.getInstance().setScreen(event.getScreen() instanceof TitleScreen
+                                ? ConfigScreen.fromModMenu(event.getScreen()) : ConfigScreen.fromPauseMenu(event.getScreen())))
                 .tooltip(Tooltip.create(fr.zazac1.customrecipe.Texts.translatable("customrecipe.tooltip.open")))
                 .bounds(x, y, 20, 20).build());
     }
 
     private static void onPauseScreenRender(ScreenEvent.DrawScreenEvent.Post event) {
-        if (!(event.getScreen() instanceof PauseScreen) || Minecraft.getInstance().getSingleplayerServer() == null) return;
+        if (!showRecipeButton(event.getScreen())) return;
         int x = event.getScreen().width - 28;
-        int y = event.getScreen().height - 28;
+        int y = event.getScreen().height - (event.getScreen() instanceof TitleScreen ? 40 : 28);
         new fr.zazac1.customrecipe.client.compat.GuiGraphics(event.getPoseStack()).blit(PAUSE_BUTTON_ICON, x + 2, y + 2, 0, 0, 16, 16, 16, 16);
+    }
+
+    private static boolean showRecipeButton(Screen screen) {
+        return screen instanceof TitleScreen
+                ? !net.minecraftforge.fml.ModList.get().isLoaded("modmenu")
+                : screen instanceof PauseScreen && Minecraft.getInstance().getSingleplayerServer() != null;
     }
 
     /**

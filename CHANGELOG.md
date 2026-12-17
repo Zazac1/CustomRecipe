@@ -1,34 +1,46 @@
-# 1.4.7-1.18.2-(Forge)
+# Changelog
 
-## Custom Recipe — Minecraft 1.18.2 (Forge)
+## 1.5.7-1.18.2-(Forge)
 
-This release brings Custom Recipe 1.4.7 to Minecraft 1.18.2 on Forge, including automatic Global Library recipes for existing and newly created worlds.
+### Custom Recipe — Minecraft 1.18.2 (Forge)
 
-## Added
+This update fixes compatibility with Polymorph when crafting recipes with shared ingredients.
 
-- **Forge for Minecraft 1.18.2** — create and manage custom crafting recipes in singleplayer and on dedicated servers.
-- **All Worlds recipes** — switch a Global Library recipe from `Library` to `All Worlds` to add it automatically to every world.
-- **Automatic setup for new worlds** — recipes marked `All Worlds` are added when a world is first opened or created.
+### Fixed
 
-## Improved
+- Custom Recipe and Polymorph can load together without the reported startup crash.
+- Choosing a recipe from the book or Polymorph keeps the intended output and consumes its configured ingredient quantities, including Shift-crafting.
+- Disabled recipes and material variants stay unavailable in the crafting table and recipe choices.
 
-- Switching a recipe back to `Library` removes only its automatically added copies.
-- Manually added recipes remain independent of the global toggle.
-- World-specific edits remain local instead of being overwritten by the Global Library.
+### Compatibility / servers
 
-## Fixed
+- Supports **Minecraft 1.18.2** with **Forge**.
+- **Cloth Config API** remains required on the client. **JEI**, **REI** and **Polymorph** remain optional.
+- When using Polymorph 0.51 with JEI, use **JEI 10.81.0.1029 or newer**, as required by Polymorph.
 
-- The item search in Create Recipes accepts the first left click and keeps typing active as results refresh.
-- Menu buttons display their backgrounds correctly at different heights.
-- Default Recipes loads its recipe list and material previews in the dedicated-server editor.
+### Before updating
 
-## Compatibility / servers
+- Existing recipes and configurations remain compatible.
+- No migration is required.
 
-- Requires Minecraft **1.18.2**, **Forge 40.3.12 or newer for this Minecraft version**, and **Java 17**.
-- Requires **Cloth Config API 6.5.102 or newer**. JEI and REI integrations are optional.
-- Install Custom Recipe on the server and on the clients. Server operators open the editor with `/customrecipe_server`.
+[Download 1.5.7 on Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/uNA4PSu6)
 
-## Before updating
+## Changes in earlier 1.5 releases
 
-- Back up recipes and configurations before moving them to a different Minecraft version or mod loader.
-- Existing Global Library recipes remain in `Library` mode until explicitly switched to `All Worlds`.
+- **1.5.4** — Completed translations for the editor and import/export menus.
+- **1.5.3** — Added the title-screen shortcut for editing recipes outside a world.
+- **1.5.1** — Added datapack export and support for server recipes without a client installation.
+- **1.5.0** — Added reusable ingredient groups with a distinct-item option.
+
+## Earlier releases for Forge 1.18.2
+
+| Version and release notes | Date (UTC) | Channel |
+| --- | --- | --- |
+| [1.5.4-1.18.2-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/bQG0RJNL) | 2026-12-01 | Release |
+| [1.5.3-1.18.2-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/vfAtndpb) | 2026-11-28 | Release |
+| [1.5.1-1.18.2-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/8n3YiwwM) | 2026-11-10 | Release |
+| [1.5.0-1.18.2-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/nFZkr32L) | 2026-11-03 | Release |
+| [1.4.8-1.18.2-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/Btb1wFQU) | 2026-10-31 | Release |
+| [1.4.7-1.18.2-(Forge)](https://modrinth.com/mod/custom-recipes-mod/version/eYf9UlpL) | 2026-10-26 | Release |
+
+[Archived development notes](https://github.com/Zazac1/CustomRecipe/blob/f73958e56c45fbb28a060b9955cc3f0860aad3c3/CHANGELOG.md) may include work inherited from other ports.

@@ -55,7 +55,7 @@ final class ImportGlobalLibraryScreen extends fr.zazac1.customrecipe.client.comp
 
         context.drawCenteredString(font, title, width / 2, panelY + 12, 0xFFFFFFFF);
         context.drawCenteredString(font,
-                fr.zazac1.customrecipe.Texts.translatable("customrecipe.import.confirm", recipeCount, config.target().displayName()),
+                fr.zazac1.customrecipe.Texts.translatable("customrecipe.import.confirm", recipeCount, UiText.targetName(config.target())),
                 width / 2, panelY + 31, 0xFFE0E6E3);
         context.drawCenteredString(font, fr.zazac1.customrecipe.Texts.translatable("customrecipe.import.safe"),
                 width / 2, panelY + 45, 0xFFB8C7C1);

@@ -28,7 +28,7 @@ public final class ClientPacketHandler {
         if (!ClientServerConfigNetworking.canManageServer()) return;
         ModConfig config = ConfigLoader.fromJson(json);
         if (config == null) { if (client.player != null) fr.zazac1.customrecipe.Texts.send(client.player, fr.zazac1.customrecipe.Texts.translatable("customrecipe.chat.invalid_server_validation")); return; }
-        client.setScreen(new ConfigScreen(client.screen, config, "Server Recipes (OP)", true, ClientServerConfigNetworking::save));
+        client.setScreen(new ConfigScreen(client.screen, config, UiText.tr("customrecipe.server.title"), true, ClientServerConfigNetworking::save));
     }
     public static void saveResult(boolean saved, String reason) { ClientServerConfigNetworking.completeSave(saved, reason); }
     public static void vanillaPage(String json) {
