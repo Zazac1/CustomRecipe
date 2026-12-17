@@ -14,7 +14,7 @@ final class ImportConfigurationScreen extends Screen {
     private final int vanillaCount;
 
     ImportConfigurationScreen(ConfigScreen returnTo, ModConfig imported, int recipeCount, int vanillaCount) {
-        super(Component.literal("Import backup"));
+        super(Component.literal(UiText.tr("customrecipe.import.backup_title")));
         this.returnTo = returnTo;
         this.imported = imported;
         this.recipeCount = recipeCount;
@@ -24,7 +24,7 @@ final class ImportConfigurationScreen extends Screen {
     @Override
     protected void init() {
         int y = height / 2 + 34;
-        addRenderableWidget(Button.builder(Component.literal("Import"), b -> returnTo.confirmImportedConfiguration(imported))
+        addRenderableWidget(Button.builder(Component.literal(UiText.tr("customrecipe.button.import")), b -> returnTo.confirmImportedConfiguration(imported))
                 .bounds(width / 2 - 82, y, 76, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("gui.cancel"), b -> minecraft.setScreen(returnTo))
                 .bounds(width / 2 + 6, y, 76, 20).build());
@@ -45,9 +45,9 @@ final class ImportConfigurationScreen extends Screen {
         border(context, panelX, panelY, panelWidth, panelHeight);
         super.extractRenderState(context, mouseX, mouseY, delta);
         context.centeredText(font, title, width / 2, panelY + 12, 0xFFFFFFFF);
-        context.centeredText(font, "Custom recipes: " + recipeCount, width / 2, panelY + 38, 0xFFE0E6E3);
-        context.centeredText(font, "Vanilla settings: " + vanillaCount, width / 2, panelY + 54, 0xFFE0E6E3);
-        context.centeredText(font, "Save will apply the import.", width / 2, panelY + 78, 0xFFB8C7C1);
+        context.centeredText(font, UiText.tr("customrecipe.import.recipe_count", recipeCount), width / 2, panelY + 38, 0xFFE0E6E3);
+        context.centeredText(font, UiText.tr("customrecipe.import.vanilla_count", vanillaCount), width / 2, panelY + 54, 0xFFE0E6E3);
+        context.centeredText(font, UiText.tr("customrecipe.import.save_to_apply"), width / 2, panelY + 78, 0xFFB8C7C1);
     }
 
     private static void border(GuiGraphicsExtractor context, int x, int y, int width, int height) {

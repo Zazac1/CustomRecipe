@@ -1,40 +1,30 @@
 # Custom Recipe — NeoForge 26.1.2
 
-Custom Recipe **1.4.7** for **Minecraft 26.1.2**, **NeoForge 26.1.2.124 or newer for this Minecraft version**, and **Java 25**.
+Create and manage crafting recipes in Minecraft. This branch (`neoforge/26.1.2`) builds **Custom Recipe 1.5.4** for **Minecraft 26.1.2** on **NeoForge**.
 
-Create shaped and shapeless crafting recipes with a visual editor, custom ingredient quantities and item data, a Global Library, per-world settings, and rules for existing recipes.
+[Download 1.5.4](https://modrinth.com/mod/custom-recipes-mod/version/PwLNfA4u) · [Changelog](CHANGELOG.md) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/custom-recipes-mod) · [Report an issue](https://github.com/Zazac1/CustomRecipe/issues) · [Other versions and loaders](https://github.com/Zazac1/CustomRecipe#source-branches)
 
 ## Installation
 
-- Install NeoForge for Minecraft 26.1.2 and Java 25.
-- Put `customrecipe-1.4.7+26.1.2.jar` in the `mods` folder.
-- Install Custom Recipe on both the server and the clients for multiplayer editing and synchronization.
-- REI is optional; no additional configuration library is required.
+- Use Java **25** with NeoForge **26.1.2.124 or newer** for Minecraft 26.1.2. No additional library mod is required.
+- Put `customrecipe-1.5.4+26.1.2.jar` in the `mods` folder. Use the **CR** button on the title screen or the configuration button in NeoForge’s mod list.
+- In singleplayer, the pause-menu shortcut opens the editor for the current world.
+- On a dedicated server, install Custom Recipe on the server. Players can use configured server recipes without the client mod. Operators who want the graphical editor also install it on their client and run `/customrecipe_server`.
 
-## Use
+## Working with recipes
 
-- Open the editor from Custom Recipe's configuration button in the NeoForge mod list.
-- In singleplayer, the Custom Recipe pause-menu button edits the current world.
-- On dedicated servers, operators use `/customrecipe_server`.
-- Use the Global Library's `All Worlds` state to share recipes automatically with existing and new worlds.
-- Client and server configurations are stored separately in `config/customrecipe.json`.
+- Search vanilla and modded items to build shaped or shapeless recipes. Set ingredient quantities and output counts separately.
+- Save alternative ingredients as reusable groups. Require different choices across repeated slots when needed.
+- Use `/customrecipe_item` to manage custom items with their saved data.
+- Keep recipes specific to one world, copy them through the Global Library or apply them to all worlds. Quick Add templates only take effect after you add them.
+- Use **Known by default** for recipe-book access. Browse existing recipes and disable a recipe or a specific material variant.
+- Export a Custom Recipe share file for a complete backup. For a vanilla datapack, select the target version and check the report for recipes Minecraft cannot represent.
+- The editor includes US and UK English, French and Spanish. The [translation pack](https://github.com/Zazac1/CustomRecipe/tree/translations) provides additional languages.
 
-## Build
+## Building this branch
 
-With a JDK 25 installed, run from this directory:
+Run `./gradlew build` on Linux or macOS, or `.\gradlew.bat build` on Windows, with JDK **25**. The mod JAR is `build/libs/customrecipe-1.5.4+26.1.2.jar`.
 
-```powershell
-.\gradlew.bat assemble
-```
+The development drivers in [validation/src](validation/src) are excluded from the release JAR.
 
-The distributable is `build/libs/customrecipe-1.4.7+26.1.2.jar`.
-
-Development clients and servers use separate `run/client` and `run/server` directories. Development-only validation sources are opt-in with `-PbasicValidation` and are excluded from distributed JARs.
-
-## Release information
-
-- [Changelog](CHANGELOG.md)
-- [Validation record](VALIDATION.md)
-- [Custom Recipe on Modrinth](https://modrinth.com/mod/custom-recipes-mod)
-- Source branch: `neoforge/26.1.2`, following the existing loader/Minecraft branch convention.
-- License: [MIT](LICENSE).
+The maintainer’s full game tests use a shared workspace outside this checkout. See [validation notes](validation/README.md) for the scope of the checks.

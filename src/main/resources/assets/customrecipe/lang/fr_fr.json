@@ -21,8 +21,6 @@
   "customrecipe.button.enable_all": "Tout activer",
   "customrecipe.button.disable_all": "Tout désactiver",
   "customrecipe.button.add_all_from_library": "Ajouter toutes les recettes globales",
-
-
   "customrecipe.button.export": "Exporter",
   "customrecipe.button.import": "Importer",
   "customrecipe.button.select_world_to_import": "Sélectionner un monde pour importer",
@@ -81,125 +79,218 @@
   "customrecipe.world.survival": "Mode survie",
   "customrecipe.world.commands": ", Commandes",
   "customrecipe.world.version": ", Version : %s",
-  "customrecipe.world.unknown_version": "Version inconnue"
-  ,"customrecipe.chat.permission_denied": "[Custom Recipe] Permission refusée."
-  ,"customrecipe.chat.server_too_large": "[Custom Recipe] La configuration serveur est trop volumineuse."
-  ,"customrecipe.chat.invalid_json": "[Custom Recipe] JSON invalide ; aucune modification n’a été appliquée."
-  ,"customrecipe.chat.server_applying": "[Custom Recipe] Application des modifications serveur..."
-  ,"customrecipe.chat.client_mod_required": "[Custom Recipe] Ce client doit avoir le mod Custom Recipe pour ouvrir l’éditeur."
-  ,"customrecipe.chat.opening_editor": "[Custom Recipe] Ouverture de l’éditeur de recettes serveur."
-  ,"customrecipe.chat.server_send_too_large": "[Custom Recipe] La configuration serveur est trop volumineuse pour être envoyée à l’éditeur."
-  ,"customrecipe.chat.invalid_server_config": "[Custom Recipe] Configuration serveur reçue invalide."
-  ,"customrecipe.chat.local_recipes_ready": "[Custom Recipe] %s recette(s) locale(s) prête(s) à être ajoutée(s) au serveur."
-  ,"customrecipe.chat.local_content_ready": "[Custom Recipe] %s recette(s) locale(s) et %s objet(s) personnalisé(s) sont prêts à être ajoutés au serveur."
-  ,"customrecipe.chat.invalid_server_validation": "[Custom Recipe] Validation serveur reçue invalide."
-  ,"customrecipe.tooltip.open": "Ouvrir Custom Recipe"
-  ,"customrecipe.vanilla.title": "Recettes vanilla"
-  ,"customrecipe.vanilla.status_all": "Statut : tous"
-  ,"customrecipe.vanilla.status_enabled": "Statut : activées"
-  ,"customrecipe.vanilla.status_disabled": "Statut : désactivées"
-  ,"customrecipe.vanilla.status_special": "Statut : spéciales"
-  ,"customrecipe.vanilla.show_all": "Afficher : toutes"
-  ,"customrecipe.vanilla.show_modded": "Afficher : mods"
-  ,"customrecipe.vanilla.show_vanilla": "Afficher : vanilla"
-  ,"customrecipe.vanilla.search_hint": "Rechercher un objet ou un ID de recette"
-  ,"customrecipe.vanilla.search": "Rechercher"
-  ,"customrecipe.vanilla.ingredient": "Ingrédient : %s"
-  ,"customrecipe.vanilla.output": "Résultat : %s"
-  ,"customrecipe.vanilla.loading": "Chargement des recettes..."
-  ,"customrecipe.vanilla.loading_more": "Chargement..."
-  ,"customrecipe.vanilla.none": "Aucune recette trouvée."
-  ,"customrecipe.vanilla.browse": "%s - molette pour parcourir - cliquez un nom pour l’aperçu"
-  ,"customrecipe.vanilla.special": "[Spéciale] "
-  ,"customrecipe.details.title": "Aperçu de recette"
-  ,"customrecipe.details.variant_disabled": "Variante désactivée"
-  ,"customrecipe.details.disable_variant": "Désactiver cette variante"
-  ,"customrecipe.details.variants_disabled": "Toutes les variantes sont désactivées"
-  ,"customrecipe.details.disable_variants": "Désactiver toutes les variantes"
-  ,"customrecipe.builder.create": "Créer une recette"
-  ,"customrecipe.builder.edit": "Modifier la recette"
-  ,"customrecipe.builder.search_item": "Rechercher un objet..."
-  ,"customrecipe.builder.also_library": "Sauvegarder aussi dans la bibliothèque globale : %s"
-  ,"customrecipe.builder.empty_remove": "Vide - retirer l’objet"
-  ,"customrecipe.builder.shapeless_ingredients": "Ingrédients sans forme (%s/9)"
-  ,"customrecipe.builder.result_count": "Résultat × :"
-  ,"customrecipe.builder.ingredient_count": "Ingrédient × :"
-  ,"customrecipe.builder.save": "Sauvegarder"
-  ,"customrecipe.chat.world_tip": "Vous pouvez modifier les recettes personnalisées de ce monde via le menu pause (Échap), en cliquant sur %s, ou via la liste des mods NeoForge."
-  ,"customrecipe.chat.world_tip.link": "Custom Recipe"
-  ,"customrecipe.chat.world_tip.hover": "Ouvrir l’éditeur Custom Recipe"
-  ,"customrecipe.screen.built_in": "Recettes intégrées"
-  ,"customrecipe.world.recipes_in": "Recettes dans %s"
-  ,"customrecipe.world.default_name": "Monde"
-  ,"customrecipe.world.enabled_recipes": "Recettes activées"
-  ,"customrecipe.world.available_recipes": "Recettes disponibles"
-  ,"customrecipe.settings.open": "Paramètres de Custom Recipe"
-  ,"customrecipe.settings.title": "Paramètres de Custom Recipe"
-  ,"customrecipe.settings.auto_scale": "Ajuster automatiquement l’échelle de l’interface : %s"
-  ,"customrecipe.settings.open_target": "Ouvrir l’éditeur sur : %s"
-  ,"customrecipe.settings.preload": "Charger les recettes au démarrage de Minecraft : %s"
-  ,"customrecipe.settings.preload_hint": "Cela peut causer un court ralentissement au démarrage."
-  ,"customrecipe.settings.yes": "Oui"
-  ,"customrecipe.settings.no": "Non"
-  ,"customrecipe.settings.auto_scale.tooltip": "Utilise temporairement l’échelle d’interface 3 dans Custom Recipe, puis restaure votre réglage."
-  ,"customrecipe.settings.open_target.tooltip": "Choisissez la bibliothèque globale ou le monde local ouvert depuis le menu Mods."
-  ,"customrecipe.settings.preload.tooltip": "Construit le cache des recettes au démarrage de Minecraft. Cela peut brièvement ralentir le lancement."
-  ,"customrecipe.settings.reset": "Rétablir la valeur par défaut"
-  ,"customrecipe.file_dialog.open_title": "Importer une configuration Custom Recipe"
-  ,"customrecipe.file_dialog.save_title": "Enregistrer une configuration Custom Recipe"
-  ,"customrecipe.file_dialog.filter": "Configuration Custom Recipe (*.json)"
-  ,"customrecipe.home.custom_items": "Objets personnalisés"
-  ,"customrecipe.custom_items.title": "Objets personnalisés — Bibliothèque globale"
-  ,"customrecipe.custom_items.command_hint": "Tenez un objet puis utilisez /customrecipe_item save [nom]"
-  ,"customrecipe.custom_items.empty": "Aucun objet personnalisé sauvegardé."
-  ,"customrecipe.custom_items.give": "Donner"
-  ,"customrecipe.custom_items.rename": "Renommer"
-  ,"customrecipe.custom_items.name": "Nom"
-  ,"customrecipe.custom_items.id": "Identifiant"
-  ,"customrecipe.custom_items.id_invalid": "Choisissez un identifiant valide et inutilisé."
-  ,"customrecipe.custom_items.delete": "Supprimer"
-  ,"customrecipe.chat.custom_item.empty_hand": "Tenez l’objet à sauvegarder dans votre main principale."
-  ,"customrecipe.chat.custom_item.invalid_id": "Cet identifiant d’objet personnalisé est invalide."
-  ,"customrecipe.chat.custom_item.save_failed": "L’objet tenu n’a pas pu être sauvegardé."
-  ,"customrecipe.chat.custom_item.saved": "%s a été sauvegardé avec l’identifiant personnalisé « %s »."
-  ,"customrecipe.chat.custom_item.not_found": "L’objet personnalisé « %s » est introuvable."
-  ,"customrecipe.chat.custom_item.given": "Objet personnalisé %s donné."
-  ,"customrecipe.chat.custom_item.removed": "Objet personnalisé %s supprimé."
-  ,"customrecipe.chat.custom_item.list_empty": "La bibliothèque d’objets personnalisés est vide."
-  ,"customrecipe.chat.custom_item.list": "Objets personnalisés (%s) :"
-  ,"customrecipe.builder.alternatives": "Alternatives : %s"
-  ,"customrecipe.alternatives.title": "Ingrédients alternatifs"
-  ,"customrecipe.alternatives.primary": "Cet emplacement accepte %s ou toute alternative sélectionnée"
-  ,"customrecipe.alternatives.search": "Rechercher des objets..."
-  ,"customrecipe.alternatives.available": "Objets disponibles"
-  ,"customrecipe.alternatives.selected": "Alternatives sélectionnées (%s)"
-  ,"customrecipe.alternatives.add_all": "Ajouter tous les résultats"
-  ,"customrecipe.alternatives.remove_all": "Retirer toutes les alternatives"
-  ,"customrecipe.alternatives.done": "Terminé"
-  ,"customrecipe.builder.group_expand": "%s alternatives — cliquer pour ouvrir"
-  ,"customrecipe.builder.group_collapse": "%s alternatives — cliquer pour fermer"
-  ,"customrecipe.builder.group_alternative": "Objet alternatif"
-  ,"customrecipe.builder.group_use": "%s alternatives — clic gauche pour réutiliser ce groupe"
-  ,"customrecipe.builder.group_distinct": "Des objets différents sont requis entre les cases répétées"
-  ,"customrecipe.alternatives.distinct": "Objet différent dans chaque case répétée : %s"
-  ,"customrecipe.alternatives.distinct_hint": "Lorsque ce groupe est utilisé dans plusieurs cases de la recette, chaque case doit contenir un objet différent du groupe."
-  ,"customrecipe.common.on": "OUI"
-  ,"customrecipe.common.off": "NON"
-  ,"customrecipe.export.title": "Choisir le format d’export"
-  ,"customrecipe.export.choose": "Comment partager cette configuration ?"
-  ,"customrecipe.export.share": "Fichier de partage Custom Recipe"
-  ,"customrecipe.export.datapack": "Datapack Minecraft"
-  ,"customrecipe.export.datapack.title": "Exporter un datapack Minecraft"
-  ,"customrecipe.export.datapack.name": "Nom du datapack"
-  ,"customrecipe.export.datapack.description": "Description"
-  ,"customrecipe.export.datapack.version": "Version Minecraft"
-  ,"customrecipe.export.datapack.default_description": "Recettes exportées depuis Custom Recipe"
-  ,"customrecipe.export.datapack.use_client": "Version du client"
-  ,"customrecipe.export.datapack.preview": "%s recettes exportées — %s ignorées"
-  ,"customrecipe.export.datapack.unsupported": "Saisissez une version Minecraft prise en charge."
-  ,"customrecipe.export.datapack.skipped_reason": "Ignorées à cause de : %s"
-  ,"customrecipe.export.datapack.only_custom": "Seules les recettes personnalisées actives sont incluses."
-  ,"customrecipe.export.datapack.supported": "Versions prises en charge : %s"
-  ,"customrecipe.export.datapack.success": "%s exporté avec %s recettes."
-  ,"customrecipe.file_dialog.datapack_filter": "Datapack Minecraft (*.zip)"
+  "customrecipe.world.unknown_version": "Version inconnue",
+  "customrecipe.chat.permission_denied": "[Custom Recipe] Permission refusée.",
+  "customrecipe.chat.server_too_large": "[Custom Recipe] La configuration serveur est trop volumineuse.",
+  "customrecipe.chat.invalid_json": "[Custom Recipe] JSON invalide ; aucune modification n’a été appliquée.",
+  "customrecipe.chat.server_applying": "[Custom Recipe] Application des modifications serveur...",
+  "customrecipe.chat.client_mod_required": "[Custom Recipe] Ce client doit avoir le mod Custom Recipe pour ouvrir l’éditeur.",
+  "customrecipe.chat.opening_editor": "[Custom Recipe] Ouverture de l’éditeur de recettes serveur.",
+  "customrecipe.chat.server_send_too_large": "[Custom Recipe] La configuration serveur est trop volumineuse pour être envoyée à l’éditeur.",
+  "customrecipe.chat.invalid_server_config": "[Custom Recipe] Configuration serveur reçue invalide.",
+  "customrecipe.chat.local_recipes_ready": "[Custom Recipe] %s recette(s) locale(s) prête(s) à être ajoutée(s) au serveur.",
+  "customrecipe.chat.local_content_ready": "[Custom Recipe] %s recette(s) locale(s) et %s objet(s) personnalisé(s) sont prêts à être ajoutés au serveur.",
+  "customrecipe.chat.invalid_server_validation": "[Custom Recipe] Validation serveur reçue invalide.",
+  "customrecipe.tooltip.open": "Ouvrir Custom Recipe",
+  "customrecipe.vanilla.title": "Recettes vanilla",
+  "customrecipe.vanilla.status_all": "Statut : tous",
+  "customrecipe.vanilla.status_enabled": "Statut : activées",
+  "customrecipe.vanilla.status_disabled": "Statut : désactivées",
+  "customrecipe.vanilla.status_special": "Statut : spéciales",
+  "customrecipe.vanilla.show_all": "Afficher : toutes",
+  "customrecipe.vanilla.show_modded": "Afficher : mods",
+  "customrecipe.vanilla.show_vanilla": "Afficher : vanilla",
+  "customrecipe.vanilla.search_hint": "Rechercher un objet ou un ID de recette",
+  "customrecipe.vanilla.search": "Rechercher",
+  "customrecipe.vanilla.ingredient": "Ingrédient : %s",
+  "customrecipe.vanilla.output": "Résultat : %s",
+  "customrecipe.vanilla.loading": "Chargement des recettes...",
+  "customrecipe.vanilla.loading_more": "Chargement...",
+  "customrecipe.vanilla.none": "Aucune recette trouvée.",
+  "customrecipe.vanilla.browse": "%s - molette pour parcourir - cliquez un nom pour l’aperçu",
+  "customrecipe.vanilla.special": "[Spéciale] ",
+  "customrecipe.details.title": "Aperçu de recette",
+  "customrecipe.details.variant_disabled": "Variante désactivée",
+  "customrecipe.details.disable_variant": "Désactiver cette variante",
+  "customrecipe.details.variants_disabled": "Toutes les variantes sont désactivées",
+  "customrecipe.details.disable_variants": "Désactiver toutes les variantes",
+  "customrecipe.builder.create": "Créer une recette",
+  "customrecipe.builder.edit": "Modifier la recette",
+  "customrecipe.builder.search_item": "Rechercher un objet...",
+  "customrecipe.builder.also_library": "Sauvegarder aussi dans la bibliothèque globale : %s",
+  "customrecipe.builder.empty_remove": "Vide - retirer l’objet",
+  "customrecipe.builder.shapeless_ingredients": "Ingrédients sans forme (%s/9)",
+  "customrecipe.builder.result_count": "Résultat × :",
+  "customrecipe.builder.ingredient_count": "Ingrédient × :",
+  "customrecipe.builder.save": "Sauvegarder",
+  "customrecipe.chat.world_tip": "Vous pouvez modifier les recettes personnalisées de ce monde via le menu pause (Échap), en cliquant sur %s, ou via la liste des mods NeoForge.",
+  "customrecipe.chat.world_tip.link": "Custom Recipe",
+  "customrecipe.chat.world_tip.hover": "Ouvrir l’éditeur Custom Recipe",
+  "customrecipe.screen.built_in": "Recettes intégrées",
+  "customrecipe.world.recipes_in": "Recettes dans %s",
+  "customrecipe.world.default_name": "Monde",
+  "customrecipe.world.enabled_recipes": "Recettes activées",
+  "customrecipe.world.available_recipes": "Recettes disponibles",
+  "customrecipe.settings.open": "Paramètres de Custom Recipe",
+  "customrecipe.settings.title": "Paramètres de Custom Recipe",
+  "customrecipe.settings.auto_scale": "Ajuster automatiquement l’échelle de l’interface : %s",
+  "customrecipe.settings.open_target": "Ouvrir l’éditeur sur : %s",
+  "customrecipe.settings.preload": "Charger les recettes au démarrage de Minecraft : %s",
+  "customrecipe.settings.preload_hint": "Cela peut causer un court ralentissement au démarrage.",
+  "customrecipe.settings.yes": "Oui",
+  "customrecipe.settings.no": "Non",
+  "customrecipe.settings.auto_scale.tooltip": "Utilise temporairement l’échelle d’interface 3 dans Custom Recipe, puis restaure votre réglage.",
+  "customrecipe.settings.open_target.tooltip": "Choisissez la bibliothèque globale ou le monde local ouvert depuis le menu Mods.",
+  "customrecipe.settings.preload.tooltip": "Construit le cache des recettes au démarrage de Minecraft. Cela peut brièvement ralentir le lancement.",
+  "customrecipe.settings.reset": "Rétablir la valeur par défaut",
+  "customrecipe.file_dialog.open_title": "Importer une configuration Custom Recipe",
+  "customrecipe.file_dialog.save_title": "Enregistrer une configuration Custom Recipe",
+  "customrecipe.file_dialog.filter": "Configuration Custom Recipe (*.json)",
+  "customrecipe.home.custom_items": "Objets personnalisés",
+  "customrecipe.custom_items.title": "Objets personnalisés — Bibliothèque globale",
+  "customrecipe.custom_items.command_hint": "Tenez un objet puis utilisez /customrecipe_item save [nom]",
+  "customrecipe.custom_items.empty": "Aucun objet personnalisé sauvegardé.",
+  "customrecipe.custom_items.give": "Donner",
+  "customrecipe.custom_items.rename": "Renommer",
+  "customrecipe.custom_items.name": "Nom",
+  "customrecipe.custom_items.id": "Identifiant",
+  "customrecipe.custom_items.id_invalid": "Choisissez un identifiant valide et inutilisé.",
+  "customrecipe.custom_items.delete": "Supprimer",
+  "customrecipe.chat.custom_item.empty_hand": "Tenez l’objet à sauvegarder dans votre main principale.",
+  "customrecipe.chat.custom_item.invalid_id": "Cet identifiant d’objet personnalisé est invalide.",
+  "customrecipe.chat.custom_item.save_failed": "L’objet tenu n’a pas pu être sauvegardé.",
+  "customrecipe.chat.custom_item.saved": "%s a été sauvegardé avec l’identifiant personnalisé « %s ».",
+  "customrecipe.chat.custom_item.not_found": "L’objet personnalisé « %s » est introuvable.",
+  "customrecipe.chat.custom_item.given": "Objet personnalisé %s donné.",
+  "customrecipe.chat.custom_item.removed": "Objet personnalisé %s supprimé.",
+  "customrecipe.chat.custom_item.list_empty": "La bibliothèque d’objets personnalisés est vide.",
+  "customrecipe.chat.custom_item.list": "Objets personnalisés (%s) :",
+  "customrecipe.builder.alternatives": "Alternatives : %s",
+  "customrecipe.alternatives.title": "Ingrédients alternatifs",
+  "customrecipe.alternatives.primary": "Cet emplacement accepte %s ou toute alternative sélectionnée",
+  "customrecipe.alternatives.search": "Rechercher des objets...",
+  "customrecipe.alternatives.available": "Objets disponibles",
+  "customrecipe.alternatives.selected": "Alternatives sélectionnées (%s)",
+  "customrecipe.alternatives.add_all": "Ajouter tous les résultats",
+  "customrecipe.alternatives.remove_all": "Retirer toutes les alternatives",
+  "customrecipe.alternatives.done": "Terminé",
+  "customrecipe.builder.group_expand": "%s alternatives — cliquer pour ouvrir",
+  "customrecipe.builder.group_collapse": "%s alternatives — cliquer pour fermer",
+  "customrecipe.builder.group_alternative": "Objet alternatif",
+  "customrecipe.builder.group_use": "%s alternatives — clic gauche pour réutiliser ce groupe",
+  "customrecipe.builder.group_distinct": "Des objets différents sont requis entre les cases répétées",
+  "customrecipe.alternatives.distinct": "Objet différent dans chaque case répétée : %s",
+  "customrecipe.alternatives.distinct_hint": "Lorsque ce groupe est utilisé dans plusieurs cases de la recette, chaque case doit contenir un objet différent du groupe.",
+  "customrecipe.common.on": "OUI",
+  "customrecipe.common.off": "NON",
+  "customrecipe.export.title": "Choisir le format d’export",
+  "customrecipe.export.choose": "Comment partager cette configuration ?",
+  "customrecipe.export.share": "Fichier de partage Custom Recipe",
+  "customrecipe.export.datapack": "Datapack Minecraft",
+  "customrecipe.export.datapack.title": "Exporter un datapack Minecraft",
+  "customrecipe.export.datapack.name": "Nom du datapack",
+  "customrecipe.export.datapack.description": "Description",
+  "customrecipe.export.datapack.version": "Version Minecraft",
+  "customrecipe.export.datapack.default_description": "Recettes exportées depuis Custom Recipe",
+  "customrecipe.export.datapack.use_client": "Version du client",
+  "customrecipe.export.datapack.preview": "%s recettes exportées — %s ignorées",
+  "customrecipe.export.datapack.unsupported": "Saisissez une version Minecraft prise en charge.",
+  "customrecipe.export.datapack.skipped_reason": "Ignorées à cause de : %s",
+  "customrecipe.export.datapack.only_custom": "Seules les recettes personnalisées actives sont incluses.",
+  "customrecipe.export.datapack.supported": "Versions prises en charge : %s",
+  "customrecipe.export.datapack.success": "%s exporté avec %s recettes.",
+  "customrecipe.file_dialog.datapack_filter": "Datapack Minecraft (*.zip)",
+  "customrecipe.home.target": "Cible : %s ▼",
+  "customrecipe.home.select_world_for_defaults": "Choisir un monde (recettes)",
+  "customrecipe.home.select_world_hint": "Sélectionnez un monde pour accéder à ses recettes vanilla.",
+  "customrecipe.home.manual_edit": "Édition manuelle",
+  "customrecipe.world.current": "Monde actuel",
+  "customrecipe.world.current_named": "Actuel : %s",
+  "customrecipe.world.add_server": "Ajouter le monde actuel du serveur",
+  "customrecipe.server.title": "Recettes du serveur (OP)",
+  "customrecipe.server.invalid_response": "La réponse de sauvegarde du serveur est invalide.",
+  "customrecipe.server.unavailable": "L'éditeur serveur n'est pas disponible pour cette connexion.",
+  "customrecipe.server.save_pending": "Une sauvegarde serveur est déjà en cours.",
+  "customrecipe.server.config_too_large": "La configuration est trop volumineuse pour être envoyée au serveur.",
+  "customrecipe.server.save_failed": "[Custom Recipe] Échec de la sauvegarde : %s",
+  "customrecipe.import.backup_title": "Importer une sauvegarde",
+  "customrecipe.import.recipe_count": "Recettes personnalisées : %s",
+  "customrecipe.import.vanilla_count": "Réglages vanilla : %s",
+  "customrecipe.import.save_to_apply": "Sauvegardez pour appliquer l'import.",
+  "customrecipe.builder.click_slot": "Cliquez sur une case…",
+  "customrecipe.builder.result_item": "Objet obtenu :",
+  "customrecipe.builder.selected_ingredient": "Ingrédient %s :",
+  "customrecipe.builder.selected_slot": "Case %s :",
+  "customrecipe.builder.alternative_count": "Alt. : %s",
+  "customrecipe.recipe.summary": "%s — %s ingrédient(s)",
+  "customrecipe.recipe.corrupted_prefix": "Invalide : ",
+  "customrecipe.recipe.reinstall_prefix": " — réinstallez ",
+  "customrecipe.recipe.required_mod": "le mod requis",
+  "customrecipe.recipe.reinstall_suffix": " ou supprimez cette recette.",
+  "customrecipe.recipe.unknown": "recette inconnue",
+  "customrecipe.recipe.unnamed": "Recette sans nom",
+  "customrecipe.details.shapeless_layout": "Sans forme : ordre des ingrédients du JSON",
+  "customrecipe.details.shaped_layout": "Avec forme : motif %s×%s",
+  "customrecipe.details.material_variants": "Variantes de matériaux",
+  "customrecipe.details.no_variants": "Aucun matériau interchangeable",
+  "customrecipe.vanilla.select_preview": "Sélectionnez une recette pour l'aperçu",
+  "customrecipe.vanilla.loading_variants": "Chargement des variantes…",
+  "customrecipe.vanilla.found": "%s recettes trouvées",
+  "customrecipe.json.warning": "ATTENTION : éditeur avancé. Un JSON invalide ou incompatible peut effacer les réglages des recettes. Vérifiez-le avant de sauvegarder.",
+  "customrecipe.json.field": "Configuration JSON du serveur",
+  "customrecipe.json.apply": "Appliquer",
+  "customrecipe.json.invalid": "JSON invalide",
+  "customrecipe.file_dialog.share_filter": "Fichier de partage Custom Recipe (*.json)",
+  "customrecipe.file_dialog.all_files": "Tous les fichiers (*.*)",
+  "customrecipe.file_dialog.failed": "Échec de la boîte de dialogue de fichiers Windows.",
+  "customrecipe.file_dialog.error": "[Custom Recipe] Échec de la sélection du fichier : %s",
+  "customrecipe.file.import_failed": "[Custom Recipe] Impossible d'importer la configuration : %s",
+  "customrecipe.file.export_failed": "[Custom Recipe] Impossible d'exporter la configuration : %s",
+  "customrecipe.file.library_unavailable": "La bibliothèque globale est indisponible.",
+  "customrecipe.file.import_too_large": "Le fichier à importer est trop volumineux.",
+  "customrecipe.file.newer_backup": "Cette sauvegarde utilise un format Custom Recipe plus récent.",
+  "customrecipe.file.invalid_config": "Configuration Custom Recipe invalide.",
+  "customrecipe.file.invalid_library": "Fichier de bibliothèque globale invalide.",
+  "customrecipe.file.newer_library": "Fichier de bibliothèque globale invalide ou trop récent.",
+  "customrecipe.export.datapack.default_name": "Datapack Custom Recipe",
+  "customrecipe.export.datapack.world_name": "Recettes de %s",
+  "customrecipe.export.datapack.failed": "Échec de l'export.",
+  "customrecipe.export.datapack.unsupported_version": "Version de Minecraft non prise en charge : %s",
+  "customrecipe.export.datapack.no_recipes": "Aucune recette personnalisée compatible vanilla à exporter.",
+  "customrecipe.export.reason.unsupported_version": "Version de Minecraft non prise en charge",
+  "customrecipe.export.reason.empty_entry": "Entrée de recette vide",
+  "customrecipe.export.reason.disabled": "Recettes désactivées",
+  "customrecipe.export.reason.missing_items": "Recettes avec des objets manquants",
+  "customrecipe.export.reason.counted": "Quantités d'ingrédients supérieures à un",
+  "customrecipe.export.reason.distinct": "Contraintes d'alternatives distinctes",
+  "customrecipe.export.reason.custom_item": "Références à des objets personnalisés",
+  "customrecipe.export.reason.invalid_result": "Identifiants d'objets de résultat invalides",
+  "customrecipe.export.reason.incomplete_shaped": "Recettes avec forme incomplètes",
+  "customrecipe.export.reason.empty_shapeless": "Recettes sans forme vides",
+  "customrecipe.export.reason.empty_ingredient": "Ingrédients sans objet",
+  "customrecipe.export.reason.invalid_ingredient": "Identifiants d'objets ingrédients invalides",
+  "customrecipe.export.report.pack": "Datapack : %s",
+  "customrecipe.export.report.version": "Version de Minecraft cible : %s",
+  "customrecipe.export.report.source": "Bibliothèque/monde source : %s",
+  "customrecipe.export.report.exported": "Recettes exportées : %s",
+  "customrecipe.export.report.skipped": "Recettes ignorées : %s",
+  "customrecipe.export.report.generated": "Généré avec Custom Recipe par Zazac1.",
+  "customrecipe.export.report.title": "Rapport d'export datapack Custom Recipe",
+  "customrecipe.export.report.compatibility": "Seules les recettes personnalisées actives et compatibles vanilla sont exportées.",
+  "customrecipe.export.report.mod_required": "Les réglages qui désactivent ou modifient les recettes existantes nécessitent Custom Recipe et ne font pas partie d'un datapack vanilla.",
+  "customrecipe.export.report.skipped_entries": "Entrées ignorées :",
+  "customrecipe.export.report.empty": "<vide>",
+  "customrecipe.export.report.unnamed": "recette %s",
+  "customrecipe.server.permission_denied": "Vous n'avez pas la permission de modifier les recettes du serveur.",
+  "customrecipe.server.submitted_too_large": "La configuration envoyée est trop volumineuse.",
+  "customrecipe.server.invalid_config": "La configuration envoyée est invalide.",
+  "customrecipe.server.validation_failed": "Le serveur n'a pas pu valider cette configuration.",
+  "customrecipe.server.write_failed": "Le serveur n'a pas pu écrire sa configuration sur le disque.",
+  "customrecipe.server.reload_failed": "La configuration a été sauvegardée, mais les recettes n'ont pas pu être rechargées.",
+  "customrecipe.server.saved": "Les recettes du serveur ont été sauvegardées et leur rechargement a démarré.",
+  "customrecipe.language_tag": "fr-FR",
+  "customrecipe.button.add_current_world": "Ajouter le monde actuel",
+  "customrecipe.world.current_server": "Monde actuel du serveur",
+  "customrecipe.vanilla.loading_progress": "Chargement… %s / %s",
+  "customrecipe.server.live_unavailable": "Le serveur actif n'est pas disponible pour la validation."
 }
