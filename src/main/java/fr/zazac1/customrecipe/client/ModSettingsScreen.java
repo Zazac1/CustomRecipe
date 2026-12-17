@@ -103,7 +103,7 @@ final class ModSettingsScreen extends Screen {
 
     private void setDefaultTarget(RecipeTarget target) {
         config.default_editor_target_id = target.id();
-        config.default_editor_target_name = target.displayName();
+        config.default_editor_target_name = UiText.targetName(target);
         save();
     }
 

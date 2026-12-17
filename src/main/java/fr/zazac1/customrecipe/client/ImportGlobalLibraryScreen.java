@@ -57,7 +57,7 @@ final class ImportGlobalLibraryScreen extends Screen {
 
         context.drawCenteredString(font, title, width / 2, panelY + 12, 0xFFFFFFFF);
         context.drawCenteredString(font,
-                Component.translatable("customrecipe.import.confirm", recipeCount, config.target().displayName()),
+                Component.translatable("customrecipe.import.confirm", recipeCount, UiText.targetName(config.target())),
                 width / 2, panelY + 31, 0xFFE0E6E3);
         context.drawCenteredString(font, Component.translatable("customrecipe.import.safe"),
                 width / 2, panelY + 45, 0xFFB8C7C1);

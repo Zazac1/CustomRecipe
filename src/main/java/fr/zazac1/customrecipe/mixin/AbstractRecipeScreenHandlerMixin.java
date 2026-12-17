@@ -3,6 +3,7 @@ package fr.zazac1.customrecipe.mixin;
 import fr.zazac1.customrecipe.CountedCraftingRecipe;
 import fr.zazac1.customrecipe.CustomRecipeBookSelection;
 import fr.zazac1.customrecipe.CustomRecipeMod;
+import fr.zazac1.customrecipe.compat.PolymorphCompat;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,6 +13,7 @@ import net.minecraft.world.inventory.RecipeBookMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraftforge.fml.ModList;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,10 +31,15 @@ abstract class RecipeBookMenuMixin implements CustomRecipeBookSelection {
 
     @Inject(method = "handlePlacement", at = @At("RETURN"))
     private void customrecipe$refreshCustomBookResult(boolean craftAll, Recipe<?> recipe, ServerPlayer player, CallbackInfo ci) {
-        if (!recipe.getId().getNamespace().equals(CustomRecipeMod.MOD_ID)) return;
-        customrecipe$fillCountedIngredients(recipe, player);
+        boolean custom = recipe.getId().getNamespace().equals(CustomRecipeMod.MOD_ID);
+        if (custom) customrecipe$fillCountedIngredients(recipe, player);
+        boolean polymorph = ModList.get().isLoaded("polymorph");
+        if (polymorph) PolymorphCompat.selectBookRecipe(player, recipe);
+        if (!custom && !polymorph) return;
         RecipeBookMenu<?> menu = (RecipeBookMenu<?>) (Object) this;
-        menu.getSlot(menu.getResultSlotIndex() + 1).setChanged();
+        // Container.setChanged does not recompute the output in this version.
+        // Re-run the normal lookup after filling counts and selecting the book entry.
+        menu.slotsChanged(menu.getSlot(menu.getResultSlotIndex() + 1).container);
     }
 
     @Unique
