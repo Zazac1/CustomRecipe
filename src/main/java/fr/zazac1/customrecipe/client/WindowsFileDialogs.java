@@ -10,19 +10,19 @@ import java.util.function.Consumer;
 
 /** Uses the native Windows chooser in a separate process, never AWT inside the LWJGL client. */
 final class WindowsFileDialogs {
-    private static final String JSON_FILTER = "Custom Recipe share file (*.json)|*.json|All files (*.*)|*.*";
-    private static final String ZIP_FILTER = "Minecraft datapack (*.zip)|*.zip|All files (*.*)|*.*";
+    private static String jsonFilter() { return UiText.tr("customrecipe.file_dialog.share_filter") + "|*.json|" + UiText.tr("customrecipe.file_dialog.all_files") + "|*.*"; }
+    private static String zipFilter() { return UiText.tr("customrecipe.file_dialog.datapack_filter") + "|*.zip|" + UiText.tr("customrecipe.file_dialog.all_files") + "|*.*"; }
 
     static void openJson(Consumer<Path> selected, Consumer<String> failed) {
-        run("OpenFileDialog", "", JSON_FILTER, "json", selected, failed);
+        run("OpenFileDialog", "", jsonFilter(), "json", selected, failed);
     }
 
     static void saveJson(String filename, Consumer<Path> selected, Consumer<String> failed) {
-        run("SaveFileDialog", filename, JSON_FILTER, "json", selected, failed);
+        run("SaveFileDialog", filename, jsonFilter(), "json", selected, failed);
     }
 
     static void saveZip(String filename, Consumer<Path> selected, Consumer<String> failed) {
-        run("SaveFileDialog", filename, ZIP_FILTER, "zip", selected, failed);
+        run("SaveFileDialog", filename, zipFilter(), "zip", selected, failed);
     }
 
     private static void run(String type, String filename, String filter, String extension,
@@ -51,7 +51,7 @@ final class WindowsFileDialogs {
                 Minecraft.getInstance().execute(() -> {
                     restoreMinecraftFocus();
                     if (exit != 0) {
-                        failed.accept("Windows file dialog failed.");
+                        failed.accept(UiText.tr("customrecipe.file_dialog.failed"));
                     } else if (!result.isBlank()) {
                         selected.accept(Path.of(result));
                     }

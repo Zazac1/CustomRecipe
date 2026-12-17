@@ -1,33 +1,48 @@
-# 1.4.7-26.2-(NeoForge)
+# Changelog
 
-## Custom Recipe — Minecraft 26.2 (NeoForge)
+## 1.5.4-26.2-(NeoForge)
 
-This release brings Custom Recipe 1.4.7 to Minecraft 26.2 on NeoForge, including automatic Global Library recipes for existing and newly created worlds.
+### Custom Recipe — Minecraft 26.2 (NeoForge)
 
-## Added
+This update completes translations throughout the recipe editor and import/export menus.
 
-- **NeoForge for Minecraft 26.2** — create and manage custom crafting recipes in singleplayer and on dedicated servers.
-- **All Worlds recipes** — switch a Global Library recipe from `Library` to `All Worlds` to add it automatically to every world.
-- **Automatic setup for new worlds** — recipes marked `All Worlds` are added when a world is first opened or created.
+### Improved
 
-## Improved
+- More editor labels, recipe details, import confirmations, export options and error messages now follow your selected game language.
+- English (US and UK), French and Spanish translations are aligned across every supported Minecraft version and loader.
+- Translation resource packs can now customize the newly translated interface text.
 
-- Switching a recipe back to `Library` removes only its automatically added copies.
-- Manually added recipes remain independent of the global toggle.
-- World-specific edits remain local instead of being overwritten by the Global Library.
+### Fixed
 
-## Fixed
+- Fixed interface text that stayed in English when another supported language was selected.
+- Improved translated text layout in the JSON editor warning and confirmation buttons.
 
-- Item selection, search controls, world selection, and recipe scrollbars use the correct mouse buttons.
-- Right-clicking the recipe preview cancels the carried item without editing a recipe slot.
+### Compatibility / servers
 
-## Compatibility / servers
+- Supports **Minecraft 26.2** with **NeoForge**.
+- No additional library mod is required. **Roughly Enough Items (REI)** remains optional.
 
-- Requires Minecraft **26.2**, **NeoForge 26.2.0.93 or newer for this Minecraft version**, and **Java 25**.
-- Roughly Enough Items (REI) is optional.
-- Install Custom Recipe on the server and on the clients. Server operators open the editor with `/customrecipe_server`.
+### Before updating
 
-## Before updating
+- Existing recipes and configurations remain compatible.
+- No migration or additional setup is required after updating.
 
-- Back up recipes and configurations before moving them to a different Minecraft version or mod loader.
-- Existing Global Library recipes remain in `Library` mode until explicitly switched to `All Worlds`.
+[Download 1.5.4 on Modrinth](https://modrinth.com/mod/custom-recipes-mod/version/R4Y9ROPC)
+
+## Changes in earlier 1.5 releases
+
+- **1.5.3** — Added the title-screen shortcut for editing recipes outside a world.
+- **1.5.1** — Added datapack export and support for server recipes without a client installation.
+- **1.5.0** — Added reusable ingredient groups with a distinct-item option.
+
+## Earlier releases for NeoForge 26.2
+
+| Version and release notes | Date (UTC) | Channel |
+| --- | --- | --- |
+| [1.5.3-26.2-(NeoForge)](https://modrinth.com/mod/custom-recipes-mod/version/C1cTEZyF) | 2026-11-28 | Release |
+| [1.5.1-26.2-(NeoForge)](https://modrinth.com/mod/custom-recipes-mod/version/BJ0mTDV9) | 2026-11-10 | Release |
+| [1.5.0-26.2-(NeoForge)](https://modrinth.com/mod/custom-recipes-mod/version/AnwYGXoi) | 2026-11-03 | Release |
+| [1.4.8-26.2-(NeoForge)](https://modrinth.com/mod/custom-recipes-mod/version/a1pK47Jn) | 2026-10-31 | Release |
+| [1.4.7-26.2-(NeoForge)](https://modrinth.com/mod/custom-recipes-mod/version/Y0vZ1IoZ) | 2026-10-26 | Release |
+
+[Archived development notes](https://github.com/Zazac1/CustomRecipe/blob/72d5e20f183d954dc713f50f03c683f41e989ae8/CHANGELOG.md) may include work inherited from other ports.

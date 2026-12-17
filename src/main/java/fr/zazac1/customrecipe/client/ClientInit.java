@@ -128,19 +128,19 @@ public final class ClientInit {
                 return;
             }
             Minecraft.getInstance().gui.setScreen(new ConfigScreen(Minecraft.getInstance().gui.screen(), config,
-                    "Server Recipes (OP)", true, ClientServerConfigNetworking::save));
+                    UiText.tr("customrecipe.server.title"), true, ClientServerConfigNetworking::save));
     }
 
     public static void receiveSaveResult(ServerConfigSaveResultPayload payload) {
             try {
                 SaveResult result = GSON.fromJson(payload.json(), SaveResult.class);
                 if (result == null) {
-                    ClientServerConfigNetworking.completeSave(false, "The server returned an invalid save response.");
+                    ClientServerConfigNetworking.completeSave(false, UiText.tr("customrecipe.server.invalid_response"));
                 } else {
                     ClientServerConfigNetworking.completeSave(result.saved(), result.message());
                 }
             } catch (RuntimeException error) {
-                ClientServerConfigNetworking.completeSave(false, "The server returned an invalid save response.");
+                ClientServerConfigNetworking.completeSave(false, UiText.tr("customrecipe.server.invalid_response"));
             }
     }
 

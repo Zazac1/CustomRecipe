@@ -1,3 +1,5 @@
+> **Historical report for 1.4.7.** See the [current validation notes](validation/README.md) for this branch.
+
 # Release readiness — NeoForge 26.2
 
 Release: **1.4.7-26.2-(NeoForge)**. Date: **October 26, 2026**.
